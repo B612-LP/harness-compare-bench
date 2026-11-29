@@ -1,0 +1,7172 @@
+{
+  "endpoint_order": [
+    "raw",
+    "compare",
+    "verdict"
+  ],
+  "local_examples": {
+    "byte_difference_same_compare_and_verdict": [
+      [
+        "012",
+        [
+          12,
+          12,
+          "exact"
+        ],
+        true
+      ],
+      [
+        "12",
+        [
+          12,
+          12,
+          "exact"
+        ],
+        true
+      ]
+    ],
+    "decision_no_only": {
+      "compatible_worlds": 52,
+      "endpoints": {
+        "compare": {
+          "classes": 16,
+          "identified": false,
+          "value": null
+        },
+        "raw": {
+          "classes": 3,
+          "identified": false,
+          "value": null
+        },
+        "verdict": {
+          "classes": 1,
+          "identified": true,
+          "value": false
+        }
+      }
+    },
+    "decision_yes_only": {
+      "compatible_worlds": 20,
+      "endpoints": {
+        "compare": {
+          "classes": 8,
+          "identified": false,
+          "value": null
+        },
+        "raw": {
+          "classes": 3,
+          "identified": false,
+          "value": null
+        },
+        "verdict": {
+          "classes": 1,
+          "identified": true,
+          "value": true
+        }
+      }
+    },
+    "encoding_only_extended_pair": [
+      [
+        "012",
+        [
+          12,
+          12,
+          "exact_floor"
+        ],
+        true
+      ],
+      [
+        "012",
+        [
+          10,
+          10,
+          "exact_floor"
+        ],
+        false
+      ]
+    ],
+    "gate_only_pair": [
+      [
+        "012",
+        [
+          12,
+          12,
+          "exact"
+        ],
+        true
+      ],
+      [
+        "012",
+        [
+          12,
+          12,
+          "exact"
+        ],
+        false
+      ]
+    ],
+    "late_only": {
+      "compatible_worlds": 36,
+      "endpoints": {
+        "compare": {
+          "classes": 16,
+          "identified": false,
+          "value": null
+        },
+        "raw": {
+          "classes": 3,
+          "identified": false,
+          "value": null
+        },
+        "verdict": {
+          "classes": 1,
+          "identified": true,
+          "value": false
+        }
+      }
+    },
+    "rule_only_extended_pair": [
+      [
+        "012",
+        [
+          12,
+          14,
+          "exact"
+        ],
+        false
+      ],
+      [
+        "012",
+        [
+          12,
+          14,
+          "parity"
+        ],
+        true
+      ]
+    ]
+  },
+  "profile": {
+    "both": {
+      "axis_pairs": {
+        "A": {
+          "changed": [
+            288,
+            240,
+            69
+          ],
+          "pairs": 288
+        },
+        "C": {
+          "changed": [
+            0,
+            192,
+            26
+          ],
+          "pairs": 192
+        },
+        "E": {
+          "changed": [
+            0,
+            96,
+            5
+          ],
+          "pairs": 96
+        },
+        "G": {
+          "changed": [
+            0,
+            0,
+            39
+          ],
+          "pairs": 96
+        },
+        "R": {
+          "changed": [
+            0,
+            240,
+            69
+          ],
+          "pairs": 288
+        }
+      },
+      "mask_counts": [
+        {
+          "groups": 1,
+          "mask": 0,
+          "roles": [],
+          "single_groups": [
+            0,
+            0,
+            0
+          ],
+          "single_worlds": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 4,
+          "mask": 1,
+          "roles": [
+            "A"
+          ],
+          "single_groups": [
+            4,
+            0,
+            0
+          ],
+          "single_worlds": [
+            192,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 4,
+          "mask": 2,
+          "roles": [
+            "R"
+          ],
+          "single_groups": [
+            0,
+            0,
+            0
+          ],
+          "single_worlds": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 16,
+          "mask": 3,
+          "roles": [
+            "A",
+            "R"
+          ],
+          "single_groups": [
+            16,
+            0,
+            6
+          ],
+          "single_worlds": [
+            192,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 3,
+          "mask": 4,
+          "roles": [
+            "C"
+          ],
+          "single_groups": [
+            0,
+            0,
+            0
+          ],
+          "single_worlds": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 12,
+          "mask": 5,
+          "roles": [
+            "A",
+            "C"
+          ],
+          "single_groups": [
+            12,
+            0,
+            0
+          ],
+          "single_worlds": [
+            192,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 12,
+          "mask": 6,
+          "roles": [
+            "R",
+            "C"
+          ],
+          "single_groups": [
+            0,
+            0,
+            0
+          ],
+          "single_worlds": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 48,
+          "mask": 7,
+          "roles": [
+            "A",
+            "R",
+            "C"
+          ],
+          "single_groups": [
+            48,
+            0,
+            26
+          ],
+          "single_worlds": [
+            192,
+            0,
+            104
+          ]
+        },
+        {
+          "groups": 2,
+          "mask": 8,
+          "roles": [
+            "E"
+          ],
+          "single_groups": [
+            0,
+            0,
+            0
+          ],
+          "single_worlds": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 8,
+          "mask": 9,
+          "roles": [
+            "A",
+            "E"
+          ],
+          "single_groups": [
+            8,
+            0,
+            0
+          ],
+          "single_worlds": [
+            192,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 8,
+          "mask": 10,
+          "roles": [
+            "R",
+            "E"
+          ],
+          "single_groups": [
+            0,
+            0,
+            0
+          ],
+          "single_worlds": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 32,
+          "mask": 11,
+          "roles": [
+            "A",
+            "R",
+            "E"
+          ],
+          "single_groups": [
+            32,
+            0,
+            12
+          ],
+          "single_worlds": [
+            192,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 6,
+          "mask": 12,
+          "roles": [
+            "C",
+            "E"
+          ],
+          "single_groups": [
+            0,
+            0,
+            0
+          ],
+          "single_worlds": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 24,
+          "mask": 13,
+          "roles": [
+            "A",
+            "C",
+            "E"
+          ],
+          "single_groups": [
+            24,
+            0,
+            3
+          ],
+          "single_worlds": [
+            192,
+            0,
+            24
+          ]
+        },
+        {
+          "groups": 24,
+          "mask": 14,
+          "roles": [
+            "R",
+            "C",
+            "E"
+          ],
+          "single_groups": [
+            0,
+            0,
+            3
+          ],
+          "single_worlds": [
+            0,
+            0,
+            24
+          ]
+        },
+        {
+          "groups": 96,
+          "mask": 15,
+          "roles": [
+            "A",
+            "R",
+            "C",
+            "E"
+          ],
+          "single_groups": [
+            96,
+            96,
+            57
+          ],
+          "single_worlds": [
+            192,
+            192,
+            114
+          ]
+        },
+        {
+          "groups": 2,
+          "mask": 16,
+          "roles": [
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            1
+          ],
+          "single_worlds": [
+            0,
+            0,
+            96
+          ]
+        },
+        {
+          "groups": 8,
+          "mask": 17,
+          "roles": [
+            "A",
+            "G"
+          ],
+          "single_groups": [
+            8,
+            0,
+            4
+          ],
+          "single_worlds": [
+            192,
+            0,
+            96
+          ]
+        },
+        {
+          "groups": 8,
+          "mask": 18,
+          "roles": [
+            "R",
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            4
+          ],
+          "single_worlds": [
+            0,
+            0,
+            96
+          ]
+        },
+        {
+          "groups": 32,
+          "mask": 19,
+          "roles": [
+            "A",
+            "R",
+            "G"
+          ],
+          "single_groups": [
+            32,
+            0,
+            23
+          ],
+          "single_worlds": [
+            192,
+            0,
+            138
+          ]
+        },
+        {
+          "groups": 6,
+          "mask": 20,
+          "roles": [
+            "C",
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            3
+          ],
+          "single_worlds": [
+            0,
+            0,
+            96
+          ]
+        },
+        {
+          "groups": 24,
+          "mask": 21,
+          "roles": [
+            "A",
+            "C",
+            "G"
+          ],
+          "single_groups": [
+            24,
+            0,
+            12
+          ],
+          "single_worlds": [
+            192,
+            0,
+            96
+          ]
+        },
+        {
+          "groups": 24,
+          "mask": 22,
+          "roles": [
+            "R",
+            "C",
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            12
+          ],
+          "single_worlds": [
+            0,
+            0,
+            96
+          ]
+        },
+        {
+          "groups": 96,
+          "mask": 23,
+          "roles": [
+            "A",
+            "R",
+            "C",
+            "G"
+          ],
+          "single_groups": [
+            96,
+            0,
+            91
+          ],
+          "single_worlds": [
+            192,
+            0,
+            182
+          ]
+        },
+        {
+          "groups": 4,
+          "mask": 24,
+          "roles": [
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            2
+          ],
+          "single_worlds": [
+            0,
+            0,
+            96
+          ]
+        },
+        {
+          "groups": 16,
+          "mask": 25,
+          "roles": [
+            "A",
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            16,
+            0,
+            8
+          ],
+          "single_worlds": [
+            192,
+            0,
+            96
+          ]
+        },
+        {
+          "groups": 16,
+          "mask": 26,
+          "roles": [
+            "R",
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            8
+          ],
+          "single_worlds": [
+            0,
+            0,
+            96
+          ]
+        },
+        {
+          "groups": 64,
+          "mask": 27,
+          "roles": [
+            "A",
+            "R",
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            64,
+            0,
+            51
+          ],
+          "single_worlds": [
+            192,
+            0,
+            153
+          ]
+        },
+        {
+          "groups": 12,
+          "mask": 28,
+          "roles": [
+            "C",
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            6
+          ],
+          "single_worlds": [
+            0,
+            0,
+            96
+          ]
+        },
+        {
+          "groups": 48,
+          "mask": 29,
+          "roles": [
+            "A",
+            "C",
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            48,
+            0,
+            27
+          ],
+          "single_worlds": [
+            192,
+            0,
+            108
+          ]
+        },
+        {
+          "groups": 48,
+          "mask": 30,
+          "roles": [
+            "R",
+            "C",
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            27
+          ],
+          "single_worlds": [
+            0,
+            0,
+            108
+          ]
+        },
+        {
+          "groups": 192,
+          "mask": 31,
+          "roles": [
+            "A",
+            "R",
+            "C",
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            192,
+            192,
+            192
+          ],
+          "single_worlds": [
+            192,
+            192,
+            192
+          ]
+        },
+        {
+          "groups": 2,
+          "mask": 32,
+          "roles": [
+            "V"
+          ],
+          "single_groups": [
+            0,
+            0,
+            2
+          ],
+          "single_worlds": [
+            0,
+            0,
+            192
+          ]
+        },
+        {
+          "groups": 8,
+          "mask": 33,
+          "roles": [
+            "A",
+            "V"
+          ],
+          "single_groups": [
+            8,
+            0,
+            8
+          ],
+          "single_worlds": [
+            192,
+            0,
+            192
+          ]
+        },
+        {
+          "groups": 8,
+          "mask": 34,
+          "roles": [
+            "R",
+            "V"
+          ],
+          "single_groups": [
+            1,
+            0,
+            8
+          ],
+          "single_worlds": [
+            5,
+            0,
+            192
+          ]
+        },
+        {
+          "groups": 26,
+          "mask": 35,
+          "roles": [
+            "A",
+            "R",
+            "V"
+          ],
+          "single_groups": [
+            26,
+            0,
+            26
+          ],
+          "single_worlds": [
+            192,
+            0,
+            192
+          ]
+        },
+        {
+          "groups": 6,
+          "mask": 36,
+          "roles": [
+            "C",
+            "V"
+          ],
+          "single_groups": [
+            0,
+            0,
+            6
+          ],
+          "single_worlds": [
+            0,
+            0,
+            192
+          ]
+        },
+        {
+          "groups": 24,
+          "mask": 37,
+          "roles": [
+            "A",
+            "C",
+            "V"
+          ],
+          "single_groups": [
+            24,
+            3,
+            24
+          ],
+          "single_worlds": [
+            192,
+            5,
+            192
+          ]
+        },
+        {
+          "groups": 24,
+          "mask": 38,
+          "roles": [
+            "R",
+            "C",
+            "V"
+          ],
+          "single_groups": [
+            5,
+            3,
+            24
+          ],
+          "single_worlds": [
+            9,
+            5,
+            192
+          ]
+        },
+        {
+          "groups": 70,
+          "mask": 39,
+          "roles": [
+            "A",
+            "R",
+            "C",
+            "V"
+          ],
+          "single_groups": [
+            70,
+            5,
+            70
+          ],
+          "single_worlds": [
+            192,
+            5,
+            192
+          ]
+        },
+        {
+          "groups": 4,
+          "mask": 40,
+          "roles": [
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            0,
+            0,
+            4
+          ],
+          "single_worlds": [
+            0,
+            0,
+            192
+          ]
+        },
+        {
+          "groups": 16,
+          "mask": 41,
+          "roles": [
+            "A",
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            16,
+            0,
+            16
+          ],
+          "single_worlds": [
+            192,
+            0,
+            192
+          ]
+        },
+        {
+          "groups": 16,
+          "mask": 42,
+          "roles": [
+            "R",
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            2,
+            0,
+            16
+          ],
+          "single_worlds": [
+            5,
+            0,
+            192
+          ]
+        },
+        {
+          "groups": 52,
+          "mask": 43,
+          "roles": [
+            "A",
+            "R",
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            52,
+            8,
+            52
+          ],
+          "single_worlds": [
+            192,
+            8,
+            192
+          ]
+        },
+        {
+          "groups": 12,
+          "mask": 44,
+          "roles": [
+            "C",
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            1,
+            1,
+            12
+          ],
+          "single_worlds": [
+            1,
+            1,
+            192
+          ]
+        },
+        {
+          "groups": 45,
+          "mask": 45,
+          "roles": [
+            "A",
+            "C",
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            45,
+            15,
+            45
+          ],
+          "single_worlds": [
+            192,
+            21,
+            192
+          ]
+        },
+        {
+          "groups": 45,
+          "mask": 46,
+          "roles": [
+            "R",
+            "C",
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            9,
+            15,
+            45
+          ],
+          "single_worlds": [
+            9,
+            21,
+            192
+          ]
+        },
+        {
+          "groups": 135,
+          "mask": 47,
+          "roles": [
+            "A",
+            "R",
+            "C",
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            135,
+            135,
+            135
+          ],
+          "single_worlds": [
+            192,
+            192,
+            192
+          ]
+        },
+        {
+          "groups": 3,
+          "mask": 48,
+          "roles": [
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            0,
+            0,
+            3
+          ],
+          "single_worlds": [
+            0,
+            0,
+            192
+          ]
+        },
+        {
+          "groups": 12,
+          "mask": 49,
+          "roles": [
+            "A",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            12,
+            0,
+            12
+          ],
+          "single_worlds": [
+            192,
+            0,
+            192
+          ]
+        },
+        {
+          "groups": 12,
+          "mask": 50,
+          "roles": [
+            "R",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            1,
+            0,
+            12
+          ],
+          "single_worlds": [
+            5,
+            0,
+            192
+          ]
+        },
+        {
+          "groups": 41,
+          "mask": 51,
+          "roles": [
+            "A",
+            "R",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            41,
+            5,
+            41
+          ],
+          "single_worlds": [
+            192,
+            5,
+            192
+          ]
+        },
+        {
+          "groups": 9,
+          "mask": 52,
+          "roles": [
+            "C",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            0,
+            0,
+            9
+          ],
+          "single_worlds": [
+            0,
+            0,
+            192
+          ]
+        },
+        {
+          "groups": 36,
+          "mask": 53,
+          "roles": [
+            "A",
+            "C",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            36,
+            3,
+            36
+          ],
+          "single_worlds": [
+            192,
+            5,
+            192
+          ]
+        },
+        {
+          "groups": 36,
+          "mask": 54,
+          "roles": [
+            "R",
+            "C",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            8,
+            3,
+            36
+          ],
+          "single_worlds": [
+            15,
+            5,
+            192
+          ]
+        },
+        {
+          "groups": 101,
+          "mask": 55,
+          "roles": [
+            "A",
+            "R",
+            "C",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            101,
+            10,
+            101
+          ],
+          "single_worlds": [
+            192,
+            10,
+            192
+          ]
+        },
+        {
+          "groups": 6,
+          "mask": 56,
+          "roles": [
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            0,
+            0,
+            6
+          ],
+          "single_worlds": [
+            0,
+            0,
+            192
+          ]
+        },
+        {
+          "groups": 24,
+          "mask": 57,
+          "roles": [
+            "A",
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            24,
+            0,
+            24
+          ],
+          "single_worlds": [
+            192,
+            0,
+            192
+          ]
+        },
+        {
+          "groups": 24,
+          "mask": 58,
+          "roles": [
+            "R",
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            2,
+            0,
+            24
+          ],
+          "single_worlds": [
+            5,
+            0,
+            192
+          ]
+        },
+        {
+          "groups": 77,
+          "mask": 59,
+          "roles": [
+            "A",
+            "R",
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            77,
+            13,
+            77
+          ],
+          "single_worlds": [
+            192,
+            13,
+            192
+          ]
+        },
+        {
+          "groups": 18,
+          "mask": 60,
+          "roles": [
+            "C",
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            1,
+            1,
+            18
+          ],
+          "single_worlds": [
+            1,
+            1,
+            192
+          ]
+        },
+        {
+          "groups": 69,
+          "mask": 61,
+          "roles": [
+            "A",
+            "C",
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            69,
+            21,
+            69
+          ],
+          "single_worlds": [
+            192,
+            27,
+            192
+          ]
+        },
+        {
+          "groups": 69,
+          "mask": 62,
+          "roles": [
+            "R",
+            "C",
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            15,
+            21,
+            69
+          ],
+          "single_worlds": [
+            15,
+            27,
+            192
+          ]
+        },
+        {
+          "groups": 192,
+          "mask": 63,
+          "roles": [
+            "A",
+            "R",
+            "C",
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            192,
+            192,
+            192
+          ],
+          "single_worlds": [
+            192,
+            192,
+            192
+          ]
+        }
+      ],
+      "minimum_all": {
+        "compare": [
+          {
+            "leave_one_out": {
+              "A": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "013",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ],
+              "C": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "parity",
+                  10,
+                  "within"
+                ]
+              ],
+              "E": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  8,
+                  "within"
+                ]
+              ],
+              "R": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "013",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ]
+            },
+            "mask": 15,
+            "roles": [
+              "A",
+              "R",
+              "C",
+              "E"
+            ]
+          }
+        ],
+        "raw": [
+          {
+            "leave_one_out": {
+              "A": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "12",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ]
+            },
+            "mask": 1,
+            "roles": [
+              "A"
+            ]
+          }
+        ],
+        "verdict": [
+          {
+            "leave_one_out": {
+              "A": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "013",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ],
+              "C": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  8,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "exact_floor",
+                  8,
+                  "within"
+                ]
+              ],
+              "E": [
+                [
+                  "012",
+                  "012",
+                  "exact_floor",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "exact_floor",
+                  8,
+                  "within"
+                ]
+              ],
+              "G": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "late"
+                ]
+              ],
+              "R": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "013",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ]
+            },
+            "mask": 31,
+            "roles": [
+              "A",
+              "R",
+              "C",
+              "E",
+              "G"
+            ]
+          },
+          {
+            "leave_one_out": {
+              "V": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "late"
+                ]
+              ]
+            },
+            "mask": 32,
+            "roles": [
+              "V"
+            ]
+          }
+        ]
+      },
+      "minimum_without_V": {
+        "compare": [
+          {
+            "leave_one_out": {
+              "A": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "013",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ],
+              "C": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "parity",
+                  10,
+                  "within"
+                ]
+              ],
+              "E": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  8,
+                  "within"
+                ]
+              ],
+              "R": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "013",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ]
+            },
+            "mask": 15,
+            "roles": [
+              "A",
+              "R",
+              "C",
+              "E"
+            ]
+          }
+        ],
+        "raw": [
+          {
+            "leave_one_out": {
+              "A": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "12",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ]
+            },
+            "mask": 1,
+            "roles": [
+              "A"
+            ]
+          }
+        ],
+        "verdict": [
+          {
+            "leave_one_out": {
+              "A": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "013",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ],
+              "C": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  8,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "exact_floor",
+                  8,
+                  "within"
+                ]
+              ],
+              "E": [
+                [
+                  "012",
+                  "012",
+                  "exact_floor",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "exact_floor",
+                  8,
+                  "within"
+                ]
+              ],
+              "G": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "late"
+                ]
+              ],
+              "R": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "013",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ]
+            },
+            "mask": 31,
+            "roles": [
+              "A",
+              "R",
+              "C",
+              "E",
+              "G"
+            ]
+          }
+        ]
+      },
+      "worlds": 192
+    },
+    "main": {
+      "axis_pairs": {
+        "A": {
+          "changed": [
+            72,
+            48,
+            24
+          ],
+          "pairs": 72
+        },
+        "C": {
+          "changed": [
+            0,
+            36,
+            0
+          ],
+          "pairs": 36
+        },
+        "E": {
+          "changed": [
+            0,
+            36,
+            0
+          ],
+          "pairs": 36
+        },
+        "G": {
+          "changed": [
+            0,
+            0,
+            20
+          ],
+          "pairs": 36
+        },
+        "R": {
+          "changed": [
+            0,
+            48,
+            24
+          ],
+          "pairs": 72
+        }
+      },
+      "mask_counts": [
+        {
+          "groups": 1,
+          "mask": 0,
+          "roles": [],
+          "single_groups": [
+            0,
+            0,
+            0
+          ],
+          "single_worlds": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 3,
+          "mask": 1,
+          "roles": [
+            "A"
+          ],
+          "single_groups": [
+            3,
+            0,
+            0
+          ],
+          "single_worlds": [
+            72,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 3,
+          "mask": 2,
+          "roles": [
+            "R"
+          ],
+          "single_groups": [
+            0,
+            0,
+            0
+          ],
+          "single_worlds": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 9,
+          "mask": 3,
+          "roles": [
+            "A",
+            "R"
+          ],
+          "single_groups": [
+            9,
+            0,
+            4
+          ],
+          "single_worlds": [
+            72,
+            0,
+            32
+          ]
+        },
+        {
+          "groups": 2,
+          "mask": 4,
+          "roles": [
+            "C"
+          ],
+          "single_groups": [
+            0,
+            0,
+            0
+          ],
+          "single_worlds": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 6,
+          "mask": 5,
+          "roles": [
+            "A",
+            "C"
+          ],
+          "single_groups": [
+            6,
+            0,
+            0
+          ],
+          "single_worlds": [
+            72,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 6,
+          "mask": 6,
+          "roles": [
+            "R",
+            "C"
+          ],
+          "single_groups": [
+            0,
+            0,
+            0
+          ],
+          "single_worlds": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 18,
+          "mask": 7,
+          "roles": [
+            "A",
+            "R",
+            "C"
+          ],
+          "single_groups": [
+            18,
+            0,
+            8
+          ],
+          "single_worlds": [
+            72,
+            0,
+            32
+          ]
+        },
+        {
+          "groups": 2,
+          "mask": 8,
+          "roles": [
+            "E"
+          ],
+          "single_groups": [
+            0,
+            0,
+            0
+          ],
+          "single_worlds": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 6,
+          "mask": 9,
+          "roles": [
+            "A",
+            "E"
+          ],
+          "single_groups": [
+            6,
+            0,
+            0
+          ],
+          "single_worlds": [
+            72,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 6,
+          "mask": 10,
+          "roles": [
+            "R",
+            "E"
+          ],
+          "single_groups": [
+            0,
+            0,
+            0
+          ],
+          "single_worlds": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 18,
+          "mask": 11,
+          "roles": [
+            "A",
+            "R",
+            "E"
+          ],
+          "single_groups": [
+            18,
+            0,
+            8
+          ],
+          "single_worlds": [
+            72,
+            0,
+            32
+          ]
+        },
+        {
+          "groups": 4,
+          "mask": 12,
+          "roles": [
+            "C",
+            "E"
+          ],
+          "single_groups": [
+            0,
+            0,
+            0
+          ],
+          "single_worlds": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 12,
+          "mask": 13,
+          "roles": [
+            "A",
+            "C",
+            "E"
+          ],
+          "single_groups": [
+            12,
+            0,
+            0
+          ],
+          "single_worlds": [
+            72,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 12,
+          "mask": 14,
+          "roles": [
+            "R",
+            "C",
+            "E"
+          ],
+          "single_groups": [
+            0,
+            0,
+            0
+          ],
+          "single_worlds": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 36,
+          "mask": 15,
+          "roles": [
+            "A",
+            "R",
+            "C",
+            "E"
+          ],
+          "single_groups": [
+            36,
+            36,
+            16
+          ],
+          "single_worlds": [
+            72,
+            72,
+            32
+          ]
+        },
+        {
+          "groups": 2,
+          "mask": 16,
+          "roles": [
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            1
+          ],
+          "single_worlds": [
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "groups": 6,
+          "mask": 17,
+          "roles": [
+            "A",
+            "G"
+          ],
+          "single_groups": [
+            6,
+            0,
+            3
+          ],
+          "single_worlds": [
+            72,
+            0,
+            36
+          ]
+        },
+        {
+          "groups": 6,
+          "mask": 18,
+          "roles": [
+            "R",
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            3
+          ],
+          "single_worlds": [
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "groups": 18,
+          "mask": 19,
+          "roles": [
+            "A",
+            "R",
+            "G"
+          ],
+          "single_groups": [
+            18,
+            0,
+            18
+          ],
+          "single_worlds": [
+            72,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 4,
+          "mask": 20,
+          "roles": [
+            "C",
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            2
+          ],
+          "single_worlds": [
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "groups": 12,
+          "mask": 21,
+          "roles": [
+            "A",
+            "C",
+            "G"
+          ],
+          "single_groups": [
+            12,
+            0,
+            6
+          ],
+          "single_worlds": [
+            72,
+            0,
+            36
+          ]
+        },
+        {
+          "groups": 12,
+          "mask": 22,
+          "roles": [
+            "R",
+            "C",
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            6
+          ],
+          "single_worlds": [
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "groups": 36,
+          "mask": 23,
+          "roles": [
+            "A",
+            "R",
+            "C",
+            "G"
+          ],
+          "single_groups": [
+            36,
+            0,
+            36
+          ],
+          "single_worlds": [
+            72,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 4,
+          "mask": 24,
+          "roles": [
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            2
+          ],
+          "single_worlds": [
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "groups": 12,
+          "mask": 25,
+          "roles": [
+            "A",
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            12,
+            0,
+            6
+          ],
+          "single_worlds": [
+            72,
+            0,
+            36
+          ]
+        },
+        {
+          "groups": 12,
+          "mask": 26,
+          "roles": [
+            "R",
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            6
+          ],
+          "single_worlds": [
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "groups": 36,
+          "mask": 27,
+          "roles": [
+            "A",
+            "R",
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            36,
+            0,
+            36
+          ],
+          "single_worlds": [
+            72,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 8,
+          "mask": 28,
+          "roles": [
+            "C",
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            4
+          ],
+          "single_worlds": [
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "groups": 24,
+          "mask": 29,
+          "roles": [
+            "A",
+            "C",
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            24,
+            0,
+            12
+          ],
+          "single_worlds": [
+            72,
+            0,
+            36
+          ]
+        },
+        {
+          "groups": 24,
+          "mask": 30,
+          "roles": [
+            "R",
+            "C",
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            12
+          ],
+          "single_worlds": [
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "groups": 72,
+          "mask": 31,
+          "roles": [
+            "A",
+            "R",
+            "C",
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            72,
+            72,
+            72
+          ],
+          "single_worlds": [
+            72,
+            72,
+            72
+          ]
+        },
+        {
+          "groups": 2,
+          "mask": 32,
+          "roles": [
+            "V"
+          ],
+          "single_groups": [
+            0,
+            0,
+            2
+          ],
+          "single_worlds": [
+            0,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 6,
+          "mask": 33,
+          "roles": [
+            "A",
+            "V"
+          ],
+          "single_groups": [
+            6,
+            0,
+            6
+          ],
+          "single_worlds": [
+            72,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 6,
+          "mask": 34,
+          "roles": [
+            "R",
+            "V"
+          ],
+          "single_groups": [
+            1,
+            0,
+            6
+          ],
+          "single_worlds": [
+            4,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 14,
+          "mask": 35,
+          "roles": [
+            "A",
+            "R",
+            "V"
+          ],
+          "single_groups": [
+            14,
+            0,
+            14
+          ],
+          "single_worlds": [
+            72,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 4,
+          "mask": 36,
+          "roles": [
+            "C",
+            "V"
+          ],
+          "single_groups": [
+            0,
+            0,
+            4
+          ],
+          "single_worlds": [
+            0,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 12,
+          "mask": 37,
+          "roles": [
+            "A",
+            "C",
+            "V"
+          ],
+          "single_groups": [
+            12,
+            0,
+            12
+          ],
+          "single_worlds": [
+            72,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 12,
+          "mask": 38,
+          "roles": [
+            "R",
+            "C",
+            "V"
+          ],
+          "single_groups": [
+            2,
+            0,
+            12
+          ],
+          "single_worlds": [
+            4,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 28,
+          "mask": 39,
+          "roles": [
+            "A",
+            "R",
+            "C",
+            "V"
+          ],
+          "single_groups": [
+            28,
+            0,
+            28
+          ],
+          "single_worlds": [
+            72,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 4,
+          "mask": 40,
+          "roles": [
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            0,
+            0,
+            4
+          ],
+          "single_worlds": [
+            0,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 12,
+          "mask": 41,
+          "roles": [
+            "A",
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            12,
+            0,
+            12
+          ],
+          "single_worlds": [
+            72,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 12,
+          "mask": 42,
+          "roles": [
+            "R",
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            2,
+            0,
+            12
+          ],
+          "single_worlds": [
+            4,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 28,
+          "mask": 43,
+          "roles": [
+            "A",
+            "R",
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            28,
+            0,
+            28
+          ],
+          "single_worlds": [
+            72,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 8,
+          "mask": 44,
+          "roles": [
+            "C",
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            0,
+            0,
+            8
+          ],
+          "single_worlds": [
+            0,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 24,
+          "mask": 45,
+          "roles": [
+            "A",
+            "C",
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            24,
+            12,
+            24
+          ],
+          "single_worlds": [
+            72,
+            20,
+            72
+          ]
+        },
+        {
+          "groups": 24,
+          "mask": 46,
+          "roles": [
+            "R",
+            "C",
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            4,
+            12,
+            24
+          ],
+          "single_worlds": [
+            4,
+            20,
+            72
+          ]
+        },
+        {
+          "groups": 56,
+          "mask": 47,
+          "roles": [
+            "A",
+            "R",
+            "C",
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            56,
+            56,
+            56
+          ],
+          "single_worlds": [
+            72,
+            72,
+            72
+          ]
+        },
+        {
+          "groups": 3,
+          "mask": 48,
+          "roles": [
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            0,
+            0,
+            3
+          ],
+          "single_worlds": [
+            0,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 9,
+          "mask": 49,
+          "roles": [
+            "A",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            9,
+            0,
+            9
+          ],
+          "single_worlds": [
+            72,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 9,
+          "mask": 50,
+          "roles": [
+            "R",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            3,
+            0,
+            9
+          ],
+          "single_worlds": [
+            12,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 18,
+          "mask": 51,
+          "roles": [
+            "A",
+            "R",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            18,
+            0,
+            18
+          ],
+          "single_worlds": [
+            72,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 6,
+          "mask": 52,
+          "roles": [
+            "C",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            0,
+            0,
+            6
+          ],
+          "single_worlds": [
+            0,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 18,
+          "mask": 53,
+          "roles": [
+            "A",
+            "C",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            18,
+            0,
+            18
+          ],
+          "single_worlds": [
+            72,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 18,
+          "mask": 54,
+          "roles": [
+            "R",
+            "C",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            6,
+            0,
+            18
+          ],
+          "single_worlds": [
+            12,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 36,
+          "mask": 55,
+          "roles": [
+            "A",
+            "R",
+            "C",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            36,
+            0,
+            36
+          ],
+          "single_worlds": [
+            72,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 6,
+          "mask": 56,
+          "roles": [
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            0,
+            0,
+            6
+          ],
+          "single_worlds": [
+            0,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 18,
+          "mask": 57,
+          "roles": [
+            "A",
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            18,
+            0,
+            18
+          ],
+          "single_worlds": [
+            72,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 18,
+          "mask": 58,
+          "roles": [
+            "R",
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            6,
+            0,
+            18
+          ],
+          "single_worlds": [
+            12,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 36,
+          "mask": 59,
+          "roles": [
+            "A",
+            "R",
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            36,
+            0,
+            36
+          ],
+          "single_worlds": [
+            72,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 12,
+          "mask": 60,
+          "roles": [
+            "C",
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            0,
+            0,
+            12
+          ],
+          "single_worlds": [
+            0,
+            0,
+            72
+          ]
+        },
+        {
+          "groups": 36,
+          "mask": 61,
+          "roles": [
+            "A",
+            "C",
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            36,
+            24,
+            36
+          ],
+          "single_worlds": [
+            72,
+            36,
+            72
+          ]
+        },
+        {
+          "groups": 36,
+          "mask": 62,
+          "roles": [
+            "R",
+            "C",
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            12,
+            24,
+            36
+          ],
+          "single_worlds": [
+            12,
+            36,
+            72
+          ]
+        },
+        {
+          "groups": 72,
+          "mask": 63,
+          "roles": [
+            "A",
+            "R",
+            "C",
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            72,
+            72,
+            72
+          ],
+          "single_worlds": [
+            72,
+            72,
+            72
+          ]
+        }
+      ],
+      "minimum_all": {
+        "compare": [
+          {
+            "leave_one_out": {
+              "A": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "013",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ],
+              "C": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "parity",
+                  10,
+                  "within"
+                ]
+              ],
+              "E": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  8,
+                  "within"
+                ]
+              ],
+              "R": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "013",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ]
+            },
+            "mask": 15,
+            "roles": [
+              "A",
+              "R",
+              "C",
+              "E"
+            ]
+          }
+        ],
+        "raw": [
+          {
+            "leave_one_out": {
+              "A": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "12",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ]
+            },
+            "mask": 1,
+            "roles": [
+              "A"
+            ]
+          }
+        ],
+        "verdict": [
+          {
+            "leave_one_out": {
+              "A": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "013",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ],
+              "G": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "late"
+                ]
+              ],
+              "R": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "013",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ]
+            },
+            "mask": 19,
+            "roles": [
+              "A",
+              "R",
+              "G"
+            ]
+          },
+          {
+            "leave_one_out": {
+              "V": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "late"
+                ]
+              ]
+            },
+            "mask": 32,
+            "roles": [
+              "V"
+            ]
+          }
+        ]
+      },
+      "minimum_without_V": {
+        "compare": [
+          {
+            "leave_one_out": {
+              "A": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "013",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ],
+              "C": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "parity",
+                  10,
+                  "within"
+                ]
+              ],
+              "E": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  8,
+                  "within"
+                ]
+              ],
+              "R": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "013",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ]
+            },
+            "mask": 15,
+            "roles": [
+              "A",
+              "R",
+              "C",
+              "E"
+            ]
+          }
+        ],
+        "raw": [
+          {
+            "leave_one_out": {
+              "A": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "12",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ]
+            },
+            "mask": 1,
+            "roles": [
+              "A"
+            ]
+          }
+        ],
+        "verdict": [
+          {
+            "leave_one_out": {
+              "A": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "013",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ],
+              "G": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "late"
+                ]
+              ],
+              "R": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "013",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ]
+            },
+            "mask": 19,
+            "roles": [
+              "A",
+              "R",
+              "G"
+            ]
+          }
+        ]
+      },
+      "worlds": 72
+    },
+    "rules": {
+      "axis_pairs": {
+        "A": {
+          "changed": [
+            108,
+            72,
+            30
+          ],
+          "pairs": 108
+        },
+        "C": {
+          "changed": [
+            0,
+            108,
+            10
+          ],
+          "pairs": 108
+        },
+        "E": {
+          "changed": [
+            0,
+            54,
+            5
+          ],
+          "pairs": 54
+        },
+        "G": {
+          "changed": [
+            0,
+            0,
+            25
+          ],
+          "pairs": 54
+        },
+        "R": {
+          "changed": [
+            0,
+            72,
+            30
+          ],
+          "pairs": 108
+        }
+      },
+      "mask_counts": [
+        {
+          "groups": 1,
+          "mask": 0,
+          "roles": [],
+          "single_groups": [
+            0,
+            0,
+            0
+          ],
+          "single_worlds": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 3,
+          "mask": 1,
+          "roles": [
+            "A"
+          ],
+          "single_groups": [
+            3,
+            0,
+            0
+          ],
+          "single_worlds": [
+            108,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 3,
+          "mask": 2,
+          "roles": [
+            "R"
+          ],
+          "single_groups": [
+            0,
+            0,
+            0
+          ],
+          "single_worlds": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 9,
+          "mask": 3,
+          "roles": [
+            "A",
+            "R"
+          ],
+          "single_groups": [
+            9,
+            0,
+            4
+          ],
+          "single_worlds": [
+            108,
+            0,
+            48
+          ]
+        },
+        {
+          "groups": 3,
+          "mask": 4,
+          "roles": [
+            "C"
+          ],
+          "single_groups": [
+            0,
+            0,
+            0
+          ],
+          "single_worlds": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 9,
+          "mask": 5,
+          "roles": [
+            "A",
+            "C"
+          ],
+          "single_groups": [
+            9,
+            0,
+            0
+          ],
+          "single_worlds": [
+            108,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 9,
+          "mask": 6,
+          "roles": [
+            "R",
+            "C"
+          ],
+          "single_groups": [
+            0,
+            0,
+            0
+          ],
+          "single_worlds": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 27,
+          "mask": 7,
+          "roles": [
+            "A",
+            "R",
+            "C"
+          ],
+          "single_groups": [
+            27,
+            0,
+            12
+          ],
+          "single_worlds": [
+            108,
+            0,
+            48
+          ]
+        },
+        {
+          "groups": 2,
+          "mask": 8,
+          "roles": [
+            "E"
+          ],
+          "single_groups": [
+            0,
+            0,
+            0
+          ],
+          "single_worlds": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 6,
+          "mask": 9,
+          "roles": [
+            "A",
+            "E"
+          ],
+          "single_groups": [
+            6,
+            0,
+            0
+          ],
+          "single_worlds": [
+            108,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 6,
+          "mask": 10,
+          "roles": [
+            "R",
+            "E"
+          ],
+          "single_groups": [
+            0,
+            0,
+            0
+          ],
+          "single_worlds": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 18,
+          "mask": 11,
+          "roles": [
+            "A",
+            "R",
+            "E"
+          ],
+          "single_groups": [
+            18,
+            0,
+            8
+          ],
+          "single_worlds": [
+            108,
+            0,
+            48
+          ]
+        },
+        {
+          "groups": 6,
+          "mask": 12,
+          "roles": [
+            "C",
+            "E"
+          ],
+          "single_groups": [
+            0,
+            0,
+            1
+          ],
+          "single_worlds": [
+            0,
+            0,
+            18
+          ]
+        },
+        {
+          "groups": 18,
+          "mask": 13,
+          "roles": [
+            "A",
+            "C",
+            "E"
+          ],
+          "single_groups": [
+            18,
+            0,
+            3
+          ],
+          "single_worlds": [
+            108,
+            0,
+            18
+          ]
+        },
+        {
+          "groups": 18,
+          "mask": 14,
+          "roles": [
+            "R",
+            "C",
+            "E"
+          ],
+          "single_groups": [
+            0,
+            0,
+            3
+          ],
+          "single_worlds": [
+            0,
+            0,
+            18
+          ]
+        },
+        {
+          "groups": 54,
+          "mask": 15,
+          "roles": [
+            "A",
+            "R",
+            "C",
+            "E"
+          ],
+          "single_groups": [
+            54,
+            54,
+            29
+          ],
+          "single_worlds": [
+            108,
+            108,
+            58
+          ]
+        },
+        {
+          "groups": 2,
+          "mask": 16,
+          "roles": [
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            1
+          ],
+          "single_worlds": [
+            0,
+            0,
+            54
+          ]
+        },
+        {
+          "groups": 6,
+          "mask": 17,
+          "roles": [
+            "A",
+            "G"
+          ],
+          "single_groups": [
+            6,
+            0,
+            3
+          ],
+          "single_worlds": [
+            108,
+            0,
+            54
+          ]
+        },
+        {
+          "groups": 6,
+          "mask": 18,
+          "roles": [
+            "R",
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            3
+          ],
+          "single_worlds": [
+            0,
+            0,
+            54
+          ]
+        },
+        {
+          "groups": 18,
+          "mask": 19,
+          "roles": [
+            "A",
+            "R",
+            "G"
+          ],
+          "single_groups": [
+            18,
+            0,
+            13
+          ],
+          "single_worlds": [
+            108,
+            0,
+            78
+          ]
+        },
+        {
+          "groups": 6,
+          "mask": 20,
+          "roles": [
+            "C",
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            3
+          ],
+          "single_worlds": [
+            0,
+            0,
+            54
+          ]
+        },
+        {
+          "groups": 18,
+          "mask": 21,
+          "roles": [
+            "A",
+            "C",
+            "G"
+          ],
+          "single_groups": [
+            18,
+            0,
+            9
+          ],
+          "single_worlds": [
+            108,
+            0,
+            54
+          ]
+        },
+        {
+          "groups": 18,
+          "mask": 22,
+          "roles": [
+            "R",
+            "C",
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            9
+          ],
+          "single_worlds": [
+            0,
+            0,
+            54
+          ]
+        },
+        {
+          "groups": 54,
+          "mask": 23,
+          "roles": [
+            "A",
+            "R",
+            "C",
+            "G"
+          ],
+          "single_groups": [
+            54,
+            0,
+            49
+          ],
+          "single_worlds": [
+            108,
+            0,
+            98
+          ]
+        },
+        {
+          "groups": 4,
+          "mask": 24,
+          "roles": [
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            2
+          ],
+          "single_worlds": [
+            0,
+            0,
+            54
+          ]
+        },
+        {
+          "groups": 12,
+          "mask": 25,
+          "roles": [
+            "A",
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            12,
+            0,
+            6
+          ],
+          "single_worlds": [
+            108,
+            0,
+            54
+          ]
+        },
+        {
+          "groups": 12,
+          "mask": 26,
+          "roles": [
+            "R",
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            6
+          ],
+          "single_worlds": [
+            0,
+            0,
+            54
+          ]
+        },
+        {
+          "groups": 36,
+          "mask": 27,
+          "roles": [
+            "A",
+            "R",
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            36,
+            0,
+            31
+          ],
+          "single_worlds": [
+            108,
+            0,
+            93
+          ]
+        },
+        {
+          "groups": 12,
+          "mask": 28,
+          "roles": [
+            "C",
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            7
+          ],
+          "single_worlds": [
+            0,
+            0,
+            63
+          ]
+        },
+        {
+          "groups": 36,
+          "mask": 29,
+          "roles": [
+            "A",
+            "C",
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            36,
+            0,
+            21
+          ],
+          "single_worlds": [
+            108,
+            0,
+            63
+          ]
+        },
+        {
+          "groups": 36,
+          "mask": 30,
+          "roles": [
+            "R",
+            "C",
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            21
+          ],
+          "single_worlds": [
+            0,
+            0,
+            63
+          ]
+        },
+        {
+          "groups": 108,
+          "mask": 31,
+          "roles": [
+            "A",
+            "R",
+            "C",
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            108,
+            108,
+            108
+          ],
+          "single_worlds": [
+            108,
+            108,
+            108
+          ]
+        },
+        {
+          "groups": 2,
+          "mask": 32,
+          "roles": [
+            "V"
+          ],
+          "single_groups": [
+            0,
+            0,
+            2
+          ],
+          "single_worlds": [
+            0,
+            0,
+            108
+          ]
+        },
+        {
+          "groups": 6,
+          "mask": 33,
+          "roles": [
+            "A",
+            "V"
+          ],
+          "single_groups": [
+            6,
+            0,
+            6
+          ],
+          "single_worlds": [
+            108,
+            0,
+            108
+          ]
+        },
+        {
+          "groups": 6,
+          "mask": 34,
+          "roles": [
+            "R",
+            "V"
+          ],
+          "single_groups": [
+            1,
+            0,
+            6
+          ],
+          "single_worlds": [
+            5,
+            0,
+            108
+          ]
+        },
+        {
+          "groups": 14,
+          "mask": 35,
+          "roles": [
+            "A",
+            "R",
+            "V"
+          ],
+          "single_groups": [
+            14,
+            0,
+            14
+          ],
+          "single_worlds": [
+            108,
+            0,
+            108
+          ]
+        },
+        {
+          "groups": 6,
+          "mask": 36,
+          "roles": [
+            "C",
+            "V"
+          ],
+          "single_groups": [
+            0,
+            0,
+            6
+          ],
+          "single_worlds": [
+            0,
+            0,
+            108
+          ]
+        },
+        {
+          "groups": 18,
+          "mask": 37,
+          "roles": [
+            "A",
+            "C",
+            "V"
+          ],
+          "single_groups": [
+            18,
+            3,
+            18
+          ],
+          "single_worlds": [
+            108,
+            5,
+            108
+          ]
+        },
+        {
+          "groups": 18,
+          "mask": 38,
+          "roles": [
+            "R",
+            "C",
+            "V"
+          ],
+          "single_groups": [
+            3,
+            3,
+            18
+          ],
+          "single_worlds": [
+            5,
+            5,
+            108
+          ]
+        },
+        {
+          "groups": 42,
+          "mask": 39,
+          "roles": [
+            "A",
+            "R",
+            "C",
+            "V"
+          ],
+          "single_groups": [
+            42,
+            5,
+            42
+          ],
+          "single_worlds": [
+            108,
+            5,
+            108
+          ]
+        },
+        {
+          "groups": 4,
+          "mask": 40,
+          "roles": [
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            0,
+            0,
+            4
+          ],
+          "single_worlds": [
+            0,
+            0,
+            108
+          ]
+        },
+        {
+          "groups": 12,
+          "mask": 41,
+          "roles": [
+            "A",
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            12,
+            0,
+            12
+          ],
+          "single_worlds": [
+            108,
+            0,
+            108
+          ]
+        },
+        {
+          "groups": 12,
+          "mask": 42,
+          "roles": [
+            "R",
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            2,
+            0,
+            12
+          ],
+          "single_worlds": [
+            5,
+            0,
+            108
+          ]
+        },
+        {
+          "groups": 28,
+          "mask": 43,
+          "roles": [
+            "A",
+            "R",
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            28,
+            0,
+            28
+          ],
+          "single_worlds": [
+            108,
+            0,
+            108
+          ]
+        },
+        {
+          "groups": 11,
+          "mask": 44,
+          "roles": [
+            "C",
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            0,
+            0,
+            11
+          ],
+          "single_worlds": [
+            0,
+            0,
+            108
+          ]
+        },
+        {
+          "groups": 33,
+          "mask": 45,
+          "roles": [
+            "A",
+            "C",
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            33,
+            15,
+            33
+          ],
+          "single_worlds": [
+            108,
+            25,
+            108
+          ]
+        },
+        {
+          "groups": 33,
+          "mask": 46,
+          "roles": [
+            "R",
+            "C",
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            5,
+            15,
+            33
+          ],
+          "single_worlds": [
+            5,
+            25,
+            108
+          ]
+        },
+        {
+          "groups": 79,
+          "mask": 47,
+          "roles": [
+            "A",
+            "R",
+            "C",
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            79,
+            79,
+            79
+          ],
+          "single_worlds": [
+            108,
+            108,
+            108
+          ]
+        },
+        {
+          "groups": 3,
+          "mask": 48,
+          "roles": [
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            0,
+            0,
+            3
+          ],
+          "single_worlds": [
+            0,
+            0,
+            108
+          ]
+        },
+        {
+          "groups": 9,
+          "mask": 49,
+          "roles": [
+            "A",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            9,
+            0,
+            9
+          ],
+          "single_worlds": [
+            108,
+            0,
+            108
+          ]
+        },
+        {
+          "groups": 9,
+          "mask": 50,
+          "roles": [
+            "R",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            1,
+            0,
+            9
+          ],
+          "single_worlds": [
+            5,
+            0,
+            108
+          ]
+        },
+        {
+          "groups": 23,
+          "mask": 51,
+          "roles": [
+            "A",
+            "R",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            23,
+            5,
+            23
+          ],
+          "single_worlds": [
+            108,
+            5,
+            108
+          ]
+        },
+        {
+          "groups": 9,
+          "mask": 52,
+          "roles": [
+            "C",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            0,
+            0,
+            9
+          ],
+          "single_worlds": [
+            0,
+            0,
+            108
+          ]
+        },
+        {
+          "groups": 27,
+          "mask": 53,
+          "roles": [
+            "A",
+            "C",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            27,
+            3,
+            27
+          ],
+          "single_worlds": [
+            108,
+            5,
+            108
+          ]
+        },
+        {
+          "groups": 27,
+          "mask": 54,
+          "roles": [
+            "R",
+            "C",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            7,
+            3,
+            27
+          ],
+          "single_worlds": [
+            13,
+            5,
+            108
+          ]
+        },
+        {
+          "groups": 59,
+          "mask": 55,
+          "roles": [
+            "A",
+            "R",
+            "C",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            59,
+            10,
+            59
+          ],
+          "single_worlds": [
+            108,
+            10,
+            108
+          ]
+        },
+        {
+          "groups": 6,
+          "mask": 56,
+          "roles": [
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            0,
+            0,
+            6
+          ],
+          "single_worlds": [
+            0,
+            0,
+            108
+          ]
+        },
+        {
+          "groups": 18,
+          "mask": 57,
+          "roles": [
+            "A",
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            18,
+            0,
+            18
+          ],
+          "single_worlds": [
+            108,
+            0,
+            108
+          ]
+        },
+        {
+          "groups": 18,
+          "mask": 58,
+          "roles": [
+            "R",
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            4,
+            0,
+            18
+          ],
+          "single_worlds": [
+            11,
+            0,
+            108
+          ]
+        },
+        {
+          "groups": 41,
+          "mask": 59,
+          "roles": [
+            "A",
+            "R",
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            41,
+            5,
+            41
+          ],
+          "single_worlds": [
+            108,
+            5,
+            108
+          ]
+        },
+        {
+          "groups": 17,
+          "mask": 60,
+          "roles": [
+            "C",
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            0,
+            0,
+            17
+          ],
+          "single_worlds": [
+            0,
+            0,
+            108
+          ]
+        },
+        {
+          "groups": 51,
+          "mask": 61,
+          "roles": [
+            "A",
+            "C",
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            51,
+            30,
+            51
+          ],
+          "single_worlds": [
+            108,
+            45,
+            108
+          ]
+        },
+        {
+          "groups": 51,
+          "mask": 62,
+          "roles": [
+            "R",
+            "C",
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            15,
+            30,
+            51
+          ],
+          "single_worlds": [
+            15,
+            45,
+            108
+          ]
+        },
+        {
+          "groups": 108,
+          "mask": 63,
+          "roles": [
+            "A",
+            "R",
+            "C",
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            108,
+            108,
+            108
+          ],
+          "single_worlds": [
+            108,
+            108,
+            108
+          ]
+        }
+      ],
+      "minimum_all": {
+        "compare": [
+          {
+            "leave_one_out": {
+              "A": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "013",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ],
+              "C": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "parity",
+                  10,
+                  "within"
+                ]
+              ],
+              "E": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  8,
+                  "within"
+                ]
+              ],
+              "R": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "013",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ]
+            },
+            "mask": 15,
+            "roles": [
+              "A",
+              "R",
+              "C",
+              "E"
+            ]
+          }
+        ],
+        "raw": [
+          {
+            "leave_one_out": {
+              "A": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "12",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ]
+            },
+            "mask": 1,
+            "roles": [
+              "A"
+            ]
+          }
+        ],
+        "verdict": [
+          {
+            "leave_one_out": {
+              "A": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "013",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ],
+              "C": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  8,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "exact_floor",
+                  8,
+                  "within"
+                ]
+              ],
+              "E": [
+                [
+                  "012",
+                  "012",
+                  "exact_floor",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "exact_floor",
+                  8,
+                  "within"
+                ]
+              ],
+              "G": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "late"
+                ]
+              ],
+              "R": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "013",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ]
+            },
+            "mask": 31,
+            "roles": [
+              "A",
+              "R",
+              "C",
+              "E",
+              "G"
+            ]
+          },
+          {
+            "leave_one_out": {
+              "V": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "late"
+                ]
+              ]
+            },
+            "mask": 32,
+            "roles": [
+              "V"
+            ]
+          }
+        ]
+      },
+      "minimum_without_V": {
+        "compare": [
+          {
+            "leave_one_out": {
+              "A": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "013",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ],
+              "C": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "parity",
+                  10,
+                  "within"
+                ]
+              ],
+              "E": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  8,
+                  "within"
+                ]
+              ],
+              "R": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "013",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ]
+            },
+            "mask": 15,
+            "roles": [
+              "A",
+              "R",
+              "C",
+              "E"
+            ]
+          }
+        ],
+        "raw": [
+          {
+            "leave_one_out": {
+              "A": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "12",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ]
+            },
+            "mask": 1,
+            "roles": [
+              "A"
+            ]
+          }
+        ],
+        "verdict": [
+          {
+            "leave_one_out": {
+              "A": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "013",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ],
+              "C": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  8,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "exact_floor",
+                  8,
+                  "within"
+                ]
+              ],
+              "E": [
+                [
+                  "012",
+                  "012",
+                  "exact_floor",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "exact_floor",
+                  8,
+                  "within"
+                ]
+              ],
+              "G": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "late"
+                ]
+              ],
+              "R": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "013",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ]
+            },
+            "mask": 31,
+            "roles": [
+              "A",
+              "R",
+              "C",
+              "E",
+              "G"
+            ]
+          }
+        ]
+      },
+      "worlds": 108
+    },
+    "strings": {
+      "axis_pairs": {
+        "A": {
+          "changed": [
+            192,
+            160,
+            52
+          ],
+          "pairs": 192
+        },
+        "C": {
+          "changed": [
+            0,
+            64,
+            8
+          ],
+          "pairs": 64
+        },
+        "E": {
+          "changed": [
+            0,
+            64,
+            0
+          ],
+          "pairs": 64
+        },
+        "G": {
+          "changed": [
+            0,
+            0,
+            32
+          ],
+          "pairs": 64
+        },
+        "R": {
+          "changed": [
+            0,
+            160,
+            52
+          ],
+          "pairs": 192
+        }
+      },
+      "mask_counts": [
+        {
+          "groups": 1,
+          "mask": 0,
+          "roles": [],
+          "single_groups": [
+            0,
+            0,
+            0
+          ],
+          "single_worlds": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 4,
+          "mask": 1,
+          "roles": [
+            "A"
+          ],
+          "single_groups": [
+            4,
+            0,
+            0
+          ],
+          "single_worlds": [
+            128,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 4,
+          "mask": 2,
+          "roles": [
+            "R"
+          ],
+          "single_groups": [
+            0,
+            0,
+            0
+          ],
+          "single_worlds": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 16,
+          "mask": 3,
+          "roles": [
+            "A",
+            "R"
+          ],
+          "single_groups": [
+            16,
+            0,
+            6
+          ],
+          "single_worlds": [
+            128,
+            0,
+            48
+          ]
+        },
+        {
+          "groups": 2,
+          "mask": 4,
+          "roles": [
+            "C"
+          ],
+          "single_groups": [
+            0,
+            0,
+            0
+          ],
+          "single_worlds": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 8,
+          "mask": 5,
+          "roles": [
+            "A",
+            "C"
+          ],
+          "single_groups": [
+            8,
+            0,
+            0
+          ],
+          "single_worlds": [
+            128,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 8,
+          "mask": 6,
+          "roles": [
+            "R",
+            "C"
+          ],
+          "single_groups": [
+            0,
+            0,
+            0
+          ],
+          "single_worlds": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 32,
+          "mask": 7,
+          "roles": [
+            "A",
+            "R",
+            "C"
+          ],
+          "single_groups": [
+            32,
+            0,
+            16
+          ],
+          "single_worlds": [
+            128,
+            0,
+            64
+          ]
+        },
+        {
+          "groups": 2,
+          "mask": 8,
+          "roles": [
+            "E"
+          ],
+          "single_groups": [
+            0,
+            0,
+            0
+          ],
+          "single_worlds": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 8,
+          "mask": 9,
+          "roles": [
+            "A",
+            "E"
+          ],
+          "single_groups": [
+            8,
+            0,
+            0
+          ],
+          "single_worlds": [
+            128,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 8,
+          "mask": 10,
+          "roles": [
+            "R",
+            "E"
+          ],
+          "single_groups": [
+            0,
+            0,
+            0
+          ],
+          "single_worlds": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 32,
+          "mask": 11,
+          "roles": [
+            "A",
+            "R",
+            "E"
+          ],
+          "single_groups": [
+            32,
+            0,
+            12
+          ],
+          "single_worlds": [
+            128,
+            0,
+            48
+          ]
+        },
+        {
+          "groups": 4,
+          "mask": 12,
+          "roles": [
+            "C",
+            "E"
+          ],
+          "single_groups": [
+            0,
+            0,
+            0
+          ],
+          "single_worlds": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 16,
+          "mask": 13,
+          "roles": [
+            "A",
+            "C",
+            "E"
+          ],
+          "single_groups": [
+            16,
+            0,
+            0
+          ],
+          "single_worlds": [
+            128,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 16,
+          "mask": 14,
+          "roles": [
+            "R",
+            "C",
+            "E"
+          ],
+          "single_groups": [
+            0,
+            0,
+            0
+          ],
+          "single_worlds": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "groups": 64,
+          "mask": 15,
+          "roles": [
+            "A",
+            "R",
+            "C",
+            "E"
+          ],
+          "single_groups": [
+            64,
+            64,
+            32
+          ],
+          "single_worlds": [
+            128,
+            128,
+            64
+          ]
+        },
+        {
+          "groups": 2,
+          "mask": 16,
+          "roles": [
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            1
+          ],
+          "single_worlds": [
+            0,
+            0,
+            64
+          ]
+        },
+        {
+          "groups": 8,
+          "mask": 17,
+          "roles": [
+            "A",
+            "G"
+          ],
+          "single_groups": [
+            8,
+            0,
+            4
+          ],
+          "single_worlds": [
+            128,
+            0,
+            64
+          ]
+        },
+        {
+          "groups": 8,
+          "mask": 18,
+          "roles": [
+            "R",
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            4
+          ],
+          "single_worlds": [
+            0,
+            0,
+            64
+          ]
+        },
+        {
+          "groups": 32,
+          "mask": 19,
+          "roles": [
+            "A",
+            "R",
+            "G"
+          ],
+          "single_groups": [
+            32,
+            0,
+            28
+          ],
+          "single_worlds": [
+            128,
+            0,
+            112
+          ]
+        },
+        {
+          "groups": 4,
+          "mask": 20,
+          "roles": [
+            "C",
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            2
+          ],
+          "single_worlds": [
+            0,
+            0,
+            64
+          ]
+        },
+        {
+          "groups": 16,
+          "mask": 21,
+          "roles": [
+            "A",
+            "C",
+            "G"
+          ],
+          "single_groups": [
+            16,
+            0,
+            8
+          ],
+          "single_worlds": [
+            128,
+            0,
+            64
+          ]
+        },
+        {
+          "groups": 16,
+          "mask": 22,
+          "roles": [
+            "R",
+            "C",
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            8
+          ],
+          "single_worlds": [
+            0,
+            0,
+            64
+          ]
+        },
+        {
+          "groups": 64,
+          "mask": 23,
+          "roles": [
+            "A",
+            "R",
+            "C",
+            "G"
+          ],
+          "single_groups": [
+            64,
+            0,
+            64
+          ],
+          "single_worlds": [
+            128,
+            0,
+            128
+          ]
+        },
+        {
+          "groups": 4,
+          "mask": 24,
+          "roles": [
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            2
+          ],
+          "single_worlds": [
+            0,
+            0,
+            64
+          ]
+        },
+        {
+          "groups": 16,
+          "mask": 25,
+          "roles": [
+            "A",
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            16,
+            0,
+            8
+          ],
+          "single_worlds": [
+            128,
+            0,
+            64
+          ]
+        },
+        {
+          "groups": 16,
+          "mask": 26,
+          "roles": [
+            "R",
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            8
+          ],
+          "single_worlds": [
+            0,
+            0,
+            64
+          ]
+        },
+        {
+          "groups": 64,
+          "mask": 27,
+          "roles": [
+            "A",
+            "R",
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            64,
+            0,
+            56
+          ],
+          "single_worlds": [
+            128,
+            0,
+            112
+          ]
+        },
+        {
+          "groups": 8,
+          "mask": 28,
+          "roles": [
+            "C",
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            4
+          ],
+          "single_worlds": [
+            0,
+            0,
+            64
+          ]
+        },
+        {
+          "groups": 32,
+          "mask": 29,
+          "roles": [
+            "A",
+            "C",
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            32,
+            0,
+            16
+          ],
+          "single_worlds": [
+            128,
+            0,
+            64
+          ]
+        },
+        {
+          "groups": 32,
+          "mask": 30,
+          "roles": [
+            "R",
+            "C",
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            0,
+            0,
+            16
+          ],
+          "single_worlds": [
+            0,
+            0,
+            64
+          ]
+        },
+        {
+          "groups": 128,
+          "mask": 31,
+          "roles": [
+            "A",
+            "R",
+            "C",
+            "E",
+            "G"
+          ],
+          "single_groups": [
+            128,
+            128,
+            128
+          ],
+          "single_worlds": [
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "groups": 2,
+          "mask": 32,
+          "roles": [
+            "V"
+          ],
+          "single_groups": [
+            0,
+            0,
+            2
+          ],
+          "single_worlds": [
+            0,
+            0,
+            128
+          ]
+        },
+        {
+          "groups": 8,
+          "mask": 33,
+          "roles": [
+            "A",
+            "V"
+          ],
+          "single_groups": [
+            8,
+            0,
+            8
+          ],
+          "single_worlds": [
+            128,
+            0,
+            128
+          ]
+        },
+        {
+          "groups": 8,
+          "mask": 34,
+          "roles": [
+            "R",
+            "V"
+          ],
+          "single_groups": [
+            1,
+            0,
+            8
+          ],
+          "single_worlds": [
+            4,
+            0,
+            128
+          ]
+        },
+        {
+          "groups": 26,
+          "mask": 35,
+          "roles": [
+            "A",
+            "R",
+            "V"
+          ],
+          "single_groups": [
+            26,
+            0,
+            26
+          ],
+          "single_worlds": [
+            128,
+            0,
+            128
+          ]
+        },
+        {
+          "groups": 4,
+          "mask": 36,
+          "roles": [
+            "C",
+            "V"
+          ],
+          "single_groups": [
+            0,
+            0,
+            4
+          ],
+          "single_worlds": [
+            0,
+            0,
+            128
+          ]
+        },
+        {
+          "groups": 16,
+          "mask": 37,
+          "roles": [
+            "A",
+            "C",
+            "V"
+          ],
+          "single_groups": [
+            16,
+            0,
+            16
+          ],
+          "single_worlds": [
+            128,
+            0,
+            128
+          ]
+        },
+        {
+          "groups": 16,
+          "mask": 38,
+          "roles": [
+            "R",
+            "C",
+            "V"
+          ],
+          "single_groups": [
+            3,
+            0,
+            16
+          ],
+          "single_worlds": [
+            6,
+            0,
+            128
+          ]
+        },
+        {
+          "groups": 48,
+          "mask": 39,
+          "roles": [
+            "A",
+            "R",
+            "C",
+            "V"
+          ],
+          "single_groups": [
+            48,
+            0,
+            48
+          ],
+          "single_worlds": [
+            128,
+            0,
+            128
+          ]
+        },
+        {
+          "groups": 4,
+          "mask": 40,
+          "roles": [
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            0,
+            0,
+            4
+          ],
+          "single_worlds": [
+            0,
+            0,
+            128
+          ]
+        },
+        {
+          "groups": 16,
+          "mask": 41,
+          "roles": [
+            "A",
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            16,
+            0,
+            16
+          ],
+          "single_worlds": [
+            128,
+            0,
+            128
+          ]
+        },
+        {
+          "groups": 16,
+          "mask": 42,
+          "roles": [
+            "R",
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            2,
+            0,
+            16
+          ],
+          "single_worlds": [
+            4,
+            0,
+            128
+          ]
+        },
+        {
+          "groups": 52,
+          "mask": 43,
+          "roles": [
+            "A",
+            "R",
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            52,
+            8,
+            52
+          ],
+          "single_worlds": [
+            128,
+            8,
+            128
+          ]
+        },
+        {
+          "groups": 8,
+          "mask": 44,
+          "roles": [
+            "C",
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            0,
+            0,
+            8
+          ],
+          "single_worlds": [
+            0,
+            0,
+            128
+          ]
+        },
+        {
+          "groups": 32,
+          "mask": 45,
+          "roles": [
+            "A",
+            "C",
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            32,
+            10,
+            32
+          ],
+          "single_worlds": [
+            128,
+            14,
+            128
+          ]
+        },
+        {
+          "groups": 32,
+          "mask": 46,
+          "roles": [
+            "R",
+            "C",
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            6,
+            10,
+            32
+          ],
+          "single_worlds": [
+            6,
+            14,
+            128
+          ]
+        },
+        {
+          "groups": 96,
+          "mask": 47,
+          "roles": [
+            "A",
+            "R",
+            "C",
+            "E",
+            "V"
+          ],
+          "single_groups": [
+            96,
+            96,
+            96
+          ],
+          "single_worlds": [
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "groups": 3,
+          "mask": 48,
+          "roles": [
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            0,
+            0,
+            3
+          ],
+          "single_worlds": [
+            0,
+            0,
+            128
+          ]
+        },
+        {
+          "groups": 12,
+          "mask": 49,
+          "roles": [
+            "A",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            12,
+            0,
+            12
+          ],
+          "single_worlds": [
+            128,
+            0,
+            128
+          ]
+        },
+        {
+          "groups": 12,
+          "mask": 50,
+          "roles": [
+            "R",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            1,
+            0,
+            12
+          ],
+          "single_worlds": [
+            4,
+            0,
+            128
+          ]
+        },
+        {
+          "groups": 36,
+          "mask": 51,
+          "roles": [
+            "A",
+            "R",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            36,
+            0,
+            36
+          ],
+          "single_worlds": [
+            128,
+            0,
+            128
+          ]
+        },
+        {
+          "groups": 6,
+          "mask": 52,
+          "roles": [
+            "C",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            0,
+            0,
+            6
+          ],
+          "single_worlds": [
+            0,
+            0,
+            128
+          ]
+        },
+        {
+          "groups": 24,
+          "mask": 53,
+          "roles": [
+            "A",
+            "C",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            24,
+            0,
+            24
+          ],
+          "single_worlds": [
+            128,
+            0,
+            128
+          ]
+        },
+        {
+          "groups": 24,
+          "mask": 54,
+          "roles": [
+            "R",
+            "C",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            6,
+            0,
+            24
+          ],
+          "single_worlds": [
+            12,
+            0,
+            128
+          ]
+        },
+        {
+          "groups": 64,
+          "mask": 55,
+          "roles": [
+            "A",
+            "R",
+            "C",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            64,
+            0,
+            64
+          ],
+          "single_worlds": [
+            128,
+            0,
+            128
+          ]
+        },
+        {
+          "groups": 6,
+          "mask": 56,
+          "roles": [
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            0,
+            0,
+            6
+          ],
+          "single_worlds": [
+            0,
+            0,
+            128
+          ]
+        },
+        {
+          "groups": 24,
+          "mask": 57,
+          "roles": [
+            "A",
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            24,
+            0,
+            24
+          ],
+          "single_worlds": [
+            128,
+            0,
+            128
+          ]
+        },
+        {
+          "groups": 24,
+          "mask": 58,
+          "roles": [
+            "R",
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            2,
+            0,
+            24
+          ],
+          "single_worlds": [
+            4,
+            0,
+            128
+          ]
+        },
+        {
+          "groups": 72,
+          "mask": 59,
+          "roles": [
+            "A",
+            "R",
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            72,
+            16,
+            72
+          ],
+          "single_worlds": [
+            128,
+            16,
+            128
+          ]
+        },
+        {
+          "groups": 12,
+          "mask": 60,
+          "roles": [
+            "C",
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            0,
+            0,
+            12
+          ],
+          "single_worlds": [
+            0,
+            0,
+            128
+          ]
+        },
+        {
+          "groups": 48,
+          "mask": 61,
+          "roles": [
+            "A",
+            "C",
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            48,
+            16,
+            48
+          ],
+          "single_worlds": [
+            128,
+            20,
+            128
+          ]
+        },
+        {
+          "groups": 48,
+          "mask": 62,
+          "roles": [
+            "R",
+            "C",
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            12,
+            16,
+            48
+          ],
+          "single_worlds": [
+            12,
+            20,
+            128
+          ]
+        },
+        {
+          "groups": 128,
+          "mask": 63,
+          "roles": [
+            "A",
+            "R",
+            "C",
+            "E",
+            "G",
+            "V"
+          ],
+          "single_groups": [
+            128,
+            128,
+            128
+          ],
+          "single_worlds": [
+            128,
+            128,
+            128
+          ]
+        }
+      ],
+      "minimum_all": {
+        "compare": [
+          {
+            "leave_one_out": {
+              "A": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "013",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ],
+              "C": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "parity",
+                  10,
+                  "within"
+                ]
+              ],
+              "E": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  8,
+                  "within"
+                ]
+              ],
+              "R": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "013",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ]
+            },
+            "mask": 15,
+            "roles": [
+              "A",
+              "R",
+              "C",
+              "E"
+            ]
+          }
+        ],
+        "raw": [
+          {
+            "leave_one_out": {
+              "A": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "12",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ]
+            },
+            "mask": 1,
+            "roles": [
+              "A"
+            ]
+          }
+        ],
+        "verdict": [
+          {
+            "leave_one_out": {
+              "A": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "013",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ],
+              "C": [
+                [
+                  "012",
+                  "014",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "014",
+                  "parity",
+                  10,
+                  "within"
+                ]
+              ],
+              "G": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "late"
+                ]
+              ],
+              "R": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "013",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ]
+            },
+            "mask": 23,
+            "roles": [
+              "A",
+              "R",
+              "C",
+              "G"
+            ]
+          },
+          {
+            "leave_one_out": {
+              "V": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "late"
+                ]
+              ]
+            },
+            "mask": 32,
+            "roles": [
+              "V"
+            ]
+          }
+        ]
+      },
+      "minimum_without_V": {
+        "compare": [
+          {
+            "leave_one_out": {
+              "A": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "013",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ],
+              "C": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "parity",
+                  10,
+                  "within"
+                ]
+              ],
+              "E": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  8,
+                  "within"
+                ]
+              ],
+              "R": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "013",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ]
+            },
+            "mask": 15,
+            "roles": [
+              "A",
+              "R",
+              "C",
+              "E"
+            ]
+          }
+        ],
+        "raw": [
+          {
+            "leave_one_out": {
+              "A": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "12",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ]
+            },
+            "mask": 1,
+            "roles": [
+              "A"
+            ]
+          }
+        ],
+        "verdict": [
+          {
+            "leave_one_out": {
+              "A": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "013",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ],
+              "C": [
+                [
+                  "012",
+                  "014",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "014",
+                  "parity",
+                  10,
+                  "within"
+                ]
+              ],
+              "G": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "late"
+                ]
+              ],
+              "R": [
+                [
+                  "012",
+                  "012",
+                  "exact",
+                  10,
+                  "within"
+                ],
+                [
+                  "012",
+                  "013",
+                  "exact",
+                  10,
+                  "within"
+                ]
+              ]
+            },
+            "mask": 23,
+            "roles": [
+              "A",
+              "R",
+              "C",
+              "G"
+            ]
+          }
+        ]
+      },
+      "worlds": 128
+    }
+  },
+  "role_order": [
+    "A",
+    "R",
+    "C",
+    "E",
+    "G",
+    "V"
+  ],
+  "scope": {
+    "V_not_actual_execution_witness": true,
+    "actual_judge_consumption": "unknown",
+    "historical_programs_executed": 0,
+    "mask_sufficiency_not_outcome_probability": true,
+    "new_product_trials": 0,
+    "ordinal_not_clock": true,
+    "synthetic_only": true
+  },
+  "source_anchors": {
+    "archive_workspace_copies": [
+      314,
+      316
+    ],
+    "checker_call": 278,
+    "exclude_inputs": 311,
+    "historical_consumption_verified": false,
+    "judge_invocation_lines": [
+      402,
+      403
+    ],
+    "paths": 4,
+    "static_order_only": true
+  },
+  "synthetic_envelope": {
+    "all_use_without_close": {
+      "conflicts": [],
+      "ignored": 0,
+      "inference": {
+        "compatible_worlds": 1,
+        "endpoints": {
+          "compare": {
+            "classes": 1,
+            "identified": true,
+            "value": [
+              12,
+              12,
+              "exact"
+            ]
+          },
+          "raw": {
+            "classes": 1,
+            "identified": true,
+            "value": "012"
+          },
+          "verdict": {
+            "classes": 1,
+            "identified": true,
+            "value": true
+          }
+        }
+      },
+      "observed_roles": [
+        "A",
+        "R",
+        "C",
+        "E",
+        "G"
+      ],
+      "state": "partial"
+    },
+    "archive_only": {
+      "conflicts": [],
+      "ignored": 5,
+      "inference": {
+        "compatible_worlds": 72,
+        "endpoints": {
+          "compare": {
+            "classes": 16,
+            "identified": false,
+            "value": null
+          },
+          "raw": {
+            "classes": 3,
+            "identified": false,
+            "value": null
+          },
+          "verdict": {
+            "classes": 2,
+            "identified": false,
+            "value": null
+          }
+        }
+      },
+      "observed_roles": [],
+      "state": "unscoped"
+    },
+    "boolean_gate_refused": {
+      "conflicts": [
+        "invalid_role_value"
+      ],
+      "ignored": 0,
+      "inference": null,
+      "observed_roles": [],
+      "state": "conflict"
+    },
+    "closed_missing_role": {
+      "conflicts": [
+        "closure_missing_role"
+      ],
+      "ignored": 0,
+      "inference": null,
+      "observed_roles": [],
+      "state": "conflict"
+    },
+    "closed_positive": {
+      "conflicts": [],
+      "ignored": 0,
+      "inference": {
+        "compatible_worlds": 1,
+        "endpoints": {
+          "compare": {
+            "classes": 1,
+            "identified": true,
+            "value": [
+              12,
+              12,
+              "exact"
+            ]
+          },
+          "raw": {
+            "classes": 1,
+            "identified": true,
+            "value": "012"
+          },
+          "verdict": {
+            "classes": 1,
+            "identified": true,
+            "value": true
+          }
+        }
+      },
+      "observed_roles": [
+        "A",
+        "R",
+        "C",
+        "E",
+        "G",
+        "V"
+      ],
+      "state": "closed"
+    },
+    "different_value_duplicate": {
+      "conflicts": [
+        "duplicate_value_role"
+      ],
+      "ignored": 0,
+      "inference": null,
+      "observed_roles": [],
+      "state": "conflict"
+    },
+    "integer_vote_refused": {
+      "conflicts": [
+        "invalid_role_value"
+      ],
+      "ignored": 0,
+      "inference": null,
+      "observed_roles": [],
+      "state": "conflict"
+    },
+    "one_use_without_close": {
+      "conflicts": [],
+      "ignored": 0,
+      "inference": {
+        "compatible_worlds": 24,
+        "endpoints": {
+          "compare": {
+            "classes": 8,
+            "identified": false,
+            "value": null
+          },
+          "raw": {
+            "classes": 1,
+            "identified": true,
+            "value": "012"
+          },
+          "verdict": {
+            "classes": 2,
+            "identified": false,
+            "value": null
+          }
+        }
+      },
+      "observed_roles": [
+        "A"
+      ],
+      "state": "partial"
+    },
+    "open_after_close": {
+      "conflicts": [
+        "anchor_order",
+        "outside_known_bounds"
+      ],
+      "ignored": 0,
+      "inference": null,
+      "observed_roles": [],
+      "state": "conflict"
+    },
+    "other_attempt_equal_ignored": {
+      "conflicts": [],
+      "ignored": 1,
+      "inference": {
+        "compatible_worlds": 1,
+        "endpoints": {
+          "compare": {
+            "classes": 1,
+            "identified": true,
+            "value": [
+              12,
+              12,
+              "exact"
+            ]
+          },
+          "raw": {
+            "classes": 1,
+            "identified": true,
+            "value": "012"
+          },
+          "verdict": {
+            "classes": 1,
+            "identified": true,
+            "value": true
+          }
+        }
+      },
+      "observed_roles": [
+        "A",
+        "R",
+        "C",
+        "E",
+        "G"
+      ],
+      "state": "closed"
+    },
+    "partial_vote_contradicted": {
+      "conflicts": [
+        "value_constraint_conflict"
+      ],
+      "ignored": 0,
+      "inference": null,
+      "observed_roles": [],
+      "state": "conflict"
+    },
+    "same_value_duplicate": {
+      "conflicts": [
+        "duplicate_value_role"
+      ],
+      "ignored": 0,
+      "inference": null,
+      "observed_roles": [],
+      "state": "conflict"
+    },
+    "sole_close_all_use": {
+      "conflicts": [],
+      "ignored": 0,
+      "inference": {
+        "compatible_worlds": 1,
+        "endpoints": {
+          "compare": {
+            "classes": 1,
+            "identified": true,
+            "value": [
+              12,
+              12,
+              "exact"
+            ]
+          },
+          "raw": {
+            "classes": 1,
+            "identified": true,
+            "value": "012"
+          },
+          "verdict": {
+            "classes": 1,
+            "identified": true,
+            "value": true
+          }
+        }
+      },
+      "observed_roles": [
+        "A",
+        "R",
+        "C",
+        "E",
+        "G"
+      ],
+      "state": "partial"
+    },
+    "use_before_open": {
+      "conflicts": [
+        "outside_known_bounds"
+      ],
+      "ignored": 0,
+      "inference": null,
+      "observed_roles": [],
+      "state": "conflict"
+    },
+    "vote_after_close": {
+      "conflicts": [
+        "outside_known_bounds"
+      ],
+      "ignored": 0,
+      "inference": null,
+      "observed_roles": [],
+      "state": "conflict"
+    },
+    "vote_vs_all_use": {
+      "conflicts": [
+        "value_constraint_conflict"
+      ],
+      "ignored": 0,
+      "inference": null,
+      "observed_roles": [],
+      "state": "conflict"
+    },
+    "vote_without_candidate": {
+      "conflicts": [],
+      "ignored": 0,
+      "inference": {
+        "compatible_worlds": 20,
+        "endpoints": {
+          "compare": {
+            "classes": 8,
+            "identified": false,
+            "value": null
+          },
+          "raw": {
+            "classes": 3,
+            "identified": false,
+            "value": null
+          },
+          "verdict": {
+            "classes": 1,
+            "identified": true,
+            "value": true
+          }
+        }
+      },
+      "observed_roles": [
+        "V"
+      ],
+      "state": "partial"
+    },
+    "wrong_nonce_ignored": {
+      "conflicts": [],
+      "ignored": 1,
+      "inference": {
+        "compatible_worlds": 72,
+        "endpoints": {
+          "compare": {
+            "classes": 16,
+            "identified": false,
+            "value": null
+          },
+          "raw": {
+            "classes": 3,
+            "identified": false,
+            "value": null
+          },
+          "verdict": {
+            "classes": 2,
+            "identified": false,
+            "value": null
+          }
+        }
+      },
+      "observed_roles": [],
+      "state": "partial"
+    },
+    "wrong_producer_ignored": {
+      "conflicts": [
+        "closure_missing_role"
+      ],
+      "ignored": 1,
+      "inference": null,
+      "observed_roles": [],
+      "state": "conflict"
+    }
+  }
+}
