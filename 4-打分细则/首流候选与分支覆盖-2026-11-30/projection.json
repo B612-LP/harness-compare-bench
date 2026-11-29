@@ -1,0 +1,525 @@
+{
+  "schema": "chat-choice-fixed-1",
+  "slots": [
+    {
+      "derived": {
+        "assume_one": {
+          "comparison": "unique",
+          "envelope": "closed",
+          "expected_count": 1,
+          "historic_bytes": true,
+          "keys": 1,
+          "matches": 1,
+          "observed": 1,
+          "scope": "complete",
+          "sentinel": true,
+          "states": {
+            "closed": 1,
+            "invalid": 0,
+            "open": 0
+          },
+          "unresolved": 0
+        },
+        "bad_args_second": {
+          "comparison": "unknown",
+          "envelope": "closed",
+          "expected_count": 2,
+          "historic_bytes": false,
+          "keys": 1,
+          "matches": 1,
+          "observed": 2,
+          "scope": "open_choice",
+          "sentinel": true,
+          "states": {
+            "closed": 1,
+            "invalid": 1,
+            "open": 0
+          },
+          "unresolved": 1
+        },
+        "bad_index": {
+          "comparison": "unknown",
+          "envelope": "invalid",
+          "expected_count": 2,
+          "historic_bytes": false,
+          "keys": null,
+          "matches": null,
+          "observed": null,
+          "scope": "invalid_envelope",
+          "sentinel": true,
+          "states": null,
+          "unresolved": null
+        },
+        "distinct_key": {
+          "comparison": "unique",
+          "envelope": "closed",
+          "expected_count": 2,
+          "historic_bytes": false,
+          "keys": 1,
+          "matches": 1,
+          "observed": 2,
+          "scope": "complete",
+          "sentinel": true,
+          "states": {
+            "closed": 2,
+            "invalid": 0,
+            "open": 0
+          },
+          "unresolved": 0
+        },
+        "duplicate_index": {
+          "comparison": "unknown",
+          "envelope": "invalid",
+          "expected_count": 2,
+          "historic_bytes": false,
+          "keys": null,
+          "matches": null,
+          "observed": null,
+          "scope": "invalid_envelope",
+          "sentinel": true,
+          "states": null,
+          "unresolved": null
+        },
+        "extra_second": {
+          "comparison": "unknown",
+          "envelope": "closed",
+          "expected_count": 1,
+          "historic_bytes": false,
+          "keys": 2,
+          "matches": 2,
+          "observed": 2,
+          "scope": "unexpected_scope",
+          "sentinel": true,
+          "states": {
+            "closed": 2,
+            "invalid": 0,
+            "open": 0
+          },
+          "unresolved": 0
+        },
+        "late_second": {
+          "comparison": "unknown",
+          "envelope": "closed",
+          "expected_count": 2,
+          "historic_bytes": false,
+          "keys": 1,
+          "matches": 1,
+          "observed": 2,
+          "scope": "open_choice",
+          "sentinel": true,
+          "states": {
+            "closed": 1,
+            "invalid": 1,
+            "open": 0
+          },
+          "unresolved": 1
+        },
+        "legal_reframe": {
+          "comparison": "multiple",
+          "envelope": "closed",
+          "expected_count": 2,
+          "historic_bytes": false,
+          "keys": 2,
+          "matches": 2,
+          "observed": 2,
+          "scope": "complete",
+          "sentinel": true,
+          "states": {
+            "closed": 2,
+            "invalid": 0,
+            "open": 0
+          },
+          "unresolved": 0
+        },
+        "missing_second": {
+          "comparison": "unknown",
+          "envelope": "closed",
+          "expected_count": 2,
+          "historic_bytes": true,
+          "keys": 1,
+          "matches": 1,
+          "observed": 1,
+          "scope": "missing_expected",
+          "sentinel": true,
+          "states": {
+            "closed": 1,
+            "invalid": 0,
+            "open": 0
+          },
+          "unresolved": 1
+        },
+        "no_sentinel": {
+          "comparison": "unknown",
+          "envelope": "no_sentinel",
+          "expected_count": 2,
+          "historic_bytes": false,
+          "keys": 2,
+          "matches": 2,
+          "observed": 2,
+          "scope": "open_stream",
+          "sentinel": false,
+          "states": {
+            "closed": 2,
+            "invalid": 0,
+            "open": 0
+          },
+          "unresolved": 0
+        },
+        "open_second": {
+          "comparison": "unknown",
+          "envelope": "closed",
+          "expected_count": 2,
+          "historic_bytes": false,
+          "keys": 1,
+          "matches": 1,
+          "observed": 2,
+          "scope": "open_choice",
+          "sentinel": true,
+          "states": {
+            "closed": 1,
+            "invalid": 0,
+            "open": 1
+          },
+          "unresolved": 1
+        },
+        "same_both": {
+          "comparison": "multiple",
+          "envelope": "closed",
+          "expected_count": 2,
+          "historic_bytes": false,
+          "keys": 2,
+          "matches": 2,
+          "observed": 2,
+          "scope": "complete",
+          "sentinel": true,
+          "states": {
+            "closed": 2,
+            "invalid": 0,
+            "open": 0
+          },
+          "unresolved": 0
+        },
+        "same_key_other_args": {
+          "comparison": "unique",
+          "envelope": "closed",
+          "expected_count": 2,
+          "historic_bytes": false,
+          "keys": 2,
+          "matches": 1,
+          "observed": 2,
+          "scope": "complete",
+          "sentinel": true,
+          "states": {
+            "closed": 2,
+            "invalid": 0,
+            "open": 0
+          },
+          "unresolved": 0
+        },
+        "scope_mismatch": {
+          "comparison": "unknown",
+          "envelope": "closed",
+          "expected_count": 1,
+          "historic_bytes": true,
+          "keys": 1,
+          "matches": 1,
+          "observed": 1,
+          "scope": "scope_mismatch",
+          "sentinel": true,
+          "states": {
+            "closed": 1,
+            "invalid": 0,
+            "open": 0
+          },
+          "unresolved": 1
+        }
+      },
+      "files": 7,
+      "latent": {
+        "candidate_count": 2,
+        "distinct_choices": true,
+        "same_h_bytes": true,
+        "same_h_projection": true,
+        "same_observation_bytes": true
+      },
+      "original": {
+        "comparison": "unknown",
+        "envelope": "closed",
+        "expected_count": null,
+        "historic_bytes": true,
+        "keys": 1,
+        "matches": 1,
+        "observed": 1,
+        "scope": "unknown_expected",
+        "sentinel": true,
+        "states": {
+          "closed": 1,
+          "invalid": 0,
+          "open": 0
+        },
+        "unresolved": 0
+      },
+      "request_n_present": false
+    },
+    {
+      "derived": {
+        "assume_one": {
+          "comparison": "unique",
+          "envelope": "closed",
+          "expected_count": 1,
+          "historic_bytes": true,
+          "keys": 1,
+          "matches": 1,
+          "observed": 1,
+          "scope": "complete",
+          "sentinel": true,
+          "states": {
+            "closed": 1,
+            "invalid": 0,
+            "open": 0
+          },
+          "unresolved": 0
+        },
+        "bad_args_second": {
+          "comparison": "unknown",
+          "envelope": "closed",
+          "expected_count": 2,
+          "historic_bytes": false,
+          "keys": 1,
+          "matches": 1,
+          "observed": 2,
+          "scope": "open_choice",
+          "sentinel": true,
+          "states": {
+            "closed": 1,
+            "invalid": 1,
+            "open": 0
+          },
+          "unresolved": 1
+        },
+        "bad_index": {
+          "comparison": "unknown",
+          "envelope": "invalid",
+          "expected_count": 2,
+          "historic_bytes": false,
+          "keys": null,
+          "matches": null,
+          "observed": null,
+          "scope": "invalid_envelope",
+          "sentinel": true,
+          "states": null,
+          "unresolved": null
+        },
+        "distinct_key": {
+          "comparison": "unique",
+          "envelope": "closed",
+          "expected_count": 2,
+          "historic_bytes": false,
+          "keys": 1,
+          "matches": 1,
+          "observed": 2,
+          "scope": "complete",
+          "sentinel": true,
+          "states": {
+            "closed": 2,
+            "invalid": 0,
+            "open": 0
+          },
+          "unresolved": 0
+        },
+        "duplicate_index": {
+          "comparison": "unknown",
+          "envelope": "invalid",
+          "expected_count": 2,
+          "historic_bytes": false,
+          "keys": null,
+          "matches": null,
+          "observed": null,
+          "scope": "invalid_envelope",
+          "sentinel": true,
+          "states": null,
+          "unresolved": null
+        },
+        "extra_second": {
+          "comparison": "unknown",
+          "envelope": "closed",
+          "expected_count": 1,
+          "historic_bytes": false,
+          "keys": 2,
+          "matches": 2,
+          "observed": 2,
+          "scope": "unexpected_scope",
+          "sentinel": true,
+          "states": {
+            "closed": 2,
+            "invalid": 0,
+            "open": 0
+          },
+          "unresolved": 0
+        },
+        "late_second": {
+          "comparison": "unknown",
+          "envelope": "closed",
+          "expected_count": 2,
+          "historic_bytes": false,
+          "keys": 1,
+          "matches": 1,
+          "observed": 2,
+          "scope": "open_choice",
+          "sentinel": true,
+          "states": {
+            "closed": 1,
+            "invalid": 1,
+            "open": 0
+          },
+          "unresolved": 1
+        },
+        "legal_reframe": {
+          "comparison": "multiple",
+          "envelope": "closed",
+          "expected_count": 2,
+          "historic_bytes": false,
+          "keys": 2,
+          "matches": 2,
+          "observed": 2,
+          "scope": "complete",
+          "sentinel": true,
+          "states": {
+            "closed": 2,
+            "invalid": 0,
+            "open": 0
+          },
+          "unresolved": 0
+        },
+        "missing_second": {
+          "comparison": "unknown",
+          "envelope": "closed",
+          "expected_count": 2,
+          "historic_bytes": true,
+          "keys": 1,
+          "matches": 1,
+          "observed": 1,
+          "scope": "missing_expected",
+          "sentinel": true,
+          "states": {
+            "closed": 1,
+            "invalid": 0,
+            "open": 0
+          },
+          "unresolved": 1
+        },
+        "no_sentinel": {
+          "comparison": "unknown",
+          "envelope": "no_sentinel",
+          "expected_count": 2,
+          "historic_bytes": false,
+          "keys": 2,
+          "matches": 2,
+          "observed": 2,
+          "scope": "open_stream",
+          "sentinel": false,
+          "states": {
+            "closed": 2,
+            "invalid": 0,
+            "open": 0
+          },
+          "unresolved": 0
+        },
+        "open_second": {
+          "comparison": "unknown",
+          "envelope": "closed",
+          "expected_count": 2,
+          "historic_bytes": false,
+          "keys": 1,
+          "matches": 1,
+          "observed": 2,
+          "scope": "open_choice",
+          "sentinel": true,
+          "states": {
+            "closed": 1,
+            "invalid": 0,
+            "open": 1
+          },
+          "unresolved": 1
+        },
+        "same_both": {
+          "comparison": "multiple",
+          "envelope": "closed",
+          "expected_count": 2,
+          "historic_bytes": false,
+          "keys": 2,
+          "matches": 2,
+          "observed": 2,
+          "scope": "complete",
+          "sentinel": true,
+          "states": {
+            "closed": 2,
+            "invalid": 0,
+            "open": 0
+          },
+          "unresolved": 0
+        },
+        "same_key_other_args": {
+          "comparison": "unique",
+          "envelope": "closed",
+          "expected_count": 2,
+          "historic_bytes": false,
+          "keys": 2,
+          "matches": 1,
+          "observed": 2,
+          "scope": "complete",
+          "sentinel": true,
+          "states": {
+            "closed": 2,
+            "invalid": 0,
+            "open": 0
+          },
+          "unresolved": 0
+        },
+        "scope_mismatch": {
+          "comparison": "unknown",
+          "envelope": "closed",
+          "expected_count": 1,
+          "historic_bytes": true,
+          "keys": 1,
+          "matches": 1,
+          "observed": 1,
+          "scope": "scope_mismatch",
+          "sentinel": true,
+          "states": {
+            "closed": 1,
+            "invalid": 0,
+            "open": 0
+          },
+          "unresolved": 1
+        }
+      },
+      "files": 7,
+      "latent": {
+        "candidate_count": 2,
+        "distinct_choices": true,
+        "same_h_bytes": true,
+        "same_h_projection": true,
+        "same_observation_bytes": true
+      },
+      "original": {
+        "comparison": "unknown",
+        "envelope": "closed",
+        "expected_count": null,
+        "historic_bytes": true,
+        "keys": 1,
+        "matches": 1,
+        "observed": 1,
+        "scope": "unknown_expected",
+        "sentinel": true,
+        "states": {
+          "closed": 1,
+          "invalid": 0,
+          "open": 0
+        },
+        "unresolved": 0
+      },
+      "request_n_present": false
+    }
+  ]
+}
