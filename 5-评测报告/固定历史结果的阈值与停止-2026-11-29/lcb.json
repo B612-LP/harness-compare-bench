@@ -1,0 +1,208 @@
+{
+  "canonical_indices": {
+    "abc387_f": [
+      0,
+      1,
+      2
+    ],
+    "abc388_f": [
+      0,
+      1,
+      2
+    ],
+    "abc388_g": [
+      0,
+      1
+    ],
+    "abc389_g": [
+      0,
+      1,
+      2
+    ]
+  },
+  "controls_separate": {
+    "doubao": {
+      "counts": {
+        "example": {
+          "pass": 11
+        },
+        "other": {
+          "pass": 160
+        }
+      },
+      "score": 100.0,
+      "stops": {}
+    },
+    "workbuddy": {
+      "counts": {
+        "example": {
+          "missing": 3,
+          "pass": 8
+        },
+        "other": {
+          "missing": 40,
+          "pass": 120
+        }
+      },
+      "score": 75.0,
+      "stops": {
+        "abc389_g": [
+          "missing",
+          -1,
+          "none"
+        ]
+      }
+    }
+  },
+  "direct_pin_coverage": {
+    "freeze-20261029-v2": [],
+    "freeze-20261029-v4": [],
+    "freeze-20261031-wb-v2": [
+      "checker.py",
+      "problems.json",
+      "truth.json"
+    ]
+  },
+  "formal": {
+    "codex": {
+      "binding": "embedded_public_object_equal",
+      "counts": {
+        "example": {
+          "pass": 11
+        },
+        "other": {
+          "pass": 160
+        }
+      },
+      "rule": "freeze-20261029-v2",
+      "score": 100.0,
+      "stops": {}
+    },
+    "doubao": {
+      "binding": "compatible_score_and_adjacent_file_reference_only",
+      "counts": {
+        "example": {
+          "pass": 11
+        },
+        "other": {
+          "after_stop": 39,
+          "pass": 120,
+          "timeout": 1
+        }
+      },
+      "rule": "freeze-20261029-v4",
+      "score": 75.0,
+      "stops": {
+        "abc389_g": [
+          "timeout",
+          3,
+          "other"
+        ]
+      }
+    },
+    "dsh": {
+      "binding": "embedded_public_object_equal",
+      "counts": {
+        "example": {
+          "pass": 11
+        },
+        "other": {
+          "pass": 160
+        }
+      },
+      "rule": "freeze-20261029-v2",
+      "score": 100.0,
+      "stops": {}
+    },
+    "workbuddy": {
+      "binding": "derived_log_digest_and_public_object_equal",
+      "counts": {
+        "example": {
+          "pass": 11
+        },
+        "other": {
+          "pass": 160
+        }
+      },
+      "rule": "freeze-20261031-wb-v2",
+      "score": 100.0,
+      "stops": {}
+    },
+    "yuanbao": {
+      "binding": "compatible_score_and_adjacent_file_reference_only",
+      "counts": {
+        "example": {
+          "missing": 11
+        },
+        "other": {
+          "missing": 160
+        }
+      },
+      "rule": "freeze-20261029-v4",
+      "score": 0.0,
+      "stops": {
+        "abc387_f": [
+          "missing",
+          -1,
+          "none"
+        ],
+        "abc388_f": [
+          "missing",
+          -1,
+          "none"
+        ],
+        "abc388_g": [
+          "missing",
+          -1,
+          "none"
+        ],
+        "abc389_g": [
+          "missing",
+          -1,
+          "none"
+        ]
+      }
+    }
+  },
+  "formal_aggregate": {
+    "example": {
+      "missing": 11,
+      "pass": 44
+    },
+    "other": {
+      "after_stop": 39,
+      "missing": 160,
+      "pass": 600,
+      "timeout": 1
+    }
+  },
+  "near_case": "same non-example stop class can bind different input without ordered truth; original ordered pin rejects swap",
+  "read_blob_sha256s": {
+    "2-用例/lcb-recent-hard-4/checker.py": "63845361deb0949eba4193b7a2fff34569d7750d9e1b1b29405b28c0223b8ee9",
+    "2-用例/lcb-recent-hard-4/inputs/problems.json": "0ce2f9c1eee0039fa9cfc7cd9969d99118d3fba4ac41571c49d9f5289592a673",
+    "2-用例/lcb-recent-hard-4/truth.json": "8a9ae6deb4d088b011348d5245d18697f5df5b8b65390c7679c6a8d539c90d14",
+    "3-表现现场/r1029-desktop-auto/judge/runs/doubao__lcb-recent-hard-4/checker.json": "3b3be8ff43800bdf91389361afb3ac70cf0a96e0e8a4727e6405daa8e39b935f",
+    "3-表现现场/r1029-desktop-auto/judge/runs/workbuddy__lcb-recent-hard-4/checker.json": "667bfb6f3039137c8ed4131d806e442c7c09f3a6da19615bdf23e15e84bb749b",
+    "3-表现现场/r1030-formal-a1/runs/codex__lcb-recent-hard-4/checker.stdout.json": "b1714a6e159309f8bc744e09091868db6dbd5fd7646b373482598f4acf2a96a3",
+    "3-表现现场/r1030-formal-a1/runs/codex__lcb-recent-hard-4/score-receipt.json": "67014b21936bd2a90cb7aa8eee714aeef8806cfafd4cab32c82106e19aa4b94e",
+    "3-表现现场/r1030-formal-a1/runs/dsh__lcb-recent-hard-4/checker.stdout.json": "b1714a6e159309f8bc744e09091868db6dbd5fd7646b373482598f4acf2a96a3",
+    "3-表现现场/r1030-formal-a1/runs/dsh__lcb-recent-hard-4/score-receipt.json": "4172075a6c7350b4a14adde5ed1f2215958b28e870285d10ad4bd822a771c8ce",
+    "3-表现现场/r1101-formal-b1/runs/doubao__lcb-recent-hard-4/checker.stdout.json": "e95435699edc795d943729a5ad80b5338fecb7b73b0b03f05f53ab6dac88e995",
+    "3-表现现场/r1101-formal-b1/runs/doubao__lcb-recent-hard-4/score-receipt.json": "94970c02da9c143fbcc6de0e069c7dedb627d1f605d7a82648872d24231708dd",
+    "3-表现现场/r1101-formal-b1/runs/yuanbao__lcb-recent-hard-4/checker.stdout.json": "9b9fb9d05a395fb8288b507d552d21cb2cbe7b47599cba528ca3990cc9b8eba7",
+    "3-表现现场/r1101-formal-b1/runs/yuanbao__lcb-recent-hard-4/score-receipt.json": "6ec372d7cca3c16e72172efe3af753d3badac5b3ab50b95a873b40ae37f5366f",
+    "3-表现现场/r20261031-wb-replacement/runs/lcb-recent-hard-4/checker.stdout.json": "b1714a6e159309f8bc744e09091868db6dbd5fd7646b373482598f4acf2a96a3",
+    "3-表现现场/r20261031-wb-replacement/runs/lcb-recent-hard-4/checker.stdout.public-derived.log": "3b3be8ff43800bdf91389361afb3ac70cf0a96e0e8a4727e6405daa8e39b935f",
+    "3-表现现场/r20261031-wb-replacement/runs/lcb-recent-hard-4/score-receipt.json": "ac3061db576c63b382e601eff63e5df4d0b8c0d09fcc34d3e2137a74959c2b2f",
+    "4-打分细则/可信冻结-2026-10-29-v2/freeze.lock.json": "262847272e55eca7808f8816f8d11d6068f4b3bb6466acad54ff0d1f58cf9fa7",
+    "4-打分细则/可信冻结-2026-10-29-v4/freeze.lock.json": "1cf8fa8a217c45aa3331ea552b38e91059776afd6c8a07d511f0d085c33a3e25",
+    "4-打分细则/可信冻结-20261031-wb-v2/freeze.lock.json": "e2f52839c444f9e7430110ddae26e719e0c59a89d57fd432901801bff2bc36d7"
+  },
+  "root": "2297074a0db904e71bb03bb0fa645ebd6b332cd9",
+  "same_sample_input_rest_indices": {
+    "abc388_f": [
+      17,
+      30
+    ]
+  }
+}
