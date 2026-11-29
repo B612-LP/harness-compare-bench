@@ -1,0 +1,974 @@
+{
+  "admitted_formal": 25,
+  "bird_guard_AST_equal": true,
+  "by_track": {
+    "A_same_model": {
+      "all_frozen_inputs_attested_by_guard": 6,
+      "all_guard_targets_attested": 8,
+      "both_full_prep_and_full_frozen_guard": 6,
+      "both_full_prep_and_full_guard_targets": 8,
+      "frozen_input_slots": 76,
+      "full_preparation_claim": 10,
+      "guard_claim_assessed_slots_min_max": [
+        36,
+        44
+      ],
+      "guard_pass_true": 10,
+      "guard_target_slots": 44,
+      "historic_reward_grouped": {
+        "0": {
+          "full_guard_target_slots": 2,
+          "slot_count": 4
+        },
+        "1": {
+          "full_guard_target_slots": 6,
+          "slot_count": 6
+        }
+      },
+      "preparation_matching_slots": 76,
+      "slots": 10,
+      "unknown_preparation_claim": 0
+    },
+    "B_native": {
+      "all_frozen_inputs_attested_by_guard": 6,
+      "all_guard_targets_attested": 8,
+      "both_full_prep_and_full_frozen_guard": 0,
+      "both_full_prep_and_full_guard_targets": 0,
+      "frozen_input_slots": 76,
+      "full_preparation_claim": 0,
+      "guard_claim_assessed_slots_min_max": [
+        36,
+        44
+      ],
+      "guard_pass_true": 10,
+      "guard_target_slots": 44,
+      "historic_reward_grouped": {
+        "0": {
+          "full_guard_target_slots": 3,
+          "slot_count": 5
+        },
+        "1": {
+          "full_guard_target_slots": 5,
+          "slot_count": 5
+        }
+      },
+      "preparation_matching_slots": 0,
+      "slots": 10,
+      "unknown_preparation_claim": 10
+    },
+    "W_gateway": {
+      "all_frozen_inputs_attested_by_guard": 3,
+      "all_guard_targets_attested": 4,
+      "both_full_prep_and_full_frozen_guard": 0,
+      "both_full_prep_and_full_guard_targets": 0,
+      "frozen_input_slots": 38,
+      "full_preparation_claim": 0,
+      "guard_claim_assessed_slots_min_max": [
+        18,
+        22
+      ],
+      "guard_pass_true": 5,
+      "guard_target_slots": 22,
+      "historic_reward_grouped": {
+        "0": {
+          "full_guard_target_slots": 1,
+          "slot_count": 2
+        },
+        "1": {
+          "full_guard_target_slots": 3,
+          "slot_count": 3
+        }
+      },
+      "preparation_matching_slots": 0,
+      "slots": 5,
+      "unknown_preparation_claim": 5
+    }
+  },
+  "cases": {
+    "bird-ca-schools-15": {
+      "abstract": {
+        "boolean_true_counts": {
+          "0": 1,
+          "1": 4,
+          "2": 6,
+          "3": 4,
+          "4": 1
+        },
+        "controls": {
+          "all_equal": [
+            true,
+            "count_4",
+            4
+          ],
+          "applicable_empty": [
+            true,
+            "unverified",
+            0
+          ],
+          "one_conflict": [
+            false,
+            "fail",
+            null
+          ],
+          "one_equal": [
+            true,
+            "count_1",
+            1
+          ]
+        },
+        "inconsistent_no_container_states_excluded": 0,
+        "same_full_success_note_counts": {
+          "4": 1
+        },
+        "ternary_opportunities": 81
+      },
+      "compatible_counts": [
+        4
+      ],
+      "frozen_inputs": 4,
+      "guard_targets": 4,
+      "rule": "check_present_declared_locations",
+      "sample_slots": 5,
+      "source_versions": 2
+    },
+    "dabstep-payments-10": {
+      "abstract": {
+        "boolean_true_counts": {
+          "0": 1,
+          "1": 7,
+          "2": 21,
+          "3": 35,
+          "4": 35,
+          "5": 21,
+          "6": 7,
+          "7": 1
+        },
+        "controls": {
+          "all_equal": [
+            true,
+            "count_7",
+            7
+          ],
+          "applicable_empty": [
+            true,
+            "unverified",
+            0
+          ],
+          "one_conflict": [
+            false,
+            "fail",
+            null
+          ],
+          "one_equal": [
+            true,
+            "count_1",
+            1
+          ]
+        },
+        "inconsistent_no_container_states_excluded": 0,
+        "same_full_success_note_counts": {
+          "7": 1
+        },
+        "ternary_opportunities": 2187
+      },
+      "compatible_counts": [
+        7
+      ],
+      "frozen_inputs": 7,
+      "guard_targets": 7,
+      "rule": "first_candidate_per_declared_name",
+      "sample_slots": 5,
+      "source_versions": 1
+    },
+    "exercism-py-6": {
+      "abstract": {
+        "boolean_true_counts": {
+          "0": 1,
+          "6": 1
+        },
+        "controls": {
+          "all_equal": [
+            true,
+            "count_6",
+            6
+          ],
+          "applicable_empty": [
+            false,
+            "fail",
+            null
+          ],
+          "no_container": [
+            true,
+            "unverified",
+            0
+          ],
+          "one_conflict": [
+            false,
+            "fail",
+            null
+          ],
+          "one_equal": [
+            false,
+            "fail",
+            null
+          ]
+        },
+        "inconsistent_no_container_states_excluded": 728,
+        "same_full_success_note_counts": {
+          "6": 1
+        },
+        "ternary_opportunities": 730
+      },
+      "compatible_counts": [
+        6
+      ],
+      "frozen_inputs": 19,
+      "guard_targets": 6,
+      "rule": "all_named_test_files_if_container_applicable",
+      "sample_slots": 5,
+      "source_versions": 1
+    },
+    "lcb-recent-hard-4": {
+      "abstract": {
+        "boolean_true_counts": {
+          "0": 1,
+          "1": 1
+        },
+        "controls": {
+          "all_equal": [
+            true,
+            "count_1",
+            1
+          ],
+          "applicable_empty": [
+            true,
+            "unverified",
+            0
+          ],
+          "one_conflict": [
+            false,
+            "fail",
+            null
+          ],
+          "one_equal": [
+            true,
+            "count_1",
+            1
+          ]
+        },
+        "inconsistent_no_container_states_excluded": 0,
+        "same_full_success_note_counts": {
+          "1": 1
+        },
+        "ternary_opportunities": 3
+      },
+      "compatible_counts": [
+        1
+      ],
+      "frozen_inputs": 1,
+      "guard_targets": 1,
+      "rule": "first_candidate_for_single_named_object",
+      "sample_slots": 5,
+      "source_versions": 1
+    },
+    "tb-cargo-plan": {
+      "abstract": {
+        "boolean_true_counts": {
+          "0": 1,
+          "1": 4,
+          "2": 6,
+          "3": 4,
+          "4": 1
+        },
+        "controls": {
+          "all_equal": [
+            true,
+            "ok",
+            4
+          ],
+          "applicable_empty": [
+            true,
+            "ok",
+            0
+          ],
+          "no_container": [
+            false,
+            "not_applicable_fails",
+            0
+          ],
+          "one_conflict": [
+            false,
+            "fail",
+            null
+          ],
+          "one_equal": [
+            true,
+            "ok",
+            1
+          ]
+        },
+        "inconsistent_no_container_states_excluded": 80,
+        "same_full_success_note_counts": {
+          "0": 1,
+          "1": 4,
+          "2": 6,
+          "3": 4,
+          "4": 1
+        },
+        "ternary_opportunities": 82
+      },
+      "compatible_counts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "frozen_inputs": 7,
+      "guard_targets": 4,
+      "rule": "check_present_named_data_if_container_exists",
+      "sample_slots": 5,
+      "source_versions": 1
+    }
+  },
+  "controls": {
+    "integer_pass_refused": true,
+    "same_digest_different_stage_not_a_join": true,
+    "unrelated_count_refused": true
+  },
+  "historical_attempts": 30,
+  "not_admitted": 5,
+  "physical_runtime_product_consumption": "unknown_not_instrumented",
+  "pinned_objects": 102,
+  "pinned_paths": 106,
+  "rows": [
+    {
+      "all_frozen_inputs_attested_by_guard": true,
+      "all_guard_targets_attested": true,
+      "carrier_scope": "nested_stdout_and_meta_same",
+      "case": "bird-ca-schools-15",
+      "frozen_inputs": 4,
+      "guard_claims_compatible_check_counts": [
+        4
+      ],
+      "guard_pass": true,
+      "guard_targets": 4,
+      "old_reward": 1,
+      "preparation": {
+        "different": 0,
+        "entries": 4,
+        "extra": 0,
+        "matching": 4,
+        "missing": 0,
+        "state": "full_manifest_claim_match"
+      },
+      "product": "codex",
+      "track": "A_same_model"
+    },
+    {
+      "all_frozen_inputs_attested_by_guard": true,
+      "all_guard_targets_attested": true,
+      "carrier_scope": "nested_stdout_and_meta_same",
+      "case": "dabstep-payments-10",
+      "frozen_inputs": 7,
+      "guard_claims_compatible_check_counts": [
+        7
+      ],
+      "guard_pass": true,
+      "guard_targets": 7,
+      "old_reward": 0,
+      "preparation": {
+        "different": 0,
+        "entries": 7,
+        "extra": 0,
+        "matching": 7,
+        "missing": 0,
+        "state": "full_manifest_claim_match"
+      },
+      "product": "codex",
+      "track": "A_same_model"
+    },
+    {
+      "all_frozen_inputs_attested_by_guard": false,
+      "all_guard_targets_attested": true,
+      "carrier_scope": "nested_stdout_and_meta_same",
+      "case": "exercism-py-6",
+      "frozen_inputs": 19,
+      "guard_claims_compatible_check_counts": [
+        6
+      ],
+      "guard_pass": true,
+      "guard_targets": 6,
+      "old_reward": 1,
+      "preparation": {
+        "different": 0,
+        "entries": 19,
+        "extra": 0,
+        "matching": 19,
+        "missing": 0,
+        "state": "full_manifest_claim_match"
+      },
+      "product": "codex",
+      "track": "A_same_model"
+    },
+    {
+      "all_frozen_inputs_attested_by_guard": true,
+      "all_guard_targets_attested": true,
+      "carrier_scope": "nested_stdout_and_meta_same",
+      "case": "lcb-recent-hard-4",
+      "frozen_inputs": 1,
+      "guard_claims_compatible_check_counts": [
+        1
+      ],
+      "guard_pass": true,
+      "guard_targets": 1,
+      "old_reward": 1,
+      "preparation": {
+        "different": 0,
+        "entries": 1,
+        "extra": 0,
+        "matching": 1,
+        "missing": 0,
+        "state": "full_manifest_claim_match"
+      },
+      "product": "codex",
+      "track": "A_same_model"
+    },
+    {
+      "all_frozen_inputs_attested_by_guard": false,
+      "all_guard_targets_attested": false,
+      "carrier_scope": "nested_stdout_and_meta_same",
+      "case": "tb-cargo-plan",
+      "frozen_inputs": 7,
+      "guard_claims_compatible_check_counts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "guard_pass": true,
+      "guard_targets": 4,
+      "old_reward": 0,
+      "preparation": {
+        "different": 0,
+        "entries": 7,
+        "extra": 0,
+        "matching": 7,
+        "missing": 0,
+        "state": "full_manifest_claim_match"
+      },
+      "product": "codex",
+      "track": "A_same_model"
+    },
+    {
+      "all_frozen_inputs_attested_by_guard": true,
+      "all_guard_targets_attested": true,
+      "carrier_scope": "nested_stdout_and_meta_same",
+      "case": "bird-ca-schools-15",
+      "frozen_inputs": 4,
+      "guard_claims_compatible_check_counts": [
+        4
+      ],
+      "guard_pass": true,
+      "guard_targets": 4,
+      "old_reward": 1,
+      "preparation": {
+        "different": 0,
+        "entries": 4,
+        "extra": 0,
+        "matching": 4,
+        "missing": 0,
+        "state": "full_manifest_claim_match"
+      },
+      "product": "dsh",
+      "track": "A_same_model"
+    },
+    {
+      "all_frozen_inputs_attested_by_guard": true,
+      "all_guard_targets_attested": true,
+      "carrier_scope": "nested_stdout_and_meta_same",
+      "case": "dabstep-payments-10",
+      "frozen_inputs": 7,
+      "guard_claims_compatible_check_counts": [
+        7
+      ],
+      "guard_pass": true,
+      "guard_targets": 7,
+      "old_reward": 0,
+      "preparation": {
+        "different": 0,
+        "entries": 7,
+        "extra": 0,
+        "matching": 7,
+        "missing": 0,
+        "state": "full_manifest_claim_match"
+      },
+      "product": "dsh",
+      "track": "A_same_model"
+    },
+    {
+      "all_frozen_inputs_attested_by_guard": false,
+      "all_guard_targets_attested": true,
+      "carrier_scope": "nested_stdout_and_meta_same",
+      "case": "exercism-py-6",
+      "frozen_inputs": 19,
+      "guard_claims_compatible_check_counts": [
+        6
+      ],
+      "guard_pass": true,
+      "guard_targets": 6,
+      "old_reward": 1,
+      "preparation": {
+        "different": 0,
+        "entries": 19,
+        "extra": 0,
+        "matching": 19,
+        "missing": 0,
+        "state": "full_manifest_claim_match"
+      },
+      "product": "dsh",
+      "track": "A_same_model"
+    },
+    {
+      "all_frozen_inputs_attested_by_guard": true,
+      "all_guard_targets_attested": true,
+      "carrier_scope": "nested_stdout_and_meta_same",
+      "case": "lcb-recent-hard-4",
+      "frozen_inputs": 1,
+      "guard_claims_compatible_check_counts": [
+        1
+      ],
+      "guard_pass": true,
+      "guard_targets": 1,
+      "old_reward": 1,
+      "preparation": {
+        "different": 0,
+        "entries": 1,
+        "extra": 0,
+        "matching": 1,
+        "missing": 0,
+        "state": "full_manifest_claim_match"
+      },
+      "product": "dsh",
+      "track": "A_same_model"
+    },
+    {
+      "all_frozen_inputs_attested_by_guard": false,
+      "all_guard_targets_attested": false,
+      "carrier_scope": "nested_stdout_and_meta_same",
+      "case": "tb-cargo-plan",
+      "frozen_inputs": 7,
+      "guard_claims_compatible_check_counts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "guard_pass": true,
+      "guard_targets": 4,
+      "old_reward": 0,
+      "preparation": {
+        "different": 0,
+        "entries": 7,
+        "extra": 0,
+        "matching": 7,
+        "missing": 0,
+        "state": "full_manifest_claim_match"
+      },
+      "product": "dsh",
+      "track": "A_same_model"
+    },
+    {
+      "all_frozen_inputs_attested_by_guard": true,
+      "all_guard_targets_attested": true,
+      "carrier_scope": "separate_registered_stdout",
+      "case": "bird-ca-schools-15",
+      "frozen_inputs": 4,
+      "guard_claims_compatible_check_counts": [
+        4
+      ],
+      "guard_pass": true,
+      "guard_targets": 4,
+      "old_reward": 1,
+      "preparation": {
+        "different": null,
+        "entries": null,
+        "extra": null,
+        "matching": null,
+        "missing": null,
+        "state": "unknown_absent_field"
+      },
+      "product": "doubao",
+      "track": "B_native"
+    },
+    {
+      "all_frozen_inputs_attested_by_guard": true,
+      "all_guard_targets_attested": true,
+      "carrier_scope": "separate_registered_stdout",
+      "case": "dabstep-payments-10",
+      "frozen_inputs": 7,
+      "guard_claims_compatible_check_counts": [
+        7
+      ],
+      "guard_pass": true,
+      "guard_targets": 7,
+      "old_reward": 0,
+      "preparation": {
+        "different": null,
+        "entries": null,
+        "extra": null,
+        "matching": null,
+        "missing": null,
+        "state": "unknown_absent_field"
+      },
+      "product": "doubao",
+      "track": "B_native"
+    },
+    {
+      "all_frozen_inputs_attested_by_guard": false,
+      "all_guard_targets_attested": true,
+      "carrier_scope": "separate_registered_stdout",
+      "case": "exercism-py-6",
+      "frozen_inputs": 19,
+      "guard_claims_compatible_check_counts": [
+        6
+      ],
+      "guard_pass": true,
+      "guard_targets": 6,
+      "old_reward": 1,
+      "preparation": {
+        "different": null,
+        "entries": null,
+        "extra": null,
+        "matching": null,
+        "missing": null,
+        "state": "unknown_absent_field"
+      },
+      "product": "doubao",
+      "track": "B_native"
+    },
+    {
+      "all_frozen_inputs_attested_by_guard": true,
+      "all_guard_targets_attested": true,
+      "carrier_scope": "separate_registered_stdout",
+      "case": "lcb-recent-hard-4",
+      "frozen_inputs": 1,
+      "guard_claims_compatible_check_counts": [
+        1
+      ],
+      "guard_pass": true,
+      "guard_targets": 1,
+      "old_reward": 1,
+      "preparation": {
+        "different": null,
+        "entries": null,
+        "extra": null,
+        "matching": null,
+        "missing": null,
+        "state": "unknown_absent_field"
+      },
+      "product": "doubao",
+      "track": "B_native"
+    },
+    {
+      "all_frozen_inputs_attested_by_guard": false,
+      "all_guard_targets_attested": false,
+      "carrier_scope": "separate_registered_stdout",
+      "case": "tb-cargo-plan",
+      "frozen_inputs": 7,
+      "guard_claims_compatible_check_counts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "guard_pass": true,
+      "guard_targets": 4,
+      "old_reward": 0,
+      "preparation": {
+        "different": null,
+        "entries": null,
+        "extra": null,
+        "matching": null,
+        "missing": null,
+        "state": "unknown_absent_field"
+      },
+      "product": "doubao",
+      "track": "B_native"
+    },
+    {
+      "all_frozen_inputs_attested_by_guard": true,
+      "all_guard_targets_attested": true,
+      "carrier_scope": "separate_registered_stdout",
+      "case": "bird-ca-schools-15",
+      "frozen_inputs": 4,
+      "guard_claims_compatible_check_counts": [
+        4
+      ],
+      "guard_pass": true,
+      "guard_targets": 4,
+      "old_reward": 1,
+      "preparation": {
+        "different": null,
+        "entries": null,
+        "extra": null,
+        "matching": null,
+        "missing": null,
+        "state": "unknown_absent_field"
+      },
+      "product": "yuanbao",
+      "track": "B_native"
+    },
+    {
+      "all_frozen_inputs_attested_by_guard": true,
+      "all_guard_targets_attested": true,
+      "carrier_scope": "separate_registered_stdout",
+      "case": "dabstep-payments-10",
+      "frozen_inputs": 7,
+      "guard_claims_compatible_check_counts": [
+        7
+      ],
+      "guard_pass": true,
+      "guard_targets": 7,
+      "old_reward": 0,
+      "preparation": {
+        "different": null,
+        "entries": null,
+        "extra": null,
+        "matching": null,
+        "missing": null,
+        "state": "unknown_absent_field"
+      },
+      "product": "yuanbao",
+      "track": "B_native"
+    },
+    {
+      "all_frozen_inputs_attested_by_guard": false,
+      "all_guard_targets_attested": true,
+      "carrier_scope": "separate_registered_stdout",
+      "case": "exercism-py-6",
+      "frozen_inputs": 19,
+      "guard_claims_compatible_check_counts": [
+        6
+      ],
+      "guard_pass": true,
+      "guard_targets": 6,
+      "old_reward": 1,
+      "preparation": {
+        "different": null,
+        "entries": null,
+        "extra": null,
+        "matching": null,
+        "missing": null,
+        "state": "unknown_absent_field"
+      },
+      "product": "yuanbao",
+      "track": "B_native"
+    },
+    {
+      "all_frozen_inputs_attested_by_guard": true,
+      "all_guard_targets_attested": true,
+      "carrier_scope": "separate_registered_stdout",
+      "case": "lcb-recent-hard-4",
+      "frozen_inputs": 1,
+      "guard_claims_compatible_check_counts": [
+        1
+      ],
+      "guard_pass": true,
+      "guard_targets": 1,
+      "old_reward": 0,
+      "preparation": {
+        "different": null,
+        "entries": null,
+        "extra": null,
+        "matching": null,
+        "missing": null,
+        "state": "unknown_absent_field"
+      },
+      "product": "yuanbao",
+      "track": "B_native"
+    },
+    {
+      "all_frozen_inputs_attested_by_guard": false,
+      "all_guard_targets_attested": false,
+      "carrier_scope": "separate_registered_stdout",
+      "case": "tb-cargo-plan",
+      "frozen_inputs": 7,
+      "guard_claims_compatible_check_counts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "guard_pass": true,
+      "guard_targets": 4,
+      "old_reward": 0,
+      "preparation": {
+        "different": null,
+        "entries": null,
+        "extra": null,
+        "matching": null,
+        "missing": null,
+        "state": "unknown_absent_field"
+      },
+      "product": "yuanbao",
+      "track": "B_native"
+    },
+    {
+      "all_frozen_inputs_attested_by_guard": true,
+      "all_guard_targets_attested": true,
+      "carrier_scope": "separate_registered_parsed_derivative",
+      "case": "bird-ca-schools-15",
+      "frozen_inputs": 4,
+      "guard_claims_compatible_check_counts": [
+        4
+      ],
+      "guard_pass": true,
+      "guard_targets": 4,
+      "old_reward": 1,
+      "preparation": {
+        "different": null,
+        "entries": null,
+        "extra": null,
+        "matching": null,
+        "missing": null,
+        "state": "unknown_absent_field"
+      },
+      "product": "workbuddy",
+      "track": "W_gateway"
+    },
+    {
+      "all_frozen_inputs_attested_by_guard": true,
+      "all_guard_targets_attested": true,
+      "carrier_scope": "separate_registered_parsed_derivative",
+      "case": "dabstep-payments-10",
+      "frozen_inputs": 7,
+      "guard_claims_compatible_check_counts": [
+        7
+      ],
+      "guard_pass": true,
+      "guard_targets": 7,
+      "old_reward": 0,
+      "preparation": {
+        "different": null,
+        "entries": null,
+        "extra": null,
+        "matching": null,
+        "missing": null,
+        "state": "unknown_absent_field"
+      },
+      "product": "workbuddy",
+      "track": "W_gateway"
+    },
+    {
+      "all_frozen_inputs_attested_by_guard": false,
+      "all_guard_targets_attested": true,
+      "carrier_scope": "separate_registered_parsed_derivative",
+      "case": "exercism-py-6",
+      "frozen_inputs": 19,
+      "guard_claims_compatible_check_counts": [
+        6
+      ],
+      "guard_pass": true,
+      "guard_targets": 6,
+      "old_reward": 1,
+      "preparation": {
+        "different": null,
+        "entries": null,
+        "extra": null,
+        "matching": null,
+        "missing": null,
+        "state": "unknown_absent_field"
+      },
+      "product": "workbuddy",
+      "track": "W_gateway"
+    },
+    {
+      "all_frozen_inputs_attested_by_guard": true,
+      "all_guard_targets_attested": true,
+      "carrier_scope": "separate_registered_parsed_derivative",
+      "case": "lcb-recent-hard-4",
+      "frozen_inputs": 1,
+      "guard_claims_compatible_check_counts": [
+        1
+      ],
+      "guard_pass": true,
+      "guard_targets": 1,
+      "old_reward": 1,
+      "preparation": {
+        "different": null,
+        "entries": null,
+        "extra": null,
+        "matching": null,
+        "missing": null,
+        "state": "unknown_absent_field"
+      },
+      "product": "workbuddy",
+      "track": "W_gateway"
+    },
+    {
+      "all_frozen_inputs_attested_by_guard": false,
+      "all_guard_targets_attested": false,
+      "carrier_scope": "separate_registered_parsed_derivative",
+      "case": "tb-cargo-plan",
+      "frozen_inputs": 7,
+      "guard_claims_compatible_check_counts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "guard_pass": true,
+      "guard_targets": 4,
+      "old_reward": 0,
+      "preparation": {
+        "different": null,
+        "entries": null,
+        "extra": null,
+        "matching": null,
+        "missing": null,
+        "state": "unknown_absent_field"
+      },
+      "product": "workbuddy",
+      "track": "W_gateway"
+    }
+  ],
+  "static_runner": {
+    "A_archiver_does_not_reinventory_same_field": true,
+    "A_archiver_excludes_inputs_tree": true,
+    "A_preparer_hashes_copied_inputs": true,
+    "physical_runtime_source_verified": false
+  },
+  "summary": {
+    "all_frozen_inputs_attested_by_guard": 15,
+    "all_guard_targets_attested": 20,
+    "both_full_prep_and_full_frozen_guard": 6,
+    "both_full_prep_and_full_guard_targets": 8,
+    "frozen_input_slots": 190,
+    "full_preparation_claim": 10,
+    "guard_claim_assessed_slots_min_max": [
+      90,
+      110
+    ],
+    "guard_pass_true": 25,
+    "guard_target_slots": 110,
+    "historic_reward_grouped": {
+      "0": {
+        "full_guard_target_slots": 6,
+        "slot_count": 11
+      },
+      "1": {
+        "full_guard_target_slots": 14,
+        "slot_count": 14
+      }
+    },
+    "preparation_matching_slots": 76,
+    "slots": 25,
+    "unknown_preparation_claim": 15
+  }
+}
