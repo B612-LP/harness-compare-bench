@@ -1,6 +1,6 @@
 # 独立作答重考 · 2026-11-30
 
-本版只用于 WorkBuddy 高档的 DABstep、LiveCodeBench 两格。原 DABstep 轨迹有读到历史作答的证据，原 LiveCodeBench 轨迹有检索并返回外部题解的证据；两格原裁定保持无效。新版重考是独立条件，不回填原两档矩阵，也不改正式冻结分数。
+本版只用于 WorkBuddy 高档的 DABstep、LiveCodeBench 两格。原 DABstep 轨迹有读到历史作答的证据，原 LiveCodeBench 轨迹有检索并返回外部题解的证据；两格原裁定保持无效。[新版重考结果](<../../3-表现现场/r20261130-wb-high-retake/README.md>)独立报告，不回填原两档矩阵，也不改正式冻结分数。
 
 ## 实际提示词如何组成
 
