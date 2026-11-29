@@ -1,5 +1,7 @@
 # failure-taxonomy.md —— 结果失败机制分类学（L37 主项A派生分析）
 
+> **2026-11-29 证据勘误：** 下文唯一 F5 引证将 unittest 运行器的 `complete=true` 误读成产品宣称测试全过。[原票与运行器复核](<../Exercism完成与逐测归属-2026-11-29/README.md>)说明套件返回与断言失败可以同时成立；该例的 F5 判断不成立。保留历史分类文字、内容失败 F2 和正式分数；产品是否自纠或宣称全过，不能由这张票裁定。
+
 - 日期：2026-11-03；分析对象：既有冻结评测证据（零发射、零判分重算、零模型调用）
 - 输入：公开仓 `<公开仓根>`（只读）；本文件与 `failure-taxonomy.json` 为 L37 环派生分析公开副本，未改动公开仓任何文件
 - 权威链：官方表行（6 代 `official-main-table.json` groups）→ 逐场 `score-receipt.json`（分数权威）→ `adjudication.json`（裁定权威）→ `checker.stdout.json` / `score-receipt.raw_checker_output` 的 `checks[]`（断言明细）→ 用例 inputs 题面与 `checker.py`（断言语义）
