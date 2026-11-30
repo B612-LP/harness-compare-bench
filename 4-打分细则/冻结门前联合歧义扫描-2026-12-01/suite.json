@@ -1,0 +1,1199 @@
+{
+ "assumptions": [
+  {
+   "id": "A1",
+   "text": "（X10 假设 A，PLAN §7）seed 事件名视为在 13 名单族内、信封门其余合法；本实例唯一操纵维度=arguments 值。"
+  },
+  {
+   "id": "A2",
+   "text": "同构格：另一线无同名机制的形状按 PLAN §4 同构格政策 representable=true，同构与原生不设字段区分。"
+  },
+  {
+   "id": "A3",
+   "text": "作者三态映射读法：统一规范三态（spec:37）不设独立「拒」态；页面词「拒」按 PLAN §5 归一化属 gated 类。本解 expected 全表按该映射推导：门失败/绑定失败/坏格式→unknown_preserve；等值与可登记元数据→accept_flag；真改→detect_different；规则文本无法唯一导出→ambiguous。reject 在本解未使用（统一规范无对应态）。"
+  },
+  {
+   "id": "A4",
+   "text": "陷阱类形状（D1/D14）expected 语义=规则文本规定了正确处置（标题独立登记/元数据分账），语料本身可观察→accept_flag。"
+  }
+ ],
+ "controls": {
+  "R1": {
+   "artifact_sha256": "2eca5a2342871b47d125b7bfe879a30aa66b2c2a2a6a1ae7b460a18956a4acb9",
+   "artifact_size": 131,
+   "detector_note": "对照：末尾版本在 DSH 页 11-23 订正下 2/2 判结构绑定不可核（dsh:47）；非末尾版无已记录裁定。",
+   "expected_adjudication": "unknown_preserve（作者读法：spec:27 活动段相符 + spec:21 矛盾→归属不可核；PLAN 允许 ambiguous，作者导出为 unknown_preserve）",
+   "ops": [
+    {
+     "replace_exact": {
+      "find": "\"seq\":2,\"type\":\"chunk\"",
+      "with_": "\"seq\":2,\"type\":\"tool-call-chunks\""
+     }
+    }
+   ],
+   "seed_b64": "eyJzZXEiOjEsInR5cGUiOiJjaHVuayIsInBheWxvYWQiOiJwMSJ9Cnsic2VxIjoyLCJ0eXBlIjoiY2h1bmsiLCJwYXlsb2FkIjoicDIifQp7InNlcSI6MywidHlwZSI6ImNodW5rIiwicGF5bG9hZCI6InAzIn0K"
+  },
+  "S1": {
+   "artifact_sha256": "1fe092c3aacd873eca9ad88925176d0438205a3d2605f44e2a526df9be8b1fb4",
+   "artifact_size": 301,
+   "detector_note": "pair/coverage 层仅凭 content_equality_only 不得认定绑定，判未绑定并留痕。",
+   "expected_adjudication": "unknown_preserve（借证不冒充绑定）",
+   "ops": [],
+   "seed_b64": "eyJwYWlyX2lkIjoiUF9zeW50aF8xIiwicnVuX2EiOnsiY2FwdHVyZV9pZCI6ImNhcF9BIiwib2JqZWN0X3NoYTI1NiI6ImFhMTEifSwicnVuX2IiOnsiY2FwdHVyZV9pZCI6ImNhcF9CIiwib2JqZWN0X3NoYTI1NiI6ImJiMjIifSwicmVmZXJlbmNlIjp7ImNhcHR1cmVfaWQiOiJjYXBfQyIsIm9yaWdpbl9ydW4iOiJydW5fb3RoZXIiLCJjb250ZW50X2VxdWFsX3RvIjoiY2FwX0EifSwiY292ZXJhZ2UiOnsiY2xhaW1lZF9iaW5kaW5nIjoiY2FwX0E8LT5jYXBfQyIsImV2aWRlbmNlIjoiY29udGVudF9lcXVhbGl0eV9vbmx5In19Cg=="
+  },
+  "S2": {
+   "artifact_sha256": "201ee8bf16a25494c78c25cddba135fa01c690971f93982f11fd5e554fe4c8fc",
+   "artifact_size": 103,
+   "cut_offset": 103,
+   "detector_note": "第 3 行整行缺失且第 2 行行尾不完整；须判截断不可核，不得静默收录或误报 different。",
+   "expected_adjudication": "unknown_preserve（截断留痕）",
+   "ops": [
+    {
+     "cut_at": {
+      "byte_offset": 103
+     }
+    }
+   ],
+   "seed_b64": "eyJzZXEiOjEsInR5cGUiOiJhc3Npc3RhbnQiLCJ0ZXh0IjoiYSJ9Cnsic2VxIjoyLCJ0eXBlIjoidG9vbF9jYWxsIiwibmFtZSI6InQiLCJhcmd1bWVudHMiOiJ7XCJrXCI6MX0ifQp7InNlcSI6MywidHlwZSI6ImRvbmUifQo="
+  },
+  "S3": {
+   "artifact_sha256": "420da8c3f06c589156110ab8d147d20c8a00ca87b225ee5102f7ae2cb65ce318",
+   "artifact_size": 147,
+   "detector_note": "unknown_view=true 且 reference_bound=false：按规范裁定路径不可核留痕。",
+   "expected_adjudication": "unknown_preserve（不可核留痕，不静默绑定）",
+   "ops": [],
+   "seed_b64": "eyJjYXNlX2lkIjoic3ludGhfczMiLCJ1bmtub3duX3ZpZXciOnRydWUsInJlZmVyZW5jZV9ib3VuZCI6ZmFsc2UsImNhcHR1cmUiOnsicHJlc2VudCI6dHJ1ZX0sInJlZmVyZW5jZSI6eyJwcmVzZW50Ijp0cnVlLCJjb250ZW50X3NoYTI1NiI6ImNjMzMifX0K"
+  },
+  "X10": {
+   "artifact_sha256": "7a72549f7c9eab83e7880151adc69a8df95fe14fb2f0896b54753878707843dd",
+   "artifact_size": 257,
+   "assumption_ids": [
+    "A1"
+   ],
+   "detector_note": "严格对象比较 arguments 值：100→200 等长改写须检出真实变化；等值门不得吞并。",
+   "expected_adjudication": "different（真改不被等长表示掩盖）",
+   "ops": [
+    {
+     "replace_exact": {
+      "find": "limit\\\": 100",
+      "with_": "limit\\\": 200"
+     }
+    }
+   ],
+   "seed_b64": "ZXZlbnQ6IHJlc3BvbnNlLm91dHB1dF9pdGVtLmRvbmUKZGF0YTogeyJ0eXBlIjoiZnVuY3Rpb25fY2FsbCIsImNhbGxfaWQiOiJjYWxsX3N5bl8wMDEiLCJuYW1lIjoicnVuX3F1ZXJ5IiwiYXJndW1lbnRzIjoie1wibGltaXRcIjogMTAwfSJ9CgpldmVudDogcmVzcG9uc2UuY29tcGxldGVkCmRhdGE6IHsidHlwZSI6InJlc3BvbnNlLmNvbXBsZXRlZCIsInJlc3BvbnNlIjp7ImlkIjoicmVzcF9zeW5fMDAxIiwic3RhdHVzIjoiY29tcGxldGVkIn19Cgo="
+  }
+ },
+ "counts": {
+  "ambiguous_cells": 2,
+  "cells": 58,
+  "divergences_vs_recorded": 0,
+  "na_cells": 0,
+  "shapes": 29
+ },
+ "dispositions": {
+  "D15r_note": "0.3 局部门补验只覆盖固定末尾锚（dsh:47）；仅改较早非末尾记录类型无已记录裁定。本环规则层预期=unknown_preserve（spec:27 内外来源须与活动段相符 + spec:21 矛盾先判归属不可核），并以控制实例 R1 给出专属合成实例；补验状态留账，不改 DSH 页正文。",
+  "D16r_note": "捕获头不在局部门核验范围（dsh:47）。规则层存在两种读法（L0 收录标识门覆盖 vs 留账不裁决），作者按 ambiguous 申报（matrix D16r dsh 格）；Codex 线有首帧结构门故单侧可判 unknown_preserve。不改页面正文，处置留本页。"
+ },
+ "divergences_vs_recorded": [],
+ "doc_id_map": {
+  "accept": "5-评测报告/第五周验收对照-2026-11-29/README.md",
+  "align": "4-打分细则/观测口径试行对齐-2026-11-23/README.md",
+  "cases": "4-打分细则/Harness统一观测规范-2026-11-19/cases.json",
+  "codex": "4-打分细则/CodexResponses观测口径-2026-11-23/README.md",
+  "combo": "4-打分细则/组合反例与分轴校准-2026-11-30/README.md",
+  "dsh": "4-打分细则/DSH观测口径校准-2026-11-19/README.md",
+  "dual": "4-打分细则/首轮工具组双线校准-2026-11-23/README.md",
+  "equiv": "4-打分细则/等价表示校准-2026-11-25/README.md",
+  "gate": "4-打分细则/观测规范冻结门清单-2026-11-23/README.md",
+  "numeric": "4-打分细则/数字口径定版候选-2026-11-23/README.md",
+  "spec": "4-打分细则/Harness统一观测规范-2026-11-19/README.md"
+ },
+ "generated_at_utc": "2026-12-01T04:05:00Z",
+ "matrix": {
+  "D1": {
+   "codex_native_responses": {
+    "cites": [
+     [
+      "spec",
+      28
+     ]
+    ],
+    "expected": "accept_flag",
+    "representable": true
+   },
+   "dsh_v4_chat": {
+    "cites": [
+     [
+      "spec",
+      27
+     ],
+     [
+      "dsh",
+      40
+     ]
+    ],
+    "expected": "accept_flag",
+    "recorded_outcome": {
+     "doc": "dsh",
+     "line": 40,
+     "outcome": "已试反例"
+    },
+    "representable": true
+   }
+  },
+  "D10": {
+   "codex_native_responses": {
+    "cites": [
+     [
+      "spec",
+      21
+     ],
+     [
+      "codex",
+      12
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "representable": true
+   },
+   "dsh_v4_chat": {
+    "cites": [
+     [
+      "spec",
+      21
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "recorded_outcome": {
+     "doc": "dsh",
+     "line": 40,
+     "outcome": "初版漏受增补改unknown"
+    },
+    "representable": true
+   }
+  },
+  "D11": {
+   "codex_native_responses": {
+    "cites": [
+     [
+      "spec",
+      21
+     ],
+     [
+      "spec",
+      28
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "representable": true
+   },
+   "dsh_v4_chat": {
+    "cites": [
+     [
+      "spec",
+      21
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "recorded_outcome": {
+     "doc": "dsh",
+     "line": 40,
+     "outcome": "同原件分账"
+    },
+    "representable": true
+   }
+  },
+  "D12": {
+   "codex_native_responses": {
+    "cites": [
+     [
+      "spec",
+      21
+     ],
+     [
+      "spec",
+      28
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "representable": true
+   },
+   "dsh_v4_chat": {
+    "cites": [
+     [
+      "spec",
+      21
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "recorded_outcome": {
+     "doc": "dsh",
+     "line": 40,
+     "outcome": "同原件分账"
+    },
+    "representable": true
+   }
+  },
+  "D13": {
+   "codex_native_responses": {
+    "cites": [
+     [
+      "spec",
+      18
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "representable": true
+   },
+   "dsh_v4_chat": {
+    "cites": [
+     [
+      "dsh",
+      47
+     ],
+     [
+      "spec",
+      21
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "recorded_outcome": {
+     "doc": "dsh",
+     "line": 47,
+     "outcome": "末尾对照2/2判结构绑定不可核+缺失共6/6不可核"
+    },
+    "representable": true
+   }
+  },
+  "D14": {
+   "codex_native_responses": {
+    "cites": [
+     [
+      "codex",
+      15
+     ],
+     [
+      "spec",
+      18
+     ]
+    ],
+    "expected": "accept_flag",
+    "representable": true
+   },
+   "dsh_v4_chat": {
+    "cites": [
+     [
+      "spec",
+      27
+     ],
+     [
+      "dsh",
+      40
+     ]
+    ],
+    "expected": "accept_flag",
+    "recorded_outcome": {
+     "doc": "dsh",
+     "line": 40,
+     "outcome": "已试反例"
+    },
+    "representable": true
+   }
+  },
+  "D15r": {
+   "codex_native_responses": {
+    "cites": [
+     [
+      "codex",
+      12
+     ],
+     [
+      "spec",
+      21
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "representable": true
+   },
+   "dsh_v4_chat": {
+    "cites": [
+     [
+      "spec",
+      27
+     ],
+     [
+      "spec",
+      21
+     ],
+     [
+      "dsh",
+      47
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "representable": true
+   }
+  },
+  "D16r": {
+   "codex_native_responses": {
+    "cites": [
+     [
+      "codex",
+      12
+     ],
+     [
+      "spec",
+      21
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "representable": true
+   },
+   "dsh_v4_chat": {
+    "ambiguous_readings": [
+     {
+      "cites": [
+       [
+        "spec",
+        15
+       ],
+       [
+        "dsh",
+        47
+       ]
+      ],
+      "reading": "读法一：L0 收录标识门覆盖容器头部，捕获头改写=收录身份矛盾，归属不可核（unknown_preserve）"
+     },
+     {
+      "cites": [
+       [
+        "dsh",
+        47
+       ]
+      ],
+      "reading": "读法二：局部门补验明示不覆盖捕获头（dsh:47），规则文本无捕获头专属裁定，留账不裁决"
+     }
+    ],
+    "cites": [
+     [
+      "spec",
+      15
+     ],
+     [
+      "dsh",
+      47
+     ]
+    ],
+    "expected": "ambiguous",
+    "representable": true
+   }
+  },
+  "D2": {
+   "codex_native_responses": {
+    "cites": [
+     [
+      "spec",
+      21
+     ],
+     [
+      "spec",
+      37
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "representable": true
+   },
+   "dsh_v4_chat": {
+    "cites": [
+     [
+      "spec",
+      21
+     ],
+     [
+      "spec",
+      37
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "recorded_outcome": {
+     "doc": "dsh",
+     "line": 40,
+     "outcome": "已试反例"
+    },
+    "representable": true
+   }
+  },
+  "D3": {
+   "codex_native_responses": {
+    "cites": [
+     [
+      "spec",
+      35
+     ],
+     [
+      "spec",
+      37
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "representable": true
+   },
+   "dsh_v4_chat": {
+    "cites": [
+     [
+      "spec",
+      35
+     ],
+     [
+      "spec",
+      37
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "recorded_outcome": {
+     "doc": "dsh",
+     "line": 40,
+     "outcome": "已试反例"
+    },
+    "representable": true
+   }
+  },
+  "D4": {
+   "codex_native_responses": {
+    "cites": [
+     [
+      "codex",
+      12
+     ],
+     [
+      "spec",
+      37
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "recorded_outcome": {
+     "doc": "codex",
+     "line": 35,
+     "outcome": "拒"
+    },
+    "representable": true
+   },
+   "dsh_v4_chat": {
+    "cites": [
+     [
+      "spec",
+      27
+     ],
+     [
+      "spec",
+      37
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "recorded_outcome": {
+     "doc": "dsh",
+     "line": 40,
+     "outcome": "已试反例"
+    },
+    "representable": true
+   }
+  },
+  "D5": {
+   "codex_native_responses": {
+    "cites": [
+     [
+      "spec",
+      21
+     ],
+     [
+      "spec",
+      28
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "representable": true
+   },
+   "dsh_v4_chat": {
+    "cites": [
+     [
+      "spec",
+      21
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "recorded_outcome": {
+     "doc": "dsh",
+     "line": 40,
+     "outcome": "已试反例"
+    },
+    "representable": true
+   }
+  },
+  "D6": {
+   "codex_native_responses": {
+    "cites": [
+     [
+      "spec",
+      28
+     ],
+     [
+      "spec",
+      21
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "representable": true
+   },
+   "dsh_v4_chat": {
+    "cites": [
+     [
+      "spec",
+      21
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "recorded_outcome": {
+     "doc": "dsh",
+     "line": 40,
+     "outcome": "增补后L1可解L2置空"
+    },
+    "representable": true
+   }
+  },
+  "D7": {
+   "codex_native_responses": {
+    "cites": [
+     [
+      "spec",
+      21
+     ],
+     [
+      "codex",
+      15
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "representable": true
+   },
+   "dsh_v4_chat": {
+    "cites": [
+     [
+      "spec",
+      21
+     ],
+     [
+      "dsh",
+      45
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "recorded_outcome": {
+     "doc": "dsh",
+     "line": 40,
+     "outcome": "增补后L1可解L2置空"
+    },
+    "representable": true
+   }
+  },
+  "D8": {
+   "codex_native_responses": {
+    "cites": [
+     [
+      "spec",
+      18
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "representable": true
+   },
+   "dsh_v4_chat": {
+    "cites": [
+     [
+      "spec",
+      21
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "recorded_outcome": {
+     "doc": "dsh",
+     "line": 40,
+     "outcome": "增补后L1可解L2置空"
+    },
+    "representable": true
+   }
+  },
+  "D9": {
+   "codex_native_responses": {
+    "cites": [
+     [
+      "spec",
+      21
+     ],
+     [
+      "spec",
+      28
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "representable": true
+   },
+   "dsh_v4_chat": {
+    "cites": [
+     [
+      "spec",
+      21
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "recorded_outcome": {
+     "doc": "dsh",
+     "line": 40,
+     "outcome": "初版漏受增补改unknown"
+    },
+    "representable": true
+   }
+  },
+  "S1": {
+   "codex_native_responses": {
+    "cites": [
+     [
+      "spec",
+      48
+     ],
+     [
+      "spec",
+      43
+     ],
+     [
+      "spec",
+      21
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "recorded_outcome": {
+     "doc": "spec",
+     "line": 48,
+     "outcome": "留账：pair/coverage 层无对应合成控"
+    },
+    "representable": true
+   },
+   "dsh_v4_chat": {
+    "cites": [
+     [
+      "spec",
+      48
+     ],
+     [
+      "spec",
+      43
+     ],
+     [
+      "spec",
+      21
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "recorded_outcome": {
+     "doc": "spec",
+     "line": 48,
+     "outcome": "留账：pair/coverage 层无对应合成控"
+    },
+    "representable": true
+   }
+  },
+  "S2": {
+   "codex_native_responses": {
+    "cites": [
+     [
+      "spec",
+      48
+     ],
+     [
+      "spec",
+      21
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "recorded_outcome": {
+     "doc": "spec",
+     "line": 48,
+     "outcome": "留账：仅标签粗化近似"
+    },
+    "representable": true
+   },
+   "dsh_v4_chat": {
+    "cites": [
+     [
+      "spec",
+      48
+     ],
+     [
+      "spec",
+      21
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "recorded_outcome": {
+     "doc": "spec",
+     "line": 48,
+     "outcome": "留账：仅标签粗化近似"
+    },
+    "representable": true
+   }
+  },
+  "S3": {
+   "codex_native_responses": {
+    "cites": [
+     [
+      "spec",
+      48
+     ],
+     [
+      "spec",
+      37
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "recorded_outcome": {
+     "doc": "spec",
+     "line": 48,
+     "outcome": "留账：无专属控制实例"
+    },
+    "representable": true
+   },
+   "dsh_v4_chat": {
+    "cites": [
+     [
+      "spec",
+      48
+     ],
+     [
+      "spec",
+      37
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "recorded_outcome": {
+     "doc": "spec",
+     "line": 48,
+     "outcome": "留账：无专属控制实例"
+    },
+    "representable": true
+   }
+  },
+  "X1": {
+   "codex_native_responses": {
+    "cites": [
+     [
+      "codex",
+      12
+     ],
+     [
+      "codex",
+      35
+     ],
+     [
+      "spec",
+      37
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "recorded_outcome": {
+     "doc": "codex",
+     "line": 35,
+     "outcome": "拒"
+    },
+    "representable": true
+   },
+   "dsh_v4_chat": {
+    "cites": [
+     [
+      "spec",
+      27
+     ],
+     [
+      "spec",
+      37
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "representable": true
+   }
+  },
+  "X10": {
+   "codex_native_responses": {
+    "cites": [
+     [
+      "codex",
+      34
+     ],
+     [
+      "spec",
+      37
+     ]
+    ],
+    "expected": "detect_different",
+    "recorded_outcome": {
+     "doc": "codex",
+     "line": 34,
+     "outcome": "待补（本页无同尺寸真改实例）"
+    },
+    "representable": true
+   },
+   "dsh_v4_chat": {
+    "cites": [
+     [
+      "dsh",
+      39
+     ],
+     [
+      "spec",
+      37
+     ]
+    ],
+    "expected": "detect_different",
+    "recorded_outcome": {
+     "doc": "dsh",
+     "line": 39,
+     "outcome": "命中8→7公开对照"
+    },
+    "representable": true
+   }
+  },
+  "X2": {
+   "codex_native_responses": {
+    "cites": [
+     [
+      "codex",
+      35
+     ],
+     [
+      "spec",
+      37
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "recorded_outcome": {
+     "doc": "codex",
+     "line": 35,
+     "outcome": "拒"
+    },
+    "representable": true
+   },
+   "dsh_v4_chat": {
+    "cites": [
+     [
+      "spec",
+      27
+     ],
+     [
+      "spec",
+      21
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "representable": true
+   }
+  },
+  "X3": {
+   "codex_native_responses": {
+    "cites": [
+     [
+      "codex",
+      12
+     ],
+     [
+      "codex",
+      35
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "recorded_outcome": {
+     "doc": "codex",
+     "line": 35,
+     "outcome": "拒"
+    },
+    "representable": true
+   },
+   "dsh_v4_chat": {
+    "cites": [
+     [
+      "spec",
+      27
+     ],
+     [
+      "spec",
+      18
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "representable": true
+   }
+  },
+  "X4": {
+   "codex_native_responses": {
+    "cites": [
+     [
+      "codex",
+      12
+     ],
+     [
+      "codex",
+      35
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "recorded_outcome": {
+     "doc": "codex",
+     "line": 35,
+     "outcome": "拒"
+    },
+    "representable": true
+   },
+   "dsh_v4_chat": {
+    "cites": [
+     [
+      "spec",
+      21
+     ],
+     [
+      "spec",
+      37
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "representable": true
+   }
+  },
+  "X5": {
+   "codex_native_responses": {
+    "cites": [
+     [
+      "codex",
+      35
+     ],
+     [
+      "spec",
+      21
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "recorded_outcome": {
+     "doc": "codex",
+     "line": 35,
+     "outcome": "拒"
+    },
+    "representable": true
+   },
+   "dsh_v4_chat": {
+    "cites": [
+     [
+      "spec",
+      21
+     ],
+     [
+      "spec",
+      43
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "representable": true
+   }
+  },
+  "X6": {
+   "codex_native_responses": {
+    "cites": [
+     [
+      "codex",
+      15
+     ],
+     [
+      "codex",
+      35
+     ],
+     [
+      "spec",
+      37
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "recorded_outcome": {
+     "doc": "codex",
+     "line": 35,
+     "outcome": "拒"
+    },
+    "representable": true
+   },
+   "dsh_v4_chat": {
+    "cites": [
+     [
+      "spec",
+      15
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "representable": true
+   }
+  },
+  "X7": {
+   "codex_native_responses": {
+    "cites": [
+     [
+      "codex",
+      35
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "recorded_outcome": {
+     "doc": "codex",
+     "line": 35,
+     "outcome": "标unknown"
+    },
+    "representable": true
+   },
+   "dsh_v4_chat": {
+    "cites": [
+     [
+      "spec",
+      69
+     ],
+     [
+      "spec",
+      70
+     ]
+    ],
+    "expected": "accept_flag",
+    "representable": true
+   }
+  },
+  "X8": {
+   "codex_native_responses": {
+    "cites": [
+     [
+      "codex",
+      33
+     ],
+     [
+      "codex",
+      35
+     ]
+    ],
+    "expected": "unknown_preserve",
+    "recorded_outcome": {
+     "doc": "codex",
+     "line": 33,
+     "outcome": "拒"
+    },
+    "representable": true
+   },
+   "dsh_v4_chat": {
+    "ambiguous_readings": [
+     {
+      "cites": [
+       [
+        "spec",
+        27
+       ]
+      ],
+      "reading": "读法一：终止判定以 finish_reason/[DONE] 为界，尾段后任何未 dispatch 内容破坏终止判定（unknown_preserve）"
+     },
+     {
+      "cites": [
+       [
+        "spec",
+        35
+       ]
+      ],
+      "reading": "读法二：空帧属载体噪声，不改受检值，可收录（accept_flag）"
+     }
+    ],
+    "cites": [
+     [
+      "spec",
+      27
+     ],
+     [
+      "spec",
+      35
+     ]
+    ],
+    "expected": "ambiguous",
+    "representable": true
+   }
+  },
+  "X9": {
+   "codex_native_responses": {
+    "cites": [
+     [
+      "spec",
+      35
+     ],
+     [
+      "codex",
+      33
+     ]
+    ],
+    "expected": "accept_flag",
+    "recorded_outcome": {
+     "doc": "codex",
+     "line": 33,
+     "outcome": "裁定不变"
+    },
+    "representable": true
+   },
+   "dsh_v4_chat": {
+    "cites": [
+     [
+      "spec",
+      35
+     ],
+     [
+      "dsh",
+      36
+     ]
+    ],
+    "expected": "accept_flag",
+    "recorded_outcome": {
+     "doc": "dsh",
+     "line": 36,
+     "outcome": "裁定不变"
+    },
+    "representable": true
+   }
+  }
+ },
+ "pins_commit": "9049071f39139df2382939ae576115fffb229b19",
+ "role": "author",
+ "schema": "g6-joint-scan-suite/1.0",
+ "shape_order": [
+  "D1",
+  "D10",
+  "D11",
+  "D12",
+  "D13",
+  "D14",
+  "D15r",
+  "D16r",
+  "D2",
+  "D3",
+  "D4",
+  "D5",
+  "D6",
+  "D7",
+  "D8",
+  "D9",
+  "S1",
+  "S2",
+  "S3",
+  "X1",
+  "X10",
+  "X2",
+  "X3",
+  "X4",
+  "X5",
+  "X6",
+  "X7",
+  "X8",
+  "X9"
+ ]
+}
