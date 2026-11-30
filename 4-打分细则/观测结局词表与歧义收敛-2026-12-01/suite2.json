@@ -1,0 +1,486 @@
+{
+ "counts": {
+  "by_expected": {
+   "accept_flag": 3,
+   "detect_different": 2,
+   "unknown_preserve": 15
+  },
+  "by_rule": {
+   "V2": 14,
+   "V3": 2,
+   "V5": 2,
+   "V6": 1,
+   "V7": 1
+  },
+  "cells": 20
+ },
+ "doc_id_map": {
+  "accept": "5-评测报告/第五周验收对照-2026-11-29/README.md",
+  "align": "4-打分细则/观测口径试行对齐-2026-11-23/README.md",
+  "cases": "4-打分细则/Harness统一观测规范-2026-11-19/cases.json",
+  "codex": "4-打分细则/CodexResponses观测口径-2026-11-23/README.md",
+  "combo": "4-打分细则/组合反例与分轴校准-2026-11-30/README.md",
+  "dsh": "4-打分细则/DSH观测口径校准-2026-11-19/README.md",
+  "dual": "4-打分细则/首轮工具组双线校准-2026-11-23/README.md",
+  "equiv": "4-打分细则/等价表示校准-2026-11-25/README.md",
+  "gate": "4-打分细则/观测规范冻结门清单-2026-11-23/README.md",
+  "numeric": "4-打分细则/数字口径定版候选-2026-11-23/README.md",
+  "spec": "4-打分细则/Harness统一观测规范-2026-11-19/README.md"
+ },
+ "g6_suite_path": "4-打分细则/冻结门前联合歧义扫描-2026-12-01/suite.json",
+ "matrix": {
+  "D13@codex_native_responses": {
+   "cites": [
+    [
+     "codex",
+     12
+    ],
+    [
+     "spec",
+     18
+    ]
+   ],
+   "expected": "unknown_preserve",
+   "line_key": "codex_native_responses",
+   "note": "末帧未 dispatch 拒为具体条款，覆盖抽象申报面（V4→V2）。",
+   "representable": true,
+   "rule": "V2",
+   "shape": "D13"
+  },
+  "D14@codex_native_responses": {
+   "cites": [
+    [
+     "codex",
+     34
+    ],
+    [
+     "spec",
+     37
+    ]
+   ],
+   "expected": "detect_different",
+   "line_key": "codex_native_responses",
+   "note": "255→277 可区分（V5）。",
+   "representable": true,
+   "rule": "V5",
+   "shape": "D14"
+  },
+  "D14@dsh_v4_chat": {
+   "cites": [
+    [
+     "dsh",
+     39
+    ],
+    [
+     "spec",
+     37
+    ]
+   ],
+   "expected": "detect_different",
+   "line_key": "dsh_v4_chat",
+   "note": "同尺寸真改 8→7，明示须可检出（V5）。",
+   "recorded_outcome": {
+    "doc": "dsh",
+    "line": 40,
+    "outcome": "已试反例"
+   },
+   "representable": true,
+   "rule": "V5",
+   "shape": "D14"
+  },
+  "D15r@codex_native_responses": {
+   "cites": [
+    [
+     "codex",
+     12
+    ],
+    [
+     "spec",
+     17
+    ],
+    [
+     "spec",
+     21
+    ]
+   ],
+   "expected": "unknown_preserve",
+   "line_key": "codex_native_responses",
+   "note": "同构构造落 L1 门与 L2 基线（V4→V2）。",
+   "representable": true,
+   "rule": "V2",
+   "shape": "D15r"
+  },
+  "D15r@dsh_v4_chat": {
+   "cites": [
+    [
+     "dsh",
+     47
+    ],
+    [
+     "spec",
+     17
+    ],
+    [
+     "spec",
+     21
+    ]
+   ],
+   "expected": "unknown_preserve",
+   "line_key": "dsh_v4_chat",
+   "note": "订正明示不在补门范围，按 L2 基线归属不可核（V4→V2）。",
+   "representable": true,
+   "rule": "V2",
+   "shape": "D15r"
+  },
+  "D16r@codex_native_responses": {
+   "cites": [
+    [
+     "codex",
+     15
+    ],
+    [
+     "spec",
+     21
+    ]
+   ],
+   "expected": "unknown_preserve",
+   "line_key": "codex_native_responses",
+   "note": "D 层明示该面不由此核验（V4→V2）。",
+   "representable": true,
+   "rule": "V2",
+   "shape": "D16r"
+  },
+  "D16r@dsh_v4_chat": {
+   "cites": [
+    [
+     "spec",
+     15
+    ],
+    [
+     "dsh",
+     47
+    ]
+   ],
+   "expected": "unknown_preserve",
+   "line_key": "dsh_v4_chat",
+   "note": "订正条款明示不由此核验；旧读法两读均落具体条款（V4→V2）。",
+   "representable": true,
+   "rule": "V2",
+   "shape": "D16r"
+  },
+  "D1@codex_native_responses": {
+   "cites": [
+    [
+     "spec",
+     35
+    ],
+    [
+     "codex",
+     33
+    ]
+   ],
+   "expected": "accept_flag",
+   "line_key": "codex_native_responses",
+   "note": "同上，Codex 线等价条款（V3）。",
+   "representable": true,
+   "rule": "V3",
+   "shape": "D1"
+  },
+  "D1@dsh_v4_chat": {
+   "cites": [
+    [
+     "spec",
+     35
+    ],
+    [
+     "dsh",
+     36
+    ]
+   ],
+   "expected": "accept_flag",
+   "line_key": "dsh_v4_chat",
+   "note": "等值重编码不改受检值且页面明示裁定不翻判（V3）。",
+   "recorded_outcome": {
+    "doc": "dsh",
+    "line": 40,
+    "outcome": "已试反例"
+   },
+   "representable": true,
+   "rule": "V3",
+   "shape": "D1"
+  },
+  "D2@codex_native_responses": {
+   "cites": [
+    [
+     "codex",
+     12
+    ],
+    [
+     "spec",
+     37
+    ]
+   ],
+   "expected": "unknown_preserve",
+   "line_key": "codex_native_responses",
+   "note": "页面门条款明文拒；规范层无产出（V1/V2）。",
+   "representable": true,
+   "rule": "V2",
+   "shape": "D2"
+  },
+  "D4@codex_native_responses": {
+   "cites": [
+    [
+     "codex",
+     12
+    ],
+    [
+     "spec",
+     37
+    ]
+   ],
+   "expected": "unknown_preserve",
+   "line_key": "codex_native_responses",
+   "note": "页面门条款明文拒；规范层无产出（V1/V2）。",
+   "recorded_outcome": {
+    "doc": "codex",
+    "line": 35,
+    "outcome": "拒"
+   },
+   "representable": true,
+   "rule": "V2",
+   "shape": "D4"
+  },
+  "X1@codex_native_responses": {
+   "cites": [
+    [
+     "codex",
+     12
+    ],
+    [
+     "codex",
+     35
+    ],
+    [
+     "spec",
+     37
+    ]
+   ],
+   "expected": "unknown_preserve",
+   "line_key": "codex_native_responses",
+   "note": "页面门条款明文拒；规范层无产出（V1/V2）。",
+   "recorded_outcome": {
+    "doc": "codex",
+    "line": 35,
+    "outcome": "拒"
+   },
+   "representable": true,
+   "rule": "V2",
+   "shape": "X1"
+  },
+  "X2@codex_native_responses": {
+   "cites": [
+    [
+     "codex",
+     35
+    ],
+    [
+     "spec",
+     37
+    ]
+   ],
+   "expected": "unknown_preserve",
+   "line_key": "codex_native_responses",
+   "note": "页面门条款明文拒；规范层无产出（V1/V2）。",
+   "recorded_outcome": {
+    "doc": "codex",
+    "line": 35,
+    "outcome": "拒"
+   },
+   "representable": true,
+   "rule": "V2",
+   "shape": "X2"
+  },
+  "X2@dsh_v4_chat": {
+   "cites": [
+    [
+     "spec",
+     27
+    ],
+    [
+     "spec",
+     30
+    ],
+    [
+     "spec",
+     21
+    ]
+   ],
+   "expected": "unknown_preserve",
+   "line_key": "dsh_v4_chat",
+   "note": "失败面可同构构造且有裁决路径；spec:30 限未定义格式（V6）。",
+   "representable": true,
+   "rule": "V6",
+   "shape": "X2"
+  },
+  "X3@codex_native_responses": {
+   "cites": [
+    [
+     "codex",
+     12
+    ],
+    [
+     "codex",
+     35
+    ]
+   ],
+   "expected": "unknown_preserve",
+   "line_key": "codex_native_responses",
+   "note": "页面门条款明文拒；规范层无产出（V1/V2）。",
+   "recorded_outcome": {
+    "doc": "codex",
+    "line": 35,
+    "outcome": "拒"
+   },
+   "representable": true,
+   "rule": "V2",
+   "shape": "X3"
+  },
+  "X4@codex_native_responses": {
+   "cites": [
+    [
+     "codex",
+     12
+    ],
+    [
+     "codex",
+     35
+    ]
+   ],
+   "expected": "unknown_preserve",
+   "line_key": "codex_native_responses",
+   "note": "页面门条款明文拒；规范层无产出（V1/V2）。",
+   "recorded_outcome": {
+    "doc": "codex",
+    "line": 35,
+    "outcome": "拒"
+   },
+   "representable": true,
+   "rule": "V2",
+   "shape": "X4"
+  },
+  "X5@codex_native_responses": {
+   "cites": [
+    [
+     "spec",
+     21
+    ],
+    [
+     "codex",
+     35
+    ]
+   ],
+   "expected": "unknown_preserve",
+   "line_key": "codex_native_responses",
+   "note": "规范明示该情形归属不可核（V2）。",
+   "recorded_outcome": {
+    "doc": "codex",
+    "line": 35,
+    "outcome": "拒"
+   },
+   "representable": true,
+   "rule": "V2",
+   "shape": "X5"
+  },
+  "X7@dsh_v4_chat": {
+   "cites": [
+    [
+     "spec",
+     69
+    ],
+    [
+     "spec",
+     70
+    ]
+   ],
+   "expected": "accept_flag",
+   "line_key": "dsh_v4_chat",
+   "note": "wire 字段集按类别声明；摄入未知是事实未知不升格为歧义（V7）。",
+   "representable": true,
+   "rule": "V7",
+   "shape": "X7"
+  },
+  "X8@codex_native_responses": {
+   "cites": [
+    [
+     "codex",
+     33
+    ],
+    [
+     "codex",
+     35
+    ]
+   ],
+   "expected": "unknown_preserve",
+   "line_key": "codex_native_responses",
+   "note": "页面门条款明文拒；规范层无产出（V1/V2）。",
+   "recorded_outcome": {
+    "doc": "codex",
+    "line": 33,
+    "outcome": "拒"
+   },
+   "representable": true,
+   "rule": "V2",
+   "shape": "X8"
+  },
+  "X8@dsh_v4_chat": {
+   "cites": [
+    [
+     "dsh",
+     40
+    ],
+    [
+     "spec",
+     37
+    ]
+   ],
+   "expected": "unknown_preserve",
+   "line_key": "dsh_v4_chat",
+   "note": "E-nat 增补明示改判 unknown（V4→V2）。",
+   "representable": true,
+   "rule": "V2",
+   "shape": "X8"
+  }
+ },
+ "meta": {
+  "generated_at_utc": "2026-12-01T04:50:00Z",
+  "pins_commit": "f19838151e9e81766ff19a8a051f889a93e44491",
+  "plan": "PLAN2-v1.0",
+  "role": "author"
+ },
+ "notes": [
+  "19 个 G6 分歧格 + D16r@dsh 一致性补格；recorded_outcome 继承 pins 固定的公开 G6 suite（author 侧），属固定公开对象不构成本环解。规则由 G6 作者在扫描对账后起草（收敛即以更明确规则消解争议），已在 SEAL 披露。"
+ ],
+ "schema": "g6-conv-suite/1.0",
+ "shape_order": [
+  "D13@codex_native_responses",
+  "D14@codex_native_responses",
+  "D14@dsh_v4_chat",
+  "D15r@codex_native_responses",
+  "D15r@dsh_v4_chat",
+  "D16r@codex_native_responses",
+  "D16r@dsh_v4_chat",
+  "D1@codex_native_responses",
+  "D1@dsh_v4_chat",
+  "D2@codex_native_responses",
+  "D4@codex_native_responses",
+  "X1@codex_native_responses",
+  "X2@codex_native_responses",
+  "X2@dsh_v4_chat",
+  "X3@codex_native_responses",
+  "X4@codex_native_responses",
+  "X5@codex_native_responses",
+  "X7@dsh_v4_chat",
+  "X8@codex_native_responses",
+  "X8@dsh_v4_chat"
+ ]
+}
