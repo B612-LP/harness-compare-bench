@@ -1,0 +1,78 @@
+{
+ "counts": {
+  "by_expected": {
+   "detect_different": 2
+  },
+  "by_rule": {
+   "V5": 2
+  },
+  "cells": 2
+ },
+ "doc_id_map": {
+  "accept": "5-评测报告/第五周验收对照-2026-11-29/README.md",
+  "align": "4-打分细则/观测口径试行对齐-2026-11-23/README.md",
+  "cases": "4-打分细则/Harness统一观测规范-2026-11-19/cases.json",
+  "codex": "4-打分细则/CodexResponses观测口径-2026-11-23/README.md",
+  "combo": "4-打分细则/组合反例与分轴校准-2026-11-30/README.md",
+  "dsh": "4-打分细则/DSH观测口径校准-2026-11-19/README.md",
+  "dual": "4-打分细则/首轮工具组双线校准-2026-11-23/README.md",
+  "equiv": "4-打分细则/等价表示校准-2026-11-25/README.md",
+  "gate": "4-打分细则/观测规范冻结门清单-2026-11-23/README.md",
+  "numeric": "4-打分细则/数字口径定版候选-2026-11-23/README.md",
+  "spec": "4-打分细则/Harness统一观测规范-2026-11-19/README.md"
+ },
+ "matrix": {
+  "D14@codex_native_responses": {
+   "cites": [
+    [
+     "codex",
+     34
+    ],
+    [
+     "spec",
+     37
+    ]
+   ],
+   "expected": "detect_different",
+   "line_key": "codex_native_responses",
+   "note": "codex:34 明示深链运行对真实改值可区分，V5' 运行对形状纳入；codex:15 元数据摘要分账为绑定层条款，不构成运行对真实差异的规范层依据。",
+   "representable": true,
+   "rule": "V5",
+   "shape": "D14"
+  },
+  "D14@dsh_v4_chat": {
+   "cites": [
+    [
+     "dsh",
+     39
+    ],
+    [
+     "spec",
+     37
+    ]
+   ],
+   "expected": "detect_different",
+   "line_key": "dsh_v4_chat",
+   "note": "运行对真实差异（仅改标题 effort）属 V5'：dsh:39 明示自然运行对分叉须被区分，规范:37 三态下受检值实变为检出类；dsh:40 尾句『同原件分账』为 detector 层登记词（V1 双层），进 recorded。",
+   "recorded_outcome": {
+    "doc": "dsh",
+    "line": 40,
+    "outcome": "已试反例"
+   },
+   "representable": true,
+   "rule": "V5",
+   "shape": "D14"
+  }
+ },
+ "meta": {
+  "generated_at_utc": "2026-12-01T05:15:00Z",
+  "pins_commit": "da4ae77062dc99249773db0daa1ed39b5a3fd93b",
+  "plan": "PLAN3-v1.0",
+  "role": "author"
+ },
+ "schema": "g6-conv2-suite/1.0",
+ "shape_order": [
+  "D14@codex_native_responses",
+  "D14@dsh_v4_chat"
+ ]
+}
