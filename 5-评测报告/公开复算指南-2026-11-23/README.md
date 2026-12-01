@@ -33,3 +33,21 @@
 | [两线整体独立复验](<../../4-打分细则/两线整体独立复验-2026-12-01/README.md>) | 66 体+12 案零分歧，Codex 首次同级内部独立生成 | 页尾复现节（规则包哈希） |
 | [数字口径越界边界分账](<../../4-打分细则/数字口径越界边界分账-2026-12-01/README.md>) | 25 类逐类分账 13 一致 12 分歧 | 页内 corpus.json 逐字节副本 |
 | [R1-R4第二次盲验](<../../4-打分细则/R1-R4第二次盲验-2026-12-01/README.md>) | 四条款 9 案零分歧 | 页内复现节（规则包哈希同上） |
+
+## 12-02 冒烟复算登记
+
+2026-12-02 04:13（Asia/Shanghai）在提交 `17b049c` 的本地克隆（树净、与远端同步）全量实跑上表 9 条命令，**全部退出码 0**。公开页只登记摘要与退出码；输出全文见当日执行记录（私档，按仓库惯例不入公开树）。
+
+| # | 上表行 | 命令 | 退出码 | 输出摘要 |
+|---|---|---|:---:|---|
+| 1 | 跨运行工具绑定 | `python3 -B verify.py` | 0 | BINDING-DIGEST OK (112/93/3, four pairs 146 calls, 1880 cells, 0 correspondences) |
+| 2 | 端点支持与请求字节 | `python3 -B verify.py` | 0 | ENDPOINT-EVIDENCE OK (65 packets, 14 pairs, headline counts recomputed) |
+| 3 | Codex responses 流观测口径 | `python3 -B verify.py --self-test` | 0 | SELF-TEST OK (5 分组、12 包、消息 6/6、命令 本地7/wire7/适配5/quoting2) |
+| 4 | 自报用量与累计字节 | `python3 -B verify.py` | 0 | USAGE-EVIDENCE OK (65 packets, 784/0, 14 positive pairs, 24 rows consistent) |
+| 5 | 数字口径定版候选 | `python3 -B number_profile_public.py` | 0 | SELF-TEST OK: vectors 24+rejects 3, controls 6/6, roundtrip ok；NUMBER-PROFILE-PUBLIC SELF-TEST OK (21 vectors, 3 rejects) |
+| 6 | 支持域与漂移判定 | `python3 -B verify.py` | 0 | SUPPORT-DOMAIN OK (4 families, 130/130, rule v1 negatives verified) |
+| 7 | 读取窗口包络复核 | `python3 -B verify.py` | 0 | READENV-EVIDENCE OK (9 pairs, 8 disjoint gaps, 2/8 control, 17 arms) |
+| 8 | DSH 观测口径 | `python3 -B verify.py --self-test` | 0 | JSON：public_projection_consistent=true、paired_units=1、public_negative_checks_rejected=16、universal_format_frozen=false |
+| 9 | 读取观测裁定 | `python3 -I -S -B …/verify.py --root .` | 0 | JSON：artifact_kind=offline_derived_reanalysis、bound_baseline_commit=38b2e13f…、formal25_changed=false、new_product_runs=0 |
+
+边界：本节只登记当日命令的可执行性与脚本自报摘要，不认证未公开原件的身份、绑定或内容；复算通过不等于原件通过核验（同上文）；不新增观测、评分或产品结论。
