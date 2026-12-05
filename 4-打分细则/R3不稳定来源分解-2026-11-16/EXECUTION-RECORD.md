@@ -32,3 +32,5 @@
 - 修法（仅 test_verify.py；verify.py 零改动）：新 helper `assert_matches_stored_bytes`——除自述字段 `baseline_commit` 外全部字段仍规范化字节比较；该字段改两条硬断言：存量件=FROZEN_BASELINE_COMMIT 常量（4b5aaecc04a11fd47a04af47abdcb70a520657d7，冻结时点 commit）、重算件=RV.resolve_head(ROOT)（执行检出 HEAD）。三处比较改走 helper；新增探针 test_b_stored_comparison_probes_baseline_awareness（存量件基线字段篡改→败、非基线字段篡改→败）；文件头 docstring 加 2026-12-05 loop6 注记。防篡改覆盖面：除自述基线字段外逐字节不变，基线两端显式钉定。
 - 验收（全程离线）：无变量两模式各 Ran 10 tests OK (skipped=1) 不变；`B_R3_ARCHIVE_ROOT=until22-20261109/launch-r1109` 两模式各 Ran 22 tests OK（0 failures 0 errors；环 5 的 3 败清零＋新探针计入）。执行中一次接线错误（CLI 比较误以 out1 充当 stored 侧）被 helper 自身第一条断言当场拦截，修正后全绿——探针有效性顺带实证。
 - 范围：本节与 PREREG-loop6.md VERDICT 节为准；verify.py、result.json、README.md、README.prereg-frozen-2026-11-16.txt、v1 包零改动。
+
+- 建议收口（2026-12-06 00:06，audit-loop6 注记1）：helper 为规范化内容比较（双侧弹自述字段后 dumps），纯重排版（值不变、空白/键序变）不触发字节断言、字段值防篡改覆盖面完整不变；存量 result.json 字节级身份 pin 于此：sha256=8b03be40cb53f0a562d8b6b8a006a8e97d1733d8a9da15df8dfc67b0fbb83188（当前实测为规范形；如该 pin 失配即文件被改，fail-closed 复核点）。注记3（缺键探针，外观级）不扩仓：缺键走 KeyError 测试错误，仍 fail-closed。
