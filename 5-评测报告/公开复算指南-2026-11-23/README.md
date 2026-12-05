@@ -62,10 +62,10 @@
 | 2 | 端点支持与请求字节 | `python3 -B verify.py` | 0 | ENDPOINT-EVIDENCE OK (65 packets, 14 pairs, headline counts recomputed) |
 | 3 | Codex responses 流观测口径 | `python3 -B verify.py --self-test` | 0 | SELF-TEST OK (5 分组、12 包、消息 6/6、命令 本地7/wire7/适配5/quoting2) |
 | 4 | 自报用量与累计字节 | `python3 -B verify.py` | 0 | USAGE-EVIDENCE OK (65 packets, 784/0, 14 positive pairs, 24 rows consistent) |
-| 5 | 数字口径定版候选 | `python3 -B number_profile_public.py` | 0 | NUMBER-PROFILE-PUBLIC SELF-TEST OK (21 vectors, 3 rejects) |
+| 5 | 数字口径定版候选 | `python3 -B number_profile_public.py` | 0 | SELF-TEST OK: vectors 24+rejects 3, controls 6/6, roundtrip ok；NUMBER-PROFILE-PUBLIC SELF-TEST OK (21 vectors, 3 rejects) |
 | 6 | 支持域与漂移判定 | `python3 -B verify.py` | 0 | SUPPORT-DOMAIN OK (4 families, 130/130, rule v1 negatives verified) |
 | 7 | 读取窗口包络复核 | `python3 -B verify.py` | 0 | READENV-EVIDENCE OK (9 pairs, 8 disjoint gaps, 2/8 control, 17 arms) |
-| 8 | DSH 观测口径 | `python3 -B verify.py --self-test` | 0 | JSON：paired_units=1、public_negative_checks_rejected=16、public_projection_consistent=true |
+| 8 | DSH 观测口径 | `python3 -B verify.py --self-test` | 0 | JSON：public_projection_consistent=true、paired_units=1、public_negative_checks_rejected=16、universal_format_frozen=false |
 | 9 | 读取观测裁定 | `python3 -I -S -B …/verify.py --root .` | 0 | JSON：artifact_kind=offline_derived_reanalysis、bound_baseline_commit=38b2e13f…、formal25_changed=false、new_product_runs=0 |
 | 10 | 现行报告成绩表（下节命令） | `python3 -I -S -B …/verify_current_printed.py --root . --report …/竞品评测报告-v1.81.md` | 0 | printed-fields-match：56 印出字段全匹配（weighted 25、fraction 19、headline 5、reward 5、total 2）；evidence_commit=7b90fd1…；report sha256=5add99c0… |
 
@@ -80,7 +80,7 @@
 | [数字口径越界边界分账](<../../4-打分细则/数字口径越界边界分账-2026-12-01/README.md>) | 本环未重放：两实装原件不入公开仓（页内边界声明）；公开读者可按 [corpus.json](<../../4-打分细则/数字口径越界边界分账-2026-12-01/corpus.json>) 与结果表核对 |
 | [R1-R4第二次盲验](<../../4-打分细则/R1-R4第二次盲验-2026-12-01/README.md>) | 本环未重放：需规则包（私档）；无包访问权读者按页内案清单核对（页内复现节声明） |
 
-上两表实跑的 12-01 命令输出含规范 §11 注记「泄漏词集私件未提供（词集面降级不启用；静态词面照跑）」，为公开克隆的既定降级口径，照登不改。
+上两表实跑的 12-01 命令输出含规范 §11 注记「泄漏词集私件未提供（规范 §11 词集面降级不启用；静态词面照跑）」，为公开克隆的既定降级口径，照登不改。
 
 边界：本节只登记当日命令的可执行性与脚本自报摘要，不认证未公开原件的身份、绑定或内容；复算通过不等于原件通过核验；不新增观测、评分或产品结论。
 
