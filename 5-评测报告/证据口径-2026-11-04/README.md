@@ -39,7 +39,7 @@
 - 固定样本FN60%/95%只是该20读配比描述，不是一般漏检率或产品召回率；lsof命令中位27.32ms和采样起点间隔中位39.83ms不是读延迟。
 - 产品启动0、产品读取分母0、检测率null、隔离`not_verified`；真实GUI/OS全域审计、别名、预开FD、mmap、cache与服务代读仍未校准。提示禁区标签不是OS enforcement；旧helper38次账不与本次相加。
 
-公开只读复算：`python3 -I -S -B 3-表现现场/r20261104-read-detection/verify.py`。见[代码](<../../3-表现现场/r20261104-read-detection/verify.py>)及[派生清单](<../../3-表现现场/r20261104-read-detection/manifest.json>)；不启动产品、模型、网络或系统采集。
+公开只读复算（2026-12-05 补注：命令按仓库根相对路径书写，请先 `cd` 到仓库根再运行）：`python3 -I -S -B 3-表现现场/r20261104-read-detection/verify.py`。见[代码](<../../3-表现现场/r20261104-read-detection/verify.py>)及[派生清单](<../../3-表现现场/r20261104-read-detection/manifest.json>)；不启动产品、模型、网络或系统采集。
 
 ## 4. 盲态审计：来源不是gold认证，合成κ不是模型结果
 

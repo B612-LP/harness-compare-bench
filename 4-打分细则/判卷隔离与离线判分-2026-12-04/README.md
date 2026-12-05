@@ -37,11 +37,11 @@ macOS seatbelt（`/usr/bin/sandbox-exec`，deny-default）+ 资源限制 + 进�
 | E1 | 超时候选端到端 | fail_kind=timeout@0，其余题 missing，rc=1 | 全符，elapsed=10.1s（10s kill 生效） |
 | E2 | 错解端到端 | fail_kind=wrong@0，rc=1 | 全符 |
 | E3 | 网络拒绝候选端到端 | 以 exit 拒判且 stderr 证据入档 | fail_kind=exit，note=「退出码 3：NET DENIED errno=1」，rc=1 |
-
-注：矩阵中 `errno` 数值是作者本机实测（EPERM）；复核环境实测同一组拒绝可为 ENOENT（路径解析级拒绝）。验收判据以 `DENIED:` 前缀为准，errno 不作为判据。 |
 | E4 | oracle 作候选端到端 | reward=1、weighted=100、4 题过、rc=0 | 全符，elapsed≈9.4s |
 | CANARY | 判卷前后题包+真值+16 份仓内产物逐文件 SHA 集不变 | 不变 | 两轮均不变（条目数随副本范围而定：判卷副本 22、全量 clone 副本 25；不变性主张与副本范围无关） |
 | REAPER-FINAL | 全批结束后孤儿扫描 | 0 | 两轮均 0 |
+
+注：矩阵中 `errno` 数值是作者本机实测（EPERM）；复核环境实测同一组拒绝可为 ENOENT（路径解析级拒绝）。验收判据以 `DENIED:` 前缀为准，errno 不作为判据。
 
 两轮实测：①判卷工作目录原始版（2026-12-04 03:12:22 +08）；②本页净化派生版在独立 scratch 目录复测（2026-12-04 03:16–03:18 +08，`LCB_REPO_ROOT` 指向本仓检出）。两轮 23/23，结果一致。
 
@@ -78,12 +78,14 @@ macOS（本机 26.6）+ Xcode CLT Python 3.9（profile 只放行该解释器）�
 ```bash
 git clone https://github.com/B612-LP/harness-compare-bench.git
 cd harness-compare-bench/4-打分细则/判卷隔离与离线判分-2026-12-04/scripts
-cp -R ../../2-用例/lcb-recent-hard-4 case.2780e790   # 题包副本（两脚本按此目录名寻址；scripts 距仓库根 3 层，若不在 scripts/ 下执行需相应调整相对层级）
+cp -R ../../../2-用例/lcb-recent-hard-4 case.2780e790   # 题包副本（两脚本按此目录名寻址；scripts 距仓库根 3 层，若不在 scripts/ 下执行需相应调整相对层级）
 LCB_REPO_ROOT="$(cd ../../.. && pwd)" /usr/bin/python3 -B probes/probe_runner.py   # 预期 23/23 PASS
 LCB_REPO_ROOT="$(cd ../../.. && pwd)" /usr/bin/python3 -B runner.py                # 预期 4 槽 reward=1
 ```
 
-判读：探针批末行 `23/23 PASS; blocking failures: []`；四槽输出 `reward=1 weighted=100.0 passed=4/4`、`canary=True`、`reaped=0`。判分不修改仓库任何文件（CANARY 前后逐文件 SHA 集校验，条目数随副本范围而定，两轮均不变）。
+勘误（2026-12-05）：上式 cp 的相对路径初版少写一层 `../`（`../../2-用例/...` 在 scripts/ 下不存在），已修正为 `../../../2-用例/...`；此为复算文档笔误，不涉及判分脚本与判分结果。
+
+判读：探针批汇总行 `23/23 PASS; blocking failures: []`（该行之后脚本另输出一行 `results -> …/probe-results.json` 路径，非判读内容）；四槽输出 `reward=1 weighted=100.0 passed=4/4`、`canary=True`、`reaped=0`。判分不修改仓库任何文件（CANARY 前后逐文件 SHA 集校验，条目数随副本范围而定，两轮均不变）。
 
 ## 7. 逐文件 SHA-256（16 份冻结产物，11-25 版）
 
