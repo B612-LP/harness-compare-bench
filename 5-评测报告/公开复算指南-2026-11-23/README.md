@@ -84,6 +84,23 @@
 
 边界：本节只登记当日命令的可执行性与脚本自报摘要，不认证未公开原件的身份、绑定或内容；复算通过不等于原件通过核验；不新增观测、评分或产品结论。
 
+### 12-06 机制族复算收据（HEAD `15259cc`）
+
+2026-12-06 00:20（Asia/Shanghai）在提交 `15259cc` 的本地克隆（树净）实跑机制族三包公开复算命令，**8 条全部退出码 0**；全文输出存私档。命令出处：v1.1 与 v2 包命令见[机制重复口径澄清](<../../4-打分细则/机制重复口径澄清-2026-11-12/README.md>)「公开复算与测试」节；[字节门覆盖与蕴含](<../../4-打分细则/字节门覆盖与蕴含-2026-11-19/README.md>)命令见其正文。
+
+| # | 包/页 | 命令 | 退出码 | 输出摘要 |
+|---|---|---|:---:|---|
+| 1 | v1.1 机制重复口径澄清 | `python3 …/verify.py --root .` | 0 | JSON：`M1_inline_spill_effect_identified=false`、`baseline_commit=38b2e13f…`、`byte_subgate_pass_counts={codex:0, dsh:4}`（与页内「DSH 4/5、Codex 0/5」一致） |
+| 2 | v1.1 同上 | 同 1 加 `--output <新路径>` | 0 | 输出文件与 stdout 逐字节一致（README 拒覆盖语义未触发） |
+| 3 | v1.1 测试套 | `PYTHONDONTWRITEBYTECODE=1 python3 …/test_verify.py -v` | 0 | Ran 28 tests, OK |
+| 4 | v1.1 测试套 | 同 3 加 `-O` | 0 | Ran 28 tests, OK |
+| 5 | v2 机制序列口径v2 | `python3 …/verify.py --root .` | 0 | JSON：`v11_crosscheck.per_slot_s3_equal=true`、`group_b1_max_minus_min_equal=true`、B1 各组极差 `{0,956,0,0,0}`、v1.1 result 钉定 sha256=abb3a4fc…（与页内「逐组全等」一致） |
+| 6 | v2 测试套 | `PYTHONDONTWRITEBYTECODE=1 python3 …/test_verify.py` | 0 | Ran 26 tests, OK |
+| 7 | v2 测试套 | 同 6 加 `-O` | 0 | Ran 26 tests, OK |
+| 8 | 字节门覆盖与蕴含 | `python3 -IB …/verify.py` | 0 | `OK: 15 fixed slots, both implication counterexamples, 4000 optimizer checks`；该命令同时逐文件复验两份机制 README 的 SHA 钉定（钉定链在本 HEAD 完整） |
+
+边界：本节只登记当日命令的可执行性与脚本自报摘要，不认证未公开原件；v2 README 无独立复现节，命令按包内 `verify.py`/`test_verify.py` 直接运行（包自钉三件套见其页「实现」行）；不改任何包内文件。
+
 ## 现行报告成绩表：从公开留存票核对数值
 
 要核[现行报告 §3](<../竞品评测报告-v1.81.md#3-正式成绩25-格均-n1>)，在包含 `7b90fd1ce4ce6a6823055216552515bc9a118ce5` 及其所需对象的本地克隆根目录运行（Python 3.9+ 与 Git）：
