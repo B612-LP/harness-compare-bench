@@ -25,3 +25,10 @@
 - 档案根注：原始 rollout（agent-session JSONL）按隐私边界不公开，公开树 `runs/` 仅派生件；复算 archive-root 须指向私档 `until22-20261109/launch-r1109`（11-16 audit 侧钉定副本 `until18-20261116/loop4/audit/…/archive-pin-check/archive/` 同可用）。
 - 测试收据：无变量两模式（normal/-O）各 `Ran 10 tests ... OK (skipped=1)`，与修复前一致；带 `B_R3_ARCHIVE_ROOT` 两模式各 `Ran 21 tests`：18 过 3 败——三败同根因（test_verify.py:326/339/354 与存量 result.json 逐字节相等断言遇 baseline_commit 漂移），属修复前即存在、被本环门修复暴露的 HEAD 敏感断言，非本环引入；按 PREREG 负分支「查明后登记，不得跳过」处置，断言语义调整（基线感知比较）列为后续候选环，本环不改冻结断言。
 - 新增探针测试 `test_b_prereg_gate_frozen_copy_probes`（冻结副本缺失/篡改 fail-closed、漂移注记非致命、与冻结件一致时静默）在 env 模式计入并通过。
+
+### 2026-12-05（loop6 后续）：HEAD 敏感断言基线感知修正（PREREG-loop6.md 冻结 23:57+08）
+
+- 问题：环 5 门修复暴露的三处与存量 result.json 逐字节相等断言（test_h_stored / test_g_determinism / test_g_cli）在任何 HEAD≠冻结基线 4b5aaecc… 的检出必败，env 模式套件永久红。
+- 修法（仅 test_verify.py；verify.py 零改动）：新 helper `assert_matches_stored_bytes`——除自述字段 `baseline_commit` 外全部字段仍规范化字节比较；该字段改两条硬断言：存量件=FROZEN_BASELINE_COMMIT 常量（4b5aaecc04a11fd47a04af47abdcb70a520657d7，冻结时点 commit）、重算件=RV.resolve_head(ROOT)（执行检出 HEAD）。三处比较改走 helper；新增探针 test_b_stored_comparison_probes_baseline_awareness（存量件基线字段篡改→败、非基线字段篡改→败）；文件头 docstring 加 2026-12-05 loop6 注记。防篡改覆盖面：除自述基线字段外逐字节不变，基线两端显式钉定。
+- 验收（全程离线）：无变量两模式各 Ran 10 tests OK (skipped=1) 不变；`B_R3_ARCHIVE_ROOT=until22-20261109/launch-r1109` 两模式各 Ran 22 tests OK（0 failures 0 errors；环 5 的 3 败清零＋新探针计入）。执行中一次接线错误（CLI 比较误以 out1 充当 stored 侧）被 helper 自身第一条断言当场拦截，修正后全绿——探针有效性顺带实证。
+- 范围：本节与 PREREG-loop6.md VERDICT 节为准；verify.py、result.json、README.md、README.prereg-frozen-2026-11-16.txt、v1 包零改动。

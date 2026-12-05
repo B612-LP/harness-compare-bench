@@ -8,6 +8,15 @@ those tests FAIL loudly instead of silently passing (no skips, no approximations
 
 Only unittest assertion methods are used (no bare `assert` statements), so the
 suite behaves identically with and without -O.
+
+Loop6 (2026-12-05): comparisons against the stored result.json are
+baseline-aware — result.json's `baseline_commit` self-describes the executed
+checkout HEAD (verify.py design), so raw byte equality can only hold at the
+frozen-time commit. That one field is excluded from the byte comparison and
+pinned separately on both sides: stored must equal the frozen-time commit
+(FROZEN_BASELINE_COMMIT), recomputed must equal the executed HEAD
+(RV.resolve_head). All other fields remain byte-compared (tamper evidence
+unchanged); see EXECUTION-RECORD.md 2026-12-05 loop6 entry.
 """
 import copy
 import hashlib
@@ -54,6 +63,30 @@ def require_archive(testcase):
 
 def dumps(result):
     return json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False).encode('utf-8') + b'\n'
+
+
+# Self-describing baseline_commit stored inside the frozen result.json artifact:
+# the commit checked out when the package was frozen (registered 2026-12-05, loop6).
+FROZEN_BASELINE_COMMIT = '4b5aaecc04a11fd47a04af47abdcb70a520657d7'
+
+
+def assert_matches_stored_bytes(testcase, recomputed, stored_bytes, label):
+    """Baseline-aware equality vs the stored result.json (loop6, 2026-12-05).
+
+    Byte-compares every field except the self-describing `baseline_commit`,
+    which is pinned separately: stored == FROZEN_BASELINE_COMMIT (frozen-time
+    commit) and recomputed == the executed checkout HEAD via RV.resolve_head.
+    Tamper evidence is preserved for all other fields."""
+    stored = json.loads(stored_bytes.decode('utf-8'))
+    recomputed_baseline = recomputed['baseline_commit']
+    testcase.assertEqual(stored.pop('baseline_commit'), FROZEN_BASELINE_COMMIT,
+                         label + ': stored baseline_commit must equal the frozen-time commit')
+    recomputed = copy.deepcopy(recomputed)
+    recomputed.pop('baseline_commit')
+    testcase.assertEqual(dumps(stored), dumps(recomputed),
+                         label + ': stored result.json must equal the recomputed output outside the self-describing baseline_commit field')
+    testcase.assertEqual(recomputed_baseline, RV.resolve_head(ROOT),
+                         label + ': recomputed baseline_commit must self-describe the executed checkout HEAD')
 
 
 class UnitTests(unittest.TestCase):
@@ -323,7 +356,7 @@ class RealArchiveTests(unittest.TestCase):
 
     def test_h_stored_result_json_matches_recomputed(self):
         stored = (HERE / 'result.json').read_bytes()
-        self.assertEqual(stored, dumps(self.real), 'stored result.json must equal the recomputed output')
+        assert_matches_stored_bytes(self, self.real, stored, 'test_h_stored')
 
     def test_h_cli_entry_point_exit0(self):
         proc = subprocess.run([sys.executable, str(VERIFY), '--root', str(ROOT),
@@ -336,7 +369,7 @@ class RealArchiveTests(unittest.TestCase):
     def test_g_determinism_two_in_process_runs(self):
         second = RV.analyze(ROOT, self.archive)
         self.assertEqual(dumps(second), dumps(self.real))
-        self.assertEqual(dumps(second), (HERE / 'result.json').read_bytes())
+        assert_matches_stored_bytes(self, second, (HERE / 'result.json').read_bytes(), 'test_g_determinism')
 
     def test_g_cli_determinism_and_minus_o_identical(self):
         with tempfile.TemporaryDirectory(prefix='r3dec-determinism-') as tmp:
@@ -351,7 +384,7 @@ class RealArchiveTests(unittest.TestCase):
             self.assertEqual(normal.returncode, 0, normal.stderr.decode('utf-8', 'replace'))
             self.assertEqual(optimized.returncode, 0, optimized.stderr.decode('utf-8', 'replace'))
             self.assertEqual(out1.read_bytes(), out2.read_bytes(), 'two runs must be byte-identical')
-            self.assertEqual(out1.read_bytes(), (HERE / 'result.json').read_bytes())
+            assert_matches_stored_bytes(self, json.loads(out1.read_text(encoding='utf-8')), (HERE / 'result.json').read_bytes(), 'test_g_cli_minus_o')
             self.assertEqual(normal.stdout, optimized.stdout, 'stdout identical under python3 and python3 -O')
             self.assertEqual(normal.stdout, RV.render_summary(self.real).encode('utf-8'))
 
@@ -402,6 +435,19 @@ class RealArchiveTests(unittest.TestCase):
         message = str(caught_tampered.exception)
         self.assertIn('frozen prereg copy SHA mismatch', message)
         self.assertIn('prereg', message, 'gate failure message must name the prereg object')
+
+    def test_b_stored_comparison_probes_baseline_awareness(self):
+        # 2026-12-05 loop6: the baseline-aware stored-comparison helper must
+        # still fail loudly on tampering — a wrong self-describing baseline
+        # trips the frozen-commit pin, any other field trips the byte compare.
+        tampered_baseline = json.loads((HERE / 'result.json').read_text(encoding='utf-8'))
+        tampered_baseline['baseline_commit'] = 'f' * 40
+        with self.assertRaises(AssertionError):
+            assert_matches_stored_bytes(self, self.real, dumps(tampered_baseline), 'probe-stored-baseline')
+        tampered_body = json.loads((HERE / 'result.json').read_text(encoding='utf-8'))
+        tampered_body['groups'][0]['delta'] += 1
+        with self.assertRaises(AssertionError):
+            assert_matches_stored_bytes(self, self.real, dumps(tampered_body), 'probe-stored-body')
 
     def test_b_tampered_pinned_source_exit_2(self):
         tmp = self.build_temp_root()
