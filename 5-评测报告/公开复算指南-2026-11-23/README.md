@@ -91,13 +91,13 @@
 | # | 包/页 | 命令 | 退出码 | 输出摘要 |
 |---|---|---|:---:|---|
 | 1 | v1.1 机制重复口径澄清 | `python3 …/verify.py --root .` | 0 | JSON：`M1_inline_spill_effect_identified=false`、`baseline_commit=38b2e13f…`、`byte_subgate_pass_counts={codex:0, dsh:4}`（与页内「DSH 4/5、Codex 0/5」一致） |
-| 2 | v1.1 同上 | 同 1 加 `--output <新路径>` | 0 | 输出文件与 stdout 逐字节一致（README 拒覆盖语义未触发） |
+| 2 | v1.1 同上 | 同 1 加 `--output <新路径>` | 0 | 输出文件与命令 1 的 stdout 逐字节一致（`--output` 模式本身不另打 stdout；且输出文件 sha256 恰等于包内被钉 result.json `abb3a4fc…`） |
 | 3 | v1.1 测试套 | `PYTHONDONTWRITEBYTECODE=1 python3 …/test_verify.py -v` | 0 | Ran 28 tests, OK |
 | 4 | v1.1 测试套 | 同 3 加 `-O` | 0 | Ran 28 tests, OK |
 | 5 | v2 机制序列口径v2 | `python3 …/verify.py --root .` | 0 | JSON：`v11_crosscheck.per_slot_s3_equal=true`、`group_b1_max_minus_min_equal=true`、B1 各组极差 `{0,956,0,0,0}`、v1.1 result 钉定 sha256=abb3a4fc…（与页内「逐组全等」一致） |
 | 6 | v2 测试套 | `PYTHONDONTWRITEBYTECODE=1 python3 …/test_verify.py` | 0 | Ran 26 tests, OK |
 | 7 | v2 测试套 | 同 6 加 `-O` | 0 | Ran 26 tests, OK |
-| 8 | 字节门覆盖与蕴含 | `python3 -IB …/verify.py` | 0 | `OK: 15 fixed slots, both implication counterexamples, 4000 optimizer checks`；该命令同时逐文件复验两份机制 README 的 SHA 钉定（钉定链在本 HEAD 完整） |
+| 8 | 字节门覆盖与蕴含 | `python3 -IB …/verify.py` | 0 | `OK: 15 fixed slots, both implication counterexamples, 4000 optimizer checks`；该命令同时逐文件复验两份机制 README 的 SHA 钉定（钉定对象为提交 `dd5a12f6` 的 Git blob，工作树/后续 HEAD 改动不在该命令校验面） |
 
 边界：本节只登记当日命令的可执行性与脚本自报摘要，不认证未公开原件；v2 README 无独立复现节，命令按包内 `verify.py`/`test_verify.py` 直接运行（包自钉三件套见其页「实现」行）；不改任何包内文件。
 
