@@ -52,6 +52,38 @@
 
 边界：本节只登记当日命令的可执行性与脚本自报摘要，不认证未公开原件的身份、绑定或内容；复算通过不等于原件通过核验（同上文）；不新增观测、评分或产品结论。
 
+## 12-06 冒烟复算登记（HEAD `7acd151`）
+
+2026-12-06 00:10（Asia/Shanghai）在提交 `7acd151` 的本地克隆（树净、与远端同步）实跑上表 9 条命令与下方现行报告核对命令（第 10 行），**全部退出码 0**，输出摘要与 12-02 登记逐行一致；全文输出存私档。口径与边界同 12-02 节。
+
+| # | 上表行 | 命令 | 退出码 | 输出摘要（与 12-02 逐行一致） |
+|---|---|---|:---:|---|
+| 1 | 跨运行工具绑定 | `python3 -B verify.py` | 0 | BINDING-DIGEST OK (112/93/3, four pairs 146 calls, 1880 cells, 0 correspondences) |
+| 2 | 端点支持与请求字节 | `python3 -B verify.py` | 0 | ENDPOINT-EVIDENCE OK (65 packets, 14 pairs, headline counts recomputed) |
+| 3 | Codex responses 流观测口径 | `python3 -B verify.py --self-test` | 0 | SELF-TEST OK (5 分组、12 包、消息 6/6、命令 本地7/wire7/适配5/quoting2) |
+| 4 | 自报用量与累计字节 | `python3 -B verify.py` | 0 | USAGE-EVIDENCE OK (65 packets, 784/0, 14 positive pairs, 24 rows consistent) |
+| 5 | 数字口径定版候选 | `python3 -B number_profile_public.py` | 0 | NUMBER-PROFILE-PUBLIC SELF-TEST OK (21 vectors, 3 rejects) |
+| 6 | 支持域与漂移判定 | `python3 -B verify.py` | 0 | SUPPORT-DOMAIN OK (4 families, 130/130, rule v1 negatives verified) |
+| 7 | 读取窗口包络复核 | `python3 -B verify.py` | 0 | READENV-EVIDENCE OK (9 pairs, 8 disjoint gaps, 2/8 control, 17 arms) |
+| 8 | DSH 观测口径 | `python3 -B verify.py --self-test` | 0 | JSON：paired_units=1、public_negative_checks_rejected=16、public_projection_consistent=true |
+| 9 | 读取观测裁定 | `python3 -I -S -B …/verify.py --root .` | 0 | JSON：artifact_kind=offline_derived_reanalysis、bound_baseline_commit=38b2e13f…、formal25_changed=false、new_product_runs=0 |
+| 10 | 现行报告成绩表（下节命令） | `python3 -I -S -B …/verify_current_printed.py --root . --report …/竞品评测报告-v1.81.md` | 0 | printed-fields-match：56 印出字段全匹配（weighted 25、fraction 19、headline 5、reward 5、total 2）；evidence_commit=7b90fd1…；report sha256=5add99c0… |
+
+### 12-01 增补入口的本环处置
+
+| 页 | 本环处置 |
+|---|---|
+| [冻结门前联合歧义扫描](<../../4-打分细则/冻结门前联合歧义扫描-2026-12-01/README.md>) | 实跑 3 条命令全部 exit 0（`--self-test`；`--suite suite.json`；`--suite suite.json --repo <仓根>`；摘要 `gate+precheck+controls: PASS`） |
+| [观测结局词表与歧义收敛](<../../4-打分细则/观测结局词表与歧义收敛-2026-12-01/README.md>) | 实跑 4 条命令全部 exit 0（verify3/verify2 各 `--self-test` 与 `--suite … --repo <仓根>`；摘要 `gate+precheck: PASS`，负控 `bad-gate: PASS`） |
+| [正式五题的联合可达方向](<../正式五题联合可达方向-2026-12-01/README.md>) | 本环未重放：复现为多步预注册重放（预注册对象 17 件+双侧 sha256），非单命令；收据以页内复现节与原环登记为准 |
+| [两线整体独立复验](<../../4-打分细则/两线整体独立复验-2026-12-01/README.md>) | 本环未重放：需私档捕获组与独立求解者流程（页内复现节声明），公开页只发匿名派生与哈希 |
+| [数字口径越界边界分账](<../../4-打分细则/数字口径越界边界分账-2026-12-01/README.md>) | 本环未重放：两实装原件不入公开仓（页内边界声明）；公开读者可按 [corpus.json](<../../4-打分细则/数字口径越界边界分账-2026-12-01/corpus.json>) 与结果表核对 |
+| [R1-R4第二次盲验](<../../4-打分细则/R1-R4第二次盲验-2026-12-01/README.md>) | 本环未重放：需规则包（私档）；无包访问权读者按页内案清单核对（页内复现节声明） |
+
+上两表实跑的 12-01 命令输出含规范 §11 注记「泄漏词集私件未提供（词集面降级不启用；静态词面照跑）」，为公开克隆的既定降级口径，照登不改。
+
+边界：本节只登记当日命令的可执行性与脚本自报摘要，不认证未公开原件的身份、绑定或内容；复算通过不等于原件通过核验；不新增观测、评分或产品结论。
+
 ## 现行报告成绩表：从公开留存票核对数值
 
 要核[现行报告 §3](<../竞品评测报告-v1.81.md#3-正式成绩25-格均-n1>)，在包含 `7b90fd1ce4ce6a6823055216552515bc9a118ce5` 及其所需对象的本地克隆根目录运行（Python 3.9+ 与 Git）：
