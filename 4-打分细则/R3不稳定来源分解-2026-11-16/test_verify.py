@@ -10,6 +10,7 @@ Only unittest assertion methods are used (no bare `assert` statements), so the
 suite behaves identically with and without -O.
 """
 import copy
+import hashlib
 import importlib.util
 import io
 import json
@@ -364,6 +365,44 @@ class RealArchiveTests(unittest.TestCase):
         self.assertIn('codex__tb-cargo-plan__r1', str(caught.exception))
         self.assertIn('result.json', str(caught.exception), 'tamper must trip a result.json-side hard-equal check')
 
+    def test_b_prereg_gate_frozen_copy_probes(self):
+        # 2026-12-05: prereg pin target = byte-frozen sibling copy; the live
+        # README drift (registered erratum 6149f5e) must be non-fatal, while a
+        # missing or tampered frozen copy must still stop the run fail-closed.
+        tmp = self.build_temp_root()
+        stderr = io.StringIO()
+        with redirect_stderr(stderr):
+            frozen = RV.load_prereg(tmp)
+        self.assertEqual(hashlib.sha256(frozen).hexdigest(), RV.PREREG_SHA256,
+                         'frozen copy must carry the prereg object bytes')
+        self.assertIn('drifted', stderr.getvalue(),
+                      'live README drift must be reported on stderr as a note')
+
+        clean = self.build_temp_root()
+        shutil.copyfile(HERE / RV.PREREG_FROZEN_BASENAME, clean / PKG_REL / 'README.md')
+        silent = io.StringIO()
+        with redirect_stderr(silent):
+            RV.load_prereg(clean)
+        self.assertEqual(silent.getvalue(), '',
+                         'a live README identical to the frozen object must stay silent')
+
+        missing = self.build_temp_root()
+        (missing / PKG_REL / RV.PREREG_FROZEN_BASENAME).unlink()
+        with self.assertRaises(RV.Invalid) as caught_missing:
+            RV.load_prereg(missing)
+        self.assertIn('frozen prereg copy missing', str(caught_missing.exception))
+
+        tampered = self.build_temp_root()
+        frozen_path = tampered / PKG_REL / RV.PREREG_FROZEN_BASENAME
+        data = bytearray(frozen_path.read_bytes())
+        data[0] ^= 0x01
+        frozen_path.write_bytes(bytes(data))
+        with self.assertRaises(RV.Invalid) as caught_tampered:
+            RV.load_prereg(tampered)
+        message = str(caught_tampered.exception)
+        self.assertIn('frozen prereg copy SHA mismatch', message)
+        self.assertIn('prereg', message, 'gate failure message must name the prereg object')
+
     def test_b_tampered_pinned_source_exit_2(self):
         tmp = self.build_temp_root()
         sources = json.loads((ROOT / V1_REL / 'evidence.json').read_text(encoding='utf-8'))['public_sources']
@@ -425,6 +464,7 @@ class RealArchiveTests(unittest.TestCase):
         self.addCleanup(shutil.rmtree, tmp, True)
         (tmp / PKG_REL).mkdir(parents=True)
         shutil.copyfile(HERE / 'README.md', tmp / PKG_REL / 'README.md')
+        shutil.copyfile(HERE / RV.PREREG_FROZEN_BASENAME, tmp / PKG_REL / RV.PREREG_FROZEN_BASENAME)
         (tmp / V1_REL).mkdir(parents=True)
         for name in ('verify.py', 'result.json', 'evidence.json', 'README.md'):
             source = ROOT / V1_REL / name

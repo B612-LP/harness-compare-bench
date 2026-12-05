@@ -12,6 +12,13 @@ package (机制重复口径澄清-2026-11-12/verify.py) after SHA-pinning it; no
 re-implemented behind its back. Raw archived originals are read only through
 SHA-256 identities already pinned in v1.1 evidence.json. Fail-closed: unknown
 model-generation ambiguity stops before any deliverable is written.
+
+2026-12-05 registration: the prereg pin target moved from the live README.md
+to the byte-frozen sibling copy README.prereg-frozen-2026-11-16.txt after the
+live README received a registered erratum (commit 6149f5e, 2026-11-30) and the
+old worktree-byte gate became unrunnable in a current checkout. PREREG_SHA256
+itself is unchanged; the frozen copy must still hash to it. See
+EXECUTION-RECORD.md (2026-12-05 section).
 """
 import argparse
 import hashlib
@@ -25,6 +32,8 @@ HERE = '4-打分细则/R3不稳定来源分解-2026-11-16'
 V1_HERE = '4-打分细则/机制重复口径澄清-2026-11-12'
 BATCH = '3-表现现场/r1109-mech-n3'
 PREREG_SHA256 = 'c4546f35114af3eebcc1a5ddb73521774dc4063b7606d6a123b232f554e6ea00'
+PREREG_FROZEN_BASENAME = 'README.prereg-frozen-2026-11-16.txt'
+PREREG_GIT_COMMIT = '9d364292a55625e97b71fdbf449501dbbb7fd0d7'
 V1_VERIFY_SHA256 = '045475f5dd05efdf56e102ceb8b2eb4e98f455d818b80a7b0af74fca6f0c0d1d'
 V1_RESULT_SHA256 = 'abb3a4fc09f1210b30021f7896551b7d0b34502cabbfe08ad0777b87dddc4433'
 V1_BASELINE = '38b2e13f63c5aeacb58094d2e977980ab12e8041'
@@ -217,9 +226,7 @@ def analyze(root, archive_root=None, v1_result=None):
     """Full recomputation. v1_result may be injected by tests to exercise the
     hard-equal branch directly; the default path SHA-pins the v1.1 result.json."""
     root = Path(root).resolve()
-    prereg_raw = (root / HERE / 'README.md').read_bytes()
-    require(sha_hex(prereg_raw) == PREREG_SHA256,
-            'prereg README SHA mismatch: ' + HERE + '/README.md')
+    load_prereg(root)
     baseline = resolve_head(root)
     global V
     V = load_v1_module(root)
@@ -341,6 +348,35 @@ def analyze(root, archive_root=None, v1_result=None):
 
 def sha_hex(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def load_prereg(root):
+    """Verify the prereg pin target: the byte-frozen sibling copy.
+
+    The live README.md is informational only: a mismatch against the frozen
+    object means the live file carries registered errata (commit 6149f5e,
+    2026-11-30) and is reported on stderr, not treated as a failure. A missing
+    or tampered frozen copy still stops the run (fail-closed, unchanged).
+    """
+    root = Path(root)
+    frozen_path = root / HERE / PREREG_FROZEN_BASENAME
+    require(frozen_path.is_file(),
+            'frozen prereg copy missing (expected the byte-frozen prereg object): '
+            + HERE + '/' + PREREG_FROZEN_BASENAME)
+    frozen_raw = frozen_path.read_bytes()
+    require(sha_hex(frozen_raw) == PREREG_SHA256,
+            'frozen prereg copy SHA mismatch (prereg object tampered?): '
+            + HERE + '/' + PREREG_FROZEN_BASENAME)
+    live_path = root / HERE / 'README.md'
+    if live_path.is_file():
+        live_hex = sha_hex(live_path.read_bytes())
+        if live_hex != PREREG_SHA256:
+            sys.stderr.write(
+                '[prereg] live README drifted from the frozen prereg object '
+                '(live %s... vs frozen %s...); drift is a registered erratum, see '
+                '%s/EXECUTION-RECORD.md (2026-12-05 section).\n'
+                % (live_hex[:16], sha_hex(frozen_raw)[:16], HERE))
+    return frozen_raw
 
 
 def digest_hex(value):

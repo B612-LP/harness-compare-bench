@@ -16,3 +16,12 @@
 - **exercism-py-6 唯 E 族主导**：Δ=31,431 中 E 净 +27,407（87.20%），其中 `function_call_output` +27,406；三对两两分解均 E 主导（r1vsr3 对 Δ=10,942 中 E 占 9,626）。
 - **对账**：逐组 Δ 与 v1.1 记录值全等；15 槽 R3 总和与 v1.1 result.json 逐槽硬等；五组首三条 message 哈希组内一致（稳定核复验通过）。robustness 附注：dabstep r2vsr3 对 E 族亦主导（28,596=59.26%），已如实入档。
 - **解释边界**：族分类按 payload 类型机械划分；`function_call_output` 内容依赖模型所选调用，故 exercism 的 E 主导只把漂移定位在工具结果面，不构成环境独立漂移的证据。不动任何门判定与分数，无新增运行。
+
+## 2026-12-05 登记：prereg 绑定断裂处置（loop5，PREREG-loop5.md 冻结 23:44+08）
+
+- 缺口：verify.py:221-222 prereg 门 fail-closed 读工作区 README 验 PREREG_SHA256=c4546f35…，而工作区 README 已于 2026-11-30 09:57（commit 6149f5e 授权勘误段）漂移为 1274557b…，绑定自 11-30 断裂（发现源：audit-loop4 环4 登记句，本节为其处置收口）。
+- 修法（改锚）：钉定对象与活文档分离——新增字节冻结副本 `README.prereg-frozen-2026-11-16.txt`（= `git show 9d364292a55625e97b71fdbf449501dbbb7fd0d7` 逐字节原文，sha256=c4546f35… 自验证；.txt 后缀避开 md 链接扫描面）；verify.py 门改读冻结副本（缺失/篡改仍 fail-closed），工作区 README 降为信息性（漂移→stderr 一行注记，不报错）；PREREG_SHA256 常量与输出 schema 零改动。R3 README 本体未再改动；v1 包零触碰。
+- 复算收据（2026-12-05 23:47，全部离线）：`python3 verify.py --root . --archive-root /Users/b612-lp/bench-private/harness-compare-bench/until22-20261109/launch-r1109 --output /tmp/r3-verify-rerun-20261205.json` → exit 0，15 槽重放 reproduced=yes，五组数值与 verdict `M_STAR_DOMINANT_IN_4_OF_5_GROUPS` 全复现；与存量 result.json 全输出仅 `.baseline_commit` 一字段不同（bc5c6df… vs 4b5aaecc…，该字段按设计自述执行检出 HEAD）；该字段归一化后逐字节相等。原 PREREG A 项「逐字节相等」在非冻结 HEAD 下按工具自身设计不可达，偏离见 PREREG-loop5.md VERDICT 节。
+- 档案根注：原始 rollout（agent-session JSONL）按隐私边界不公开，公开树 `runs/` 仅派生件；复算 archive-root 须指向私档 `until22-20261109/launch-r1109`（11-16 audit 侧钉定副本 `until18-20261116/loop4/audit/…/archive-pin-check/archive/` 同可用）。
+- 测试收据：无变量两模式（normal/-O）各 `Ran 10 tests ... OK (skipped=1)`，与修复前一致；带 `B_R3_ARCHIVE_ROOT` 两模式各 `Ran 21 tests`：18 过 3 败——三败同根因（test_verify.py:326/339/354 与存量 result.json 逐字节相等断言遇 baseline_commit 漂移），属修复前即存在、被本环门修复暴露的 HEAD 敏感断言，非本环引入；按 PREREG 负分支「查明后登记，不得跳过」处置，断言语义调整（基线感知比较）列为后续候选环，本环不改冻结断言。
+- 新增探针测试 `test_b_prereg_gate_frozen_copy_probes`（冻结副本缺失/篡改 fail-closed、漂移注记非致命、与冻结件一致时静默）在 env 模式计入并通过。
