@@ -101,6 +101,10 @@
 
 2026-12-07 04:48（Asia/Shanghai）在 HEAD `dbe4838` 的本地干净克隆（`--no-hardlinks`，树净）实跑[判卷隔离与离线判分](<../../4-打分细则/判卷隔离与离线判分-2026-12-04/README.md>) §6 全部复算命令，首次把该页复算面纳入本指南冒烟范围（此前 25 条不含判卷页）。按 §6 顺序：`cp -R ../../../2-用例/lcb-recent-hard-4 case.2780e790`（2026-12-05 勘误后路径）→ `probe_runner.py` 汇总行 `23/23 PASS; blocking failures: []` → `runner.py` 四槽 codex/dsh/doubao/yuanbao 逐槽 `rc=0`、`reward=1 weighted=100.0 passed=4/4`、`canary=True`、`reaped=0`，与 §6 判读段逐项一致。判分对象为仓内 16 份冻结产物（逐文件 SHA 见该页 §7），全部为离线脚本执行，零新增模型/产品/读取运行；判分输出落在克隆临时目录，公开工作树无判分残留。
 
+### 12-07 断档族 73 页内联复算全量冒烟登记（HEAD `d3ca3ac`，干净克隆）
+
+2026-12-07 在 HEAD `d3ca3ac` 的本地干净克隆对全部 73 个带 `reproduce.py` 的页面目录（2026-11-19～11-30 断档族）按**各页 README 自述合同**逐页实跑复算命令，73/73 全过（零新增运行，全部为仓内冻结对象的离线复算）：44 页统一形态 `python3 -B reproduce.py`（含 `-O` 等价）输出与页内 `result.json`／`projection.json`／`aggregate.json` 逐字节同（其中 1 页另跑 `verify_registry.py` 与 `registry-sensitivity.json` 同）；12 摘要页输出计数行与 README 文字数字逐一对应（如「四十派生」=derived 40、「2 原＋28 派生」、「35 个派生」）；[A轨权重敏感性](<../A轨权重敏感性-2026-11-19/README.md>)仓根 `--repo . --check` 复现、[裸模型默认与低档的同分边界](<../裸模型默认与低档的同分边界-2026-11-30/README.md>)与 result.json 逐字节同；[判卷审计-2026-10-24/execution](<../../4-打分细则/判卷审计-2026-10-24/execution/README.md>) before 阶段产出与登记 before.json 逐字节同（71,831B，冻结原 checker 恒等）、after 阶段按其自述验收门 20/20 期望全过 exit0。注记（如实登记）：after 阶段重跑快照与 10-24 登记的 after.json 有 3 叶差异，系 checker 合同演进（现行 checker 输出自 10-27 收紧链起含 `contract_revision` 标签），页面自述验收满足、不构成缺陷、快照按登记不改动。
+
 ### 12-07 报告 §4.66 交叉引用勘误登记
 
 2026-12-07 对[现行报告](<../竞品评测报告-v1.81.md>) §4.66 做交叉引用勘误（无新增运行，详见报告头部 2026-12-07 勘误行）：观察行「§4.59」更正为 §4.55（t2 与 7 请求×2 定义节），解释行「15 事件深链」更正为「7 请求 × 2 run 深链」（15/14 主链属任务 t3，见 §4.56）。改动仅报告内 2 处行内替换＋头部勘误行纯插入；`python3 -I -S -B …/verify_current_printed.py`（上行 row 10 原命令）复跑 exit 0、`printed-fields-match`（56 印出字段全匹配）、`evidence_commit=7b90fd1…` 不变；勘误后 `report_sha256=b83e8940…a3eb7c2b`。上方 12-07 冒烟表与 12-06 登记中的 `5add99c0…` 为各自登记时点的实测收据，按登记不改动原则保留，勘误后以本节新值为准。
