@@ -105,3 +105,19 @@ EOF
 | `ffa7389adef32779` | 2 组/3 行（bird-ca-schools-15，freeze-20261029-v4 现行） | [2-用例/bird-ca-schools-15/checker.py](<../../2-用例/bird-ca-schools-15/checker.py>)（pre-l6/post-l6 命名副本见 L6 判卷修订页） |
 
 方法：遍历 `3-表现现场/**/formal-*-events.json` 全部行收集 `score.value.checker_sha256`（按 rule_version×case 分组；`score.state=unknown` 的行无该字段，如 r1101 exercism 行的指纹在 `facts.checker_sha256`，不属本表口径），对 `git ls-files '*checker*.py'` 全集逐文件实测 SHA-256 求同；bird 两代并存（v2 旧版 `994be0b3` 判 r1030 A 轨两行、v4 现行 `ffa7389a` 判 r1101 B 轨与 W 轨）与 10-27 收紧链、L6 判卷修订页的版本命名一致。边界：本节只登记「events 指纹→判卷器文件本体在场」的可复核性，不重跑判分、不新增判卷结论、不改正式 25 格与历史分数；对账脚本口径见窗口私档（只读）。
+
+## 9. 冻结快照全量对账：题包 64 文件指纹→本体（2026-12-07）
+
+8 个冻结版目录（`可信冻结-2026-10-29` 无后缀及 `-v2`…`-v6`、`-20261031-wb-v1/-v2`）的 config.json `case_snapshots` 携带题包全量快照 SHA：64 个唯一题包文件、66 个声明值。2026-12-07 实测（HEAD `cf1a357`）：64/64 文件在 [2-用例/](<../../2-用例>) 下在场且现行值被声明覆盖，零缺失零冲突。五包四件跨全部 8 版恒定：
+
+| 题包 | truth.json | case.json | instruction.md | checker.py 演进 |
+|---|---|---|---|---|
+| lcb-recent-hard-4 | `8a9ae6deb4d088b0` | `ac6b7b901cb51922` | 恒定 | `63845361deb0949e`（§1 同器） |
+| dabstep-payments-10 | `9e6e395fc7b0e5cf` | `8a2f327a6696fbdb` | 恒定 | `01dfc97624f27ca7` |
+| exercism-py-6 | `6e4a66ad8ca47693` | `3934a0cad5dc1c6c` | 恒定 | `8d6208aba69fc4bd` |
+| tb-cargo-plan | `982754f17eea923b` | `5be18f62549ccad6` | 恒定 | `d84b1111a79000a3` |
+| bird-ca-schools-15 | `c5bb7999079ac8f1` | `d8a4856adbc25312` | 恒定 | v2 期 `994be0b3`（三处在场，见 §8）→ v4 起 `ffa7389a`（现行），同期 spec.md 随换代更新 |
+
+66 个声明值中 65 个有仓内文件本体（含 bird 旧判卷器 `994be0b3`，本体外 [r1109-mech-n3/frozen-checkers](<../../3-表现现场/r1109-mech-n3/frozen-checkers/bird-ca-schools-15/checker.py>)、[判卷审计 after](<../判卷审计-2026-10-27/checker-tightening-B2-B8-B12-13-14/after/bird-ca-schools-15/checker.py>) 与 [L6 修订 pre-l6](<../../5-评测报告/L6判卷修订-2026-10-30/checker.pre-l6.py>) 三处）；唯一仅存冻结声明、公开树无本体的值是 bird spec.md 的 v2 期版本 `1916b2a0d7fdfa1b`（freeze v1–v3 时点，v4 起被 `1dacc22e77955d98` 取代，旧版未单独归档）。
+
+方法：解析 8 个冻结 config.json `case_snapshots.<题包>.files.*` 全部声明值，对 [2-用例/](<../../2-用例>) 对应文件实测 SHA-256 求同，另全仓扫描核 66 个声明值的本体在场性。边界：本节只登记「冻结快照声明→题包文件本体在场」的可复核性与恒定性事实（金标 truth 跨 8 版不变），不重跑判分、不新增判卷结论、不改正式 25 格与历史分数；对账明细见窗口私档（只读）。
