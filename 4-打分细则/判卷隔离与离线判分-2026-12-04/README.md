@@ -8,9 +8,9 @@
 
 macOS seatbelt（`/usr/bin/sandbox-exec`，deny-default）+ 资源限制 + 进程回收，三层：
 
-1. **profile（`scripts/sandbox.py` 生成）**：默认全拒。读集仅限系统库/dyld/CLT Python3 framework（`/Library/Developer/CommandLineTools/.../Versions/3.9`）与判卷工作目录子树；`process-exec` 白名单仅该解释器；一切文件写、`network*`、白名单外 `mach-lookup`、POSIX IPC 一律拒绝；额外 `deny file-read* (subpath <题包>/solution)`，使候选在沙箱内读不到 oracle 解答。判卷器与候选进**同一个** profile；题包复制到随机命名目录，降低精确路径先知残余（残余口径见 §4）。
+1. **profile（`scripts/sandbox.py` 生成）**：默认全拒。读集仅限系统库/dyld/CLT Python3 framework（`/Library/Developer/CommandLineTools/.../Versions/3.9`）与判卷工作目录子树；`process-exec` 白名单仅该解释器；一切文件写、`network*`、白名单外 `mach-lookup`、POSIX IPC 一律拒绝；额外 `deny file-read* (subpath <题包>/solution)`，使候选在沙箱内读不到 oracle 解答。判卷器与候选进**同一个** profile；题包复制到判卷工作目录下的命名副本——12-04 原始运行以一次性随机后缀命名（`case.2780e790` 的后缀即当次随机值，登记于运行收据），本页公开净化派生版与 §6 复算指引复用该名以对齐运行环境、不复现随机化，降低精确路径先知残余（残余口径见 §4）。
 2. **资源限制**：`sh` 包装 `ulimit -t 60 -f 4096 -n 32`（CPU 60 秒 / 文件 4096 块 / fd 32），由判卷器进程启动前设定并向候选继承。
-3. **回收**：候选超时由判卷器 10 秒 SIGKILL（`allow signal (target same-sandbox)` 仅限同 profile 进程族）；外层 reaper 以 `JUDGE_RUN_TAG` 环境变量匹配扫描孤儿进程并回收。运行环境变量剥离（固定 PATH、`HOME`/`TMPDIR` 指向不存在路径、`PYTHONNOUSERSITE=1`）。
+3. **回收**：候选超时由判卷器 10 秒 SIGKILL（`allow signal (target same-sandbox)` 仅限同 profile 进程族）；外层 reaper 以 `JUDGE_RUN_TAG` 环境变量匹配扫描孤儿进程（判分槽路径仅扫描登记，回收由矩阵路径 `probe_runner` 的 `os.kill`/`killpg` 实装；两路径实测幸存者均为 0）。运行环境变量剥离（固定 PATH、`HOME`/`TMPDIR` 指向不存在路径、`PYTHONNOUSERSITE=1`）。
 
 判卷器原码字节未改；本页 `scripts/` 为**净化派生版**（路径改由 `LCB_REPO_ROOT` 环境变量与 `~` 展开，无本机私有路径），逻辑与私有原始版一致；完整运行收据（write-once）存私有判卷目录，不入公开树，公开可复算以本页脚本为准。
 
@@ -64,7 +64,7 @@ macOS seatbelt（`/usr/bin/sandbox-exec`，deny-default）+ 资源限制 + 进�
 2. fork 无硬性配额：Darwin `RLIMIT_NPROC` 按 UID 计会误伤宿主，改以「判卷器 10s kill + CPU 60s 自毁 + reaper」兜底；fork 类样例为登记性验证。
 3. 同沙箱进程可互发信号：判卷器对超时候选 kill 所需；影响限单槽判卷进程族。
 4. 用户态 MAC（seatbelt），非密封 VM：本设施**不是通用代码沙箱**，只服务本轮 LCB 四题判卷；换题、换判卷器或换窗须重新授权并重新验收。
-5. 题包随机目录名只降低精确路径先知残余，不消除：候选仍可尝试枚举或猜测（枚举受 deny 元数据规则拒绝，直接猜测命中为概率事件）；truth.json 内容本身不再额外加密或隐藏。
+5. 题包随机目录名只降低精确路径先知残余，不消除：候选仍可尝试枚举或猜测（枚举受 deny 元数据规则拒绝，直接猜测命中为概率事件）；truth.json 内容本身不再额外加密或隐藏。 随机命名系 12-04 原始运行的一次性参数；公开复算（§6）复用已知名字 `case.2780e790`，不重新随机化——复算对象为冻结产物，且 23 项矩阵行为面独立留档，判分结论不受影响。
 6. 候选若派生持有句柄的孙进程，其生命周期不随 checker 退出自动回收：本轮 23 项样例与四槽判分均未出现该情形（reaper 按 `JUDGE_RUN_TAG` 兜底扫描）；该行为属设施侧记录，不计入产品扣分。
 
 ## 5. 与前案差距
