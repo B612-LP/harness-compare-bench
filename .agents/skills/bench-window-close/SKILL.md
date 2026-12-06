@@ -19,6 +19,7 @@ description: until 研究窗口的收尾判断与执行。到收尾预留时段�
      --deadline "<合同截止>" --reserve-seconds <预留> --estimate-seconds <估时> \
      --completion-check
    ```
+   （`--completion-check` 只接受 `--deadline`，不带 `--reserve-seconds`/`--estimate-seconds`，否则 exit 2）
    - exit 0：到点且余量合规，允许进入收尾执行。
    - exit 3：未到点 → 输出剩余时间，不收尾；若所有合同项已闭环，如实说明"无事可做、等下一轮/等调度"，禁止 sleep/轮询空转，结束回合。
    - exit 2：参数错，修正后重跑一次；仍错则报告。
