@@ -104,4 +104,4 @@ EOF
 | `d84b1111a79000a3` | 5 组/7 行（tb-cargo-plan） | [2-用例/tb-cargo-plan/checker.py](<../../2-用例/tb-cargo-plan/checker.py>) |
 | `ffa7389adef32779` | 2 组/3 行（bird-ca-schools-15，freeze-20261029-v4 现行） | [2-用例/bird-ca-schools-15/checker.py](<../../2-用例/bird-ca-schools-15/checker.py>)（pre-l6/post-l6 命名副本见 L6 判卷修订页） |
 
-方法：遍历 `3-表现现场/**/formal-*-events.json` 全部行收集 `checker_sha256`（按 rule_version×case 分组），对 `git ls-files '*checker*.py'` 全集逐文件实测 SHA-256 求同；bird 两代并存（v2 旧版 `994be0b3` 判 r1030 A 轨两行、v4 现行 `ffa7389a` 判 r1101 B 轨与 W 轨）与 10-27 收紧链、L6 判卷修订页的版本命名一致。边界：本节只登记「events 指纹→判卷器文件本体在场」的可复核性，不重跑判分、不新增判卷结论、不改正式 25 格与历史分数；对账脚本口径见窗口私档（只读）。
+方法：遍历 `3-表现现场/**/formal-*-events.json` 全部行收集 `score.value.checker_sha256`（按 rule_version×case 分组；`score.state=unknown` 的行无该字段，如 r1101 exercism 行的指纹在 `facts.checker_sha256`，不属本表口径），对 `git ls-files '*checker*.py'` 全集逐文件实测 SHA-256 求同；bird 两代并存（v2 旧版 `994be0b3` 判 r1030 A 轨两行、v4 现行 `ffa7389a` 判 r1101 B 轨与 W 轨）与 10-27 收紧链、L6 判卷修订页的版本命名一致。边界：本节只登记「events 指纹→判卷器文件本体在场」的可复核性，不重跑判分、不新增判卷结论、不改正式 25 格与历史分数；对账脚本口径见窗口私档（只读）。
