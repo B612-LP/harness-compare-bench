@@ -46,7 +46,7 @@
 **候选**：plan 顶层与 legs 精确键集（canonical 出厂 schema：顶层恰 `{aircraft, date, route, legs, summary}`、
 每条 leg 恰 19 键；未知键如 status/verified → `plan_structure` 门判 0）。
 
-**预检结果**（逐场证据：[replay-b13-candidate-precheck.json](<replay-b13-candidate-precheck.json>，候选=「after」轨））：
+**预检结果**（逐场证据：[replay-b13-candidate-precheck.json](<replay-b13-candidate-precheck.json>)，候选=「after」轨）：
 
 | 场次（总账 run_id） | before | 候选 after | 触发原因 |
 |---|---|---|---|

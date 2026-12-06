@@ -15,7 +15,7 @@
 - 捕获侧：`cap_sys`/`cap_usr` = seq==1 请求 roles 中 system/user 字节和；`cap_total=request_bytes`。
 
 ## 主要终点（描述性判定，非通过/失败门，不外推因果）
-- P1 捕获 user ∈ [min,max](15 槽 usr) → `in_range|out_of_range` + 百分位。
+- P1 捕获 user ∈ `[min,max]`（15 槽 usr）→ `in_range|out_of_range` + 百分位。
 - P2 捕获 system 同式判定（预期含模型名差异，出括为有效发现不是缺陷）。
 - P3 `cap_sys+cap_usr` 对 15 槽中位数的比率与 [min,max] 判定。
 - P4 同任务对照：exercism-py-6 三槽 usr vs `cap_usr` 比率（任务包装不同已披露，仅描述差距）。
