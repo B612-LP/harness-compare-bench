@@ -90,3 +90,18 @@ EOF
 - [W7 增量专报-2026-12-04](<../../5-评测报告/W7增量专报-2026-12-04.md>)：3 条结论，绑定同一判卷器。
 - [元宝观察窗内外裁定与离线包结论分账-2026-12-04](<../元宝观察窗内外裁定与离线包结论分账-2026-12-04/README.md>)：观察窗裁定口径与 61 项离线包分账。
 - [证据口径-2026-11-03/source-ledger.md](<../../5-评测报告/证据口径-2026-11-03/source-ledger.md>)：正式 25 行机器账与重复观察边界。
+
+## 8. 判卷器本体可复核对账（2026-12-07）
+
+`formal-*-events.json` 全部行的 `score.value.checker_sha256` 共 6 个唯一指纹，逐一在公开仓定位到实测同 SHA 的判卷器文件本体（2026-12-07 实测，HEAD `9eb932e`）：
+
+| 判卷器 SHA（16 位前缀） | events 组数/行数 | 仓内文件本体 |
+|---|---|---|
+| `01dfc97624f27ca7` | 4 组/6 行（dabstep-payments-10，各冻结版） | [2-用例/dabstep-payments-10/checker.py](<../../2-用例/dabstep-payments-10/checker.py>) |
+| `63845361deb0949e` | 4 组/6 行（lcb-recent-hard-4，§1 五行同器） | [2-用例/lcb-recent-hard-4/checker.py](<../../2-用例/lcb-recent-hard-4/checker.py>)（同体副本见判卷审计 after 目录） |
+| `8d6208aba69fc4bd` | 4 组/5 行（exercism-py-6） | [2-用例/exercism-py-6/checker.py](<../../2-用例/exercism-py-6/checker.py>) |
+| `994be0b3b766e457` | 1 组/2 行（bird-ca-schools-15，freeze-20261029-v2 旧版，r1030 A 轨两行） | [r1109-mech-n3/frozen-checkers](<../../3-表现现场/r1109-mech-n3/frozen-checkers/bird-ca-schools-15/checker.py>) ＋ [判卷审计 after](<../判卷审计-2026-10-27/checker-tightening-B2-B8-B12-13-14/after/bird-ca-schools-15/checker.py>) ＋ [L6 修订 checker.pre-l6.py](<../../5-评测报告/L6判卷修订-2026-10-30/checker.pre-l6.py>) |
+| `d84b1111a79000a3` | 5 组/7 行（tb-cargo-plan） | [2-用例/tb-cargo-plan/checker.py](<../../2-用例/tb-cargo-plan/checker.py>) |
+| `ffa7389adef32779` | 2 组/3 行（bird-ca-schools-15，freeze-20261029-v4 现行） | [2-用例/bird-ca-schools-15/checker.py](<../../2-用例/bird-ca-schools-15/checker.py>)（pre-l6/post-l6 命名副本见 L6 判卷修订页） |
+
+方法：遍历 `3-表现现场/**/formal-*-events.json` 全部行收集 `checker_sha256`（按 rule_version×case 分组），对 `git ls-files '*checker*.py'` 全集逐文件实测 SHA-256 求同；bird 两代并存（v2 旧版 `994be0b3` 判 r1030 A 轨两行、v4 现行 `ffa7389a` 判 r1101 B 轨与 W 轨）与 10-27 收紧链、L6 判卷修订页的版本命名一致。边界：本节只登记「events 指纹→判卷器文件本体在场」的可复核性，不重跑判分、不新增判卷结论、不改正式 25 格与历史分数；对账脚本口径见窗口私档（只读）。
