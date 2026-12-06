@@ -113,10 +113,10 @@ EOF
 | 题包 | truth.json | case.json | instruction.md | checker.py 演进 |
 |---|---|---|---|---|
 | lcb-recent-hard-4 | `8a9ae6deb4d088b0` | `ac6b7b901cb51922` | 恒定 | `63845361deb0949e`（§1 同器） |
-| dabstep-payments-10 | `9e6e395fc7b0e5cf` | `8a2f327a6696fbdb` | 恒定 | `01dfc97624f27ca7` |
-| exercism-py-6 | `6e4a66ad8ca47693` | `3934a0cad5dc1c6c` | 恒定 | `8d6208aba69fc4bd` |
-| tb-cargo-plan | `982754f17eea923b` | `5be18f62549ccad6` | 恒定 | `d84b1111a79000a3` |
-| bird-ca-schools-15 | `c5bb7999079ac8f1` | `d8a4856adbc25312` | 恒定 | v2 期 `994be0b3`（三处在场，见 §8）→ v4 起 `ffa7389a`（现行），同期 spec.md 随换代更新 |
+| dabstep-payments-10 | `9e6e395fc7b0e5cf` | `8a2f327a6696832c` | 恒定 | `01dfc97624f27ca7` |
+| exercism-py-6 | `6e4a66ad8ca47693` | `3934a0cad5dccb53` | 恒定 | `8d6208aba69fc4bd` |
+| tb-cargo-plan | `982754f17eea923b` | `5be18f62549cf7b5` | 恒定 | `d84b1111a79000a3` |
+| bird-ca-schools-15 | `c5bb7999079ac8f1` | `d8a4856adbc21486` | 恒定 | v2 期 `994be0b3`（三处在场，见 §8）→ v4 起 `ffa7389a`（现行），同期 spec.md 随换代更新 |
 
 66 个声明值中 65 个有仓内文件本体（含 bird 旧判卷器 `994be0b3`，本体外 [r1109-mech-n3/frozen-checkers](<../../3-表现现场/r1109-mech-n3/frozen-checkers/bird-ca-schools-15/checker.py>)、[判卷审计 after](<../判卷审计-2026-10-27/checker-tightening-B2-B8-B12-13-14/after/bird-ca-schools-15/checker.py>) 与 [L6 修订 pre-l6](<../../5-评测报告/L6判卷修订-2026-10-30/checker.pre-l6.py>) 三处）；唯一仅存冻结声明、公开树无本体的值是 bird spec.md 的 v2 期版本 `1916b2a0d7fdfa1b`（freeze v1–v3 时点，v4 起被 `1dacc22e77955d98` 取代，旧版未单独归档）。
 
