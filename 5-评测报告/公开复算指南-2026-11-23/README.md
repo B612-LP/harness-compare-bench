@@ -101,6 +101,26 @@
 
 边界：本节只登记当日命令的可执行性与脚本自报摘要，不认证未公开原件；v2 README 无独立复现节，命令按包内 `verify.py`/`test_verify.py` 直接运行（包自钉三件套见其页「实现」行）；不改任何包内文件。
 
+## 12-07 冒烟复算登记（HEAD `7322fd0`）
+
+2026-12-07 03:39（Asia/Shanghai）在提交 `7322fd0` 的本地干净克隆（`--no-hardlinks`、工作树 0 改动）实跑主表 9 条命令、现行报告核对命令与 12-01 族 7 条命令，**17 条全部退出码 0**；机制族 8 条命令同克隆再跑**全部退出码 0**（合计 25 条）。下表「关键签名」为执行器逐条断言的期望子串命中；各命令全量摘要与 12-02/12-06 登记同源（命令串逐字节相同，仅 HEAD 不同），全文输出存私档。口径与边界同 12-02/12-06 节。
+
+| # | 组 | 命令 | 退出码 | 关键签名（执行器断言命中） |
+|---|---|---|:---:|---|
+| 1-9 | 主表 9 条 | 同 12-06 表第 1-9 行（命令串逐字节相同） | 全 0 | BINDING-DIGEST OK／ENDPOINT-EVIDENCE OK／SELF-TEST OK／USAGE-EVIDENCE OK／NUMBER-PROFILE-PUBLIC SELF-TEST OK／SUPPORT-DOMAIN OK／READENV-EVIDENCE OK／`public_projection_consistent=true`／`artifact_kind=offline_derived_reanalysis` |
+| 10 | 现行报告核对 | `python3 -I -S -B …/verify_current_printed.py --root . --report …/竞品评测报告-v1.81.md` | 0 | `printed-fields-match`（56 印出字段全匹配）；`evidence_commit=7b90fd1…`；`report_sha256=5add99c0…`（与 12-06 登记一致，报告未漂移） |
+| 11-13 | 12-01 歧义扫描 | `verify.py --self-test`；`--suite suite.json`；加 `--repo <仓根>` | 全 0 | `PASS`；`gate+precheck+controls: PASS` ×2 |
+| 14-17 | 12-01 词表 | `verify3/verify2 --self-test`；两者 `--suite … --repo <仓根>` | 全 0 | `PASS` ×2；`gate+precheck: PASS` ×2 |
+| 18-19 | v1.1 机制重复口径 | `verify.py --root .`；`--output <新路径>` | 全 0 | `M1_inline_spill_effect_identified=false`；输出文件与包内被钉 result.json 逐字节相等（sha `abb3a4fc…`） |
+| 20-21 | v1.1 测试套 | `PYTHONDONTWRITEBYTECODE=1 …/test_verify.py -v`；加 `-O` | 全 0 | `Ran 28 tests, OK` ×2 |
+| 22 | v2 机制序列口径 | `verify.py --root .` | 0 | `per_slot_s3_equal=true`（B1 各组极差 `{0,956,0,0,0}`，与 12-06 登记一致） |
+| 23-24 | v2 测试套 | `PYTHONDONTWRITEBYTECODE=1 …/test_verify.py`；加 `-O` | 全 0 | `Ran 26 tests, OK` ×2 |
+| 25 | 字节门覆盖与蕴含 | `python3 -IB …/verify.py` | 0 | `OK: 15 fixed slots`（含两份机制 README SHA 钉定复验，钉定面同 12-06 注记） |
+
+同克隆附加验证两项：① `ce96273` 移除收据的动态复验——干净克隆内全仓 grep `bench-window-close` 命中 0 且 `.agents/skills/bench-window-close/SKILL.md` 路径不存在（12-06 该项为源树静态验证，本环首次在干净克隆动态复验，收口该提交「无动态冒烟收据」的遗留）；② 现行报告 SHA-256=5add99c0… 与 12-06 登记逐字符一致。12-01 族另四页仍未重放，原因同上方 12-06 表（多步预注册重放/私档依赖/原件不入公开仓），无变化。
+
+边界：本节只登记当日命令的可执行性与执行器断言的签名命中，不认证未公开原件、不新增观测或产品结论；25 条命令均为指南既有公开命令，零新增运行。
+
 ## 现行报告成绩表：从公开留存票核对数值
 
 要核[现行报告 §3](<../竞品评测报告-v1.81.md#3-正式成绩25-格均-n1>)，在包含 `7b90fd1ce4ce6a6823055216552515bc9a118ce5` 及其所需对象的本地克隆根目录运行（Python 3.9+ 与 Git）：
