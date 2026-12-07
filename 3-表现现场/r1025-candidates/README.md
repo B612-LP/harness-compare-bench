@@ -97,3 +97,4 @@ python3 tools/review_cases.py        # 静态审查 + selftest
 - `dabstep-payments-10` 的 23.5MB `payments.csv` 与 `bird-ca-schools-15` 的 11.1MB SQLite 库为本批最大输入；桌面端上传体积上限未测，列入桌面批次待观察项。
 
 > **证据瘦身（2026-10-22）**：run_dir 里 >5MB 的 `inputs/` 副本与 `codex-home/.tmp` 插件缓存已删除（输入可从各用例 `inputs/` 重建）；保留 `prompt.txt` / `meta.json` / `agent.jsonl` / `agent.stderr.txt` / `agent-session/` / 产物 / `checker.stdout.txt`。
+- 建造规范：[BUILD-GUIDE.md](<BUILD-GUIDE.md>)（builder 用）。

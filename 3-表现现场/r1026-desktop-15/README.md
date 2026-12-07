@@ -100,3 +100,4 @@ python3 tools/desk.py collect              # 汇总 → MATRIX.md / matrix.json
 | `r1025-candidates` | 新 5 题 × 2 CLI 闸门 | 已完成（Codex 4/5、DSH 3/5） |
 | `r1021-intsum-workbuddy` | 旧题 WorkBuddy 补跑 1 场 | 已完成（旧题，仅作历史） |
 | **`r1026-desktop-15`** | 新 5 题 × 3 桌面端 | **本批** |
+- 汇总矩阵：[MATRIX.md](<MATRIX.md>)（自动生成；WorkBuddy tb、dabstep 两格以 r1027 为准，裁定见上文）。

@@ -29,3 +29,4 @@
 ## 六类分账（本批）
 
 product_run 20（`codex/runs/`、`dsh/runs/`，全部 `preregistration_commit=be39fc2`）；self_test：runner 自测（`dsh/selftest/`、`tools-codex/README.md` 记录）+ 验收工具 r1030 自检；interface_preflight：2（`codex/preflight/`、`dsh/preflight/`，WB 预检另账在 [准入预检 r2](<../../1-评测方案/准入预检-2026-10-29/wb-preflight-r2.json>)）；离线复算/判卷回归/裸模型探针：本批无新增（如实为空）。证据等级 `original-contemporaneous-full`（bird r2 stdout 重建已披露）。
+- 派生索引与工具：[裁定派生索引](<裁定派生索引.md>)、[tools-codex 说明](<tools-codex/README.md>)。

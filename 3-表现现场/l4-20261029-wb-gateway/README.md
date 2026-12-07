@@ -57,3 +57,4 @@ python3 runner/l4_wb_runner.py preflight --live     # E 后：非干扰驱动预
    （逐项影响/下一步/停止条件内嵌 meta.managed_unknowns）；不跨路由排名。
 5. **证据**：产品原生 trace + prompt + 产物 + 冻结 checker（不录屏）；真跑前后记录 app 版本与
    app.asar sha256；模型/路由/effort 未知不填已验证值。
+- 档案索引：[公开依据索引-v1](<公开依据索引-v1.md>)。

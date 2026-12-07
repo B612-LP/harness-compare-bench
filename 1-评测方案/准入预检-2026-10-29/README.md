@@ -10,3 +10,4 @@
 - 本预检是证据可得性预检，不是产品能力评价；「未准入」≠「产品差」，只是同模型同路由事实不可证明。
 - WorkBuddy 继续保留在历史 25 格观察与后续桌面批次轨道；不因预检结论改写任何历史记录。
 - 私有目录（`~/.workbuddy`）内容一律不打包、不作为公开源；其观察仅以叙述披露。
+- evidence-r2 三机对照记录：[m1-app-proxy-tap](<evidence-r2/m1-app-proxy-tap/README.md>)、[m2-proxy-server-flag](<evidence-r2/m2-proxy-server-flag/README.md>)、[m3-inprocess-observation](<evidence-r2/m3-inprocess-observation/README.md>)、[rea-static-analysis](<evidence-r2/rea-static-analysis/README.md>)。

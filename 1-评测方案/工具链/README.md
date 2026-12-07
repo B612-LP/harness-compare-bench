@@ -34,3 +34,4 @@
 - **模型锁定**：Codex 的 `-m` 直达 CLI；DSH headless **无 `--model` 覆盖**（官方设计如此），模型走配置层 patch，`-m` 仅作轨迹标注。
 - **C 组口径**：bare-model 没有任何脚手架——连"把回答写进文件"都是 adapter 机械完成的；模型想调工具只会产出死文本（实测如此，见表现现场）。这正是 A−C 归因的测量对象。
 - **成本口径**：LiteLLM 无 GLM/MiMo 定价，`cost_usd` 均为 null，按各自官方费率离线换算（见 `../../4-打分细则/`）。
+- L4 执行：[l4-execution/README.md](<l4-execution/README.md>)。
