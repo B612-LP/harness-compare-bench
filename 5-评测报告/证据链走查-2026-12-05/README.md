@@ -36,7 +36,7 @@
 
 - [agent-session/rollout-….jsonl](<../../3-表现现场/r1030-formal-a1/runs/codex__tb-cargo-plan/agent-session/rollout-2026-10-29T02-29-17-01a183c6-0e8f-73e0-92b4-24335989789c.jsonl>)：产品原生会话轨迹，逐字公开（Codex 为 CLI 原生件，未做隐私派生）。
 - [workspace/TASK.md](<../../3-表现现场/r1030-formal-a1/runs/codex__tb-cargo-plan/workspace/TASK.md>)：下发给产品的任务书。
-- [workspace/flight_plan.json](<../../3-表现现场/r1030-formal-a1/runs/codex__tb-cargo-plan/workspace/flight_plan.json>)：产品最终交付的飞行计划，即被判卷的产物。
+- [workspace/flight_plan.json](<../../3-表现现场/r1030-formal-a1/runs/codex__tb-cargo-plan/workspace/flight_plan.json>)：现场留存的飞行计划文件；按[规格 §4](<../../2-用例/tb-cargo-plan/spec.md>)，该文件是可选产物，判卷对象是将候选代码叠入后复跑生成的计划，不能仅凭此文件宣称它就是判卷时的输出。两者均出现 `568.7`，但数值相同不足以证明逐字节一致或生成来源相同。
 
 meta.json 记录本次运行 exit_code=0、status=ok、时长 332.7s（02:29:17 → 02:34:50 +08）。边界：usage（tokens/requests）为产品自报层，本格 runner 侧未采到，字段 0 是缺省标记而非真实零消耗；本页不做成本或耗时结论。
 
