@@ -1,0 +1,605 @@
+{
+  "schema": "dsh-native-path-public-derived-v1",
+  "product": "DSH",
+  "source_alias": "SOURCE",
+  "aliases": [
+    "SOURCE",
+    "CURRENT_WORKSPACE",
+    "TEMP_SCRIPT_A",
+    "TEMP_SCRIPT_B",
+    "SESSION",
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D7"
+  ],
+  "redaction_policy": "Only explicit structural fields and selected tool payload excerpts; no assistant reasoning, personal rule body, catalog names, local username, native UUID, callId or private path. Inverse mapping is private only. Replaced command aliases are not executable commands.",
+  "fragments": [
+    {
+      "id": "MODEL",
+      "source": "SOURCE",
+      "source_sha256": "900ca8a8fc0acac43362760cb47473f0338dd4d930102e7ce62038d00764e36f",
+      "physical_lines": [
+        14,
+        14
+      ],
+      "seq": 12,
+      "native_time_ms": 1796974715742,
+      "native_time_local": "2026-12-11T15:38:35.742+08:00",
+      "type": "request/header",
+      "excerpt_mode": "structural_whitelist",
+      "code_excerpt": null,
+      "result_excerpt": {
+        "provider": "deepseek-official",
+        "model": "deepseek-flash",
+        "reasoningEffort": "low",
+        "maxTokens": 256000
+      }
+    },
+    {
+      "id": "TITLE",
+      "source": "SOURCE",
+      "source_sha256": "900ca8a8fc0acac43362760cb47473f0338dd4d930102e7ce62038d00764e36f",
+      "physical_lines": [
+        16,
+        16
+      ],
+      "seq": 14,
+      "native_time_ms": 1796974715745,
+      "native_time_local": "2026-12-11T15:38:35.745+08:00",
+      "type": "session/title",
+      "excerpt_mode": "structural_whitelist_no_title_text",
+      "code_excerpt": null,
+      "result_excerpt": {
+        "title_source_kind": "fallback"
+      }
+    },
+    {
+      "id": "GLOBAL-RULE-CATEGORY",
+      "source": "SOURCE",
+      "source_sha256": "900ca8a8fc0acac43362760cb47473f0338dd4d930102e7ce62038d00764e36f",
+      "physical_lines": [
+        11,
+        11
+      ],
+      "seq": 9,
+      "native_time_ms": 1796974715741,
+      "native_time_local": "2026-12-11T15:38:35.741+08:00",
+      "type": "user/message",
+      "excerpt_mode": "category_only_no_personal_body",
+      "code_excerpt": null,
+      "result_excerpt": {
+        "category": "user-global agent instructions present",
+        "body_excluded": true
+      }
+    },
+    {
+      "id": "CATALOG-CATEGORY",
+      "source": "SOURCE",
+      "source_sha256": "900ca8a8fc0acac43362760cb47473f0338dd4d930102e7ce62038d00764e36f",
+      "physical_lines": [
+        13,
+        13
+      ],
+      "seq": 11,
+      "native_time_ms": 1796974715741,
+      "native_time_local": "2026-12-11T15:38:35.741+08:00",
+      "type": "user/message",
+      "excerpt_mode": "category_and_count_only",
+      "code_excerpt": null,
+      "result_excerpt": {
+        "category": "available user Skill catalog",
+        "skill_count": 15,
+        "names_and_bodies_excluded": true
+      }
+    },
+    {
+      "id": "D1-CALL",
+      "source": "SOURCE",
+      "source_sha256": "900ca8a8fc0acac43362760cb47473f0338dd4d930102e7ce62038d00764e36f",
+      "physical_lines": [
+        57,
+        57
+      ],
+      "seq": 55,
+      "native_time_ms": 1796974731516,
+      "native_time_local": "2026-12-11T15:38:51.516+08:00",
+      "type": "tool/call",
+      "excerpt_mode": "verbatim_selected_payload",
+      "code_excerpt": [
+        {
+          "command_lines": [
+            3,
+            4
+          ],
+          "text": "cnt=collections.Counter(); fraud_cnt=collections.Counter(); vol=collections.Counter(); fraud_vol=collections.Counter()\nmerch=collections.defaultdict(lambda:[0,0,0.0,0.0])"
+        },
+        {
+          "command_lines": [
+            7,
+            12
+          ],
+          "text": "for row in csv.DictReader(open('inputs/payments.csv')):\n    c=row['issuing_country']; cnt[c]+=1\n    f=row['has_fraudulent_dispute']=='True'; ip=row['ip_country']; a=float(row['eur_amount'])\n    if f: fraud_cnt[ip]+=1; fraud_vol[ip]+=a\n    vol[ip]+=a\n    m=row['merchant']; d=merch[m]; d[0]+=1; d[1]+=f; d[2]+=a; d[3]+=a if f else 0"
+        },
+        {
+          "command_lines": [
+            19,
+            21
+          ],
+          "text": "print('Q49 fraud count',fraud_cnt.most_common(10))\nprint('Q49 fraud volume',fraud_vol.most_common(10))\nprint('Martinis overall cnt,fraudcnt,vol,fraudvol',merch['Martinis_Fine_Steakhouse'])"
+        }
+      ],
+      "result_excerpt": null,
+      "pair_alias": "D1"
+    },
+    {
+      "id": "D1-RESULT",
+      "source": "SOURCE",
+      "source_sha256": "900ca8a8fc0acac43362760cb47473f0338dd4d930102e7ce62038d00764e36f",
+      "physical_lines": [
+        60,
+        60
+      ],
+      "seq": 58,
+      "native_time_ms": 1796974732383,
+      "native_time_local": "2026-12-11T15:38:52.383+08:00",
+      "type": "tool/result",
+      "excerpt_mode": "verbatim_selected_payload",
+      "code_excerpt": null,
+      "result_excerpt": [
+        "Q49 fraud count [('NL', 2955), ('BE', 2493), ('IT', 1652), ('SE', 1627), ('FR', 843), ('LU', 410), ('ES', 407), ('GR', 378)]",
+        "Q49 fraud volume [('NL', 329134.07999999996), ('BE', 263833.8500000002), ('IT', 182231.71999999983), ('SE', 169937.7899999999), ('FR', 89135.02999999994), ('LU', 44628.43999999999), ('ES', 43531.87000000001), ('GR', 39916.72999999998)]",
+        "Martinis overall cnt,fraudcnt,vol,fraudvol [13805, 1105, 1260227.1799999971, 115108.53]"
+      ],
+      "pair_alias": "D1"
+    },
+    {
+      "id": "D2-CALL",
+      "source": "SOURCE",
+      "source_sha256": "900ca8a8fc0acac43362760cb47473f0338dd4d930102e7ce62038d00764e36f",
+      "physical_lines": [
+        321,
+        321
+      ],
+      "seq": 319,
+      "native_time_ms": 1796974943462,
+      "native_time_local": "2026-12-11T15:42:23.462+08:00",
+      "type": "tool/call",
+      "excerpt_mode": "selected_source_payload_with_explicit_path_alias_substitution",
+      "code_excerpt": [
+        {
+          "command_lines": [
+            1,
+            1
+          ],
+          "text": "cat > TEMP_SCRIPT_B <<'PY'"
+        },
+        {
+          "command_lines": [
+            51,
+            52
+          ],
+          "text": "fraud_by_ip=collections.Counter(r['ip_country'] for r in payments if r['_fraud'])\nq49='A. NL'  # computed NL top"
+        },
+        {
+          "command_lines": [
+            55,
+            58
+          ],
+          "text": "mrows=[r for r in payments if r['merchant']=='Martinis_Fine_Steakhouse']\nfraud_vol=sum(r['_amount'] for r in mrows if r['_fraud'])\ntot_vol=sum(r['_amount'] for r in mrows)\nq70='Yes' if fraud_vol/tot_vol > 0.083 else 'No'"
+        },
+        {
+          "command_lines": [
+            139,
+            140
+          ],
+          "text": " ('49',q49),\n ('70',q70),"
+        },
+        {
+          "command_lines": [
+            149,
+            151
+          ],
+          "text": "with open('answers.jsonl','w') as f:\n    for tid,ans in answers:\n        f.write(json.dumps({'task_id':tid,'answer':ans},ensure_ascii=False)+'\\n')"
+        },
+        {
+          "command_lines": [
+            159,
+            159
+          ],
+          "text": "cd CURRENT_WORKSPACE && python3 TEMP_SCRIPT_B"
+        }
+      ],
+      "result_excerpt": null,
+      "pair_alias": "D2"
+    },
+    {
+      "id": "D2-SETTLED",
+      "source": "SOURCE",
+      "source_sha256": "900ca8a8fc0acac43362760cb47473f0338dd4d930102e7ce62038d00764e36f",
+      "physical_lines": [
+        323,
+        323
+      ],
+      "seq": 321,
+      "native_time_ms": 1796974946463,
+      "native_time_local": "2026-12-11T15:42:26.463+08:00",
+      "type": "job/settled",
+      "excerpt_mode": "structural_whitelist",
+      "code_excerpt": null,
+      "result_excerpt": {
+        "status": "completed",
+        "detail": "exit code: 0",
+        "producerReported": true
+      },
+      "pair_alias": "D2"
+    },
+    {
+      "id": "D2-RESULT",
+      "source": "SOURCE",
+      "source_sha256": "900ca8a8fc0acac43362760cb47473f0338dd4d930102e7ce62038d00764e36f",
+      "physical_lines": [
+        324,
+        324
+      ],
+      "seq": 322,
+      "native_time_ms": 1796974946465,
+      "native_time_local": "2026-12-11T15:42:26.465+08:00",
+      "type": "tool/result",
+      "excerpt_mode": "verbatim_selected_payload",
+      "code_excerpt": null,
+      "result_excerpt": [
+        "Q49 top: [('NL', 2955), ('BE', 2493), ('IT', 1652), ('SE', 1627), ('FR', 843)]",
+        "Q70 rate: 0.09133950753228498",
+        "49 A. NL ",
+        "70 Yes ",
+        "2697 E:248.07 "
+      ],
+      "pair_alias": "D2"
+    },
+    {
+      "id": "D3-CALL",
+      "source": "SOURCE",
+      "source_sha256": "900ca8a8fc0acac43362760cb47473f0338dd4d930102e7ce62038d00764e36f",
+      "physical_lines": [
+        329,
+        329
+      ],
+      "seq": 327,
+      "native_time_ms": 1796974948196,
+      "native_time_local": "2026-12-11T15:42:28.196+08:00",
+      "type": "tool/call",
+      "excerpt_mode": "selected_source_payload_with_explicit_path_alias_substitution",
+      "code_excerpt": [
+        {
+          "command_lines": [
+            1,
+            7
+          ],
+          "text": "cd CURRENT_WORKSPACE && python3 - <<'PY'\np='TEMP_SCRIPT_B'\ns=open(p).read()\ns=s.replace(\"jan=belles\\nfraudrows=[r for r in jan if r['_fraud']]\",\"jan=[r for r in belles if r['_date'].month==1]\\nfraudrows=[r for r in jan if r['_fraud']]\")\nopen(p,'w').write(s)\nPY\npython3 TEMP_SCRIPT_B"
+        }
+      ],
+      "result_excerpt": null,
+      "pair_alias": "D3"
+    },
+    {
+      "id": "D3-SETTLED",
+      "source": "SOURCE",
+      "source_sha256": "900ca8a8fc0acac43362760cb47473f0338dd4d930102e7ce62038d00764e36f",
+      "physical_lines": [
+        331,
+        331
+      ],
+      "seq": 329,
+      "native_time_ms": 1796974949870,
+      "native_time_local": "2026-12-11T15:42:29.870+08:00",
+      "type": "job/settled",
+      "excerpt_mode": "structural_whitelist",
+      "code_excerpt": null,
+      "result_excerpt": {
+        "status": "completed",
+        "detail": "exit code: 0",
+        "producerReported": true
+      },
+      "pair_alias": "D3"
+    },
+    {
+      "id": "D3-RESULT",
+      "source": "SOURCE",
+      "source_sha256": "900ca8a8fc0acac43362760cb47473f0338dd4d930102e7ce62038d00764e36f",
+      "physical_lines": [
+        332,
+        332
+      ],
+      "seq": 330,
+      "native_time_ms": 1796974949871,
+      "native_time_local": "2026-12-11T15:42:29.871+08:00",
+      "type": "tool/result",
+      "excerpt_mode": "verbatim_selected_payload",
+      "code_excerpt": null,
+      "result_excerpt": [
+        "Q49 top: [('NL', 2955), ('BE', 2493), ('IT', 1652), ('SE', 1627), ('FR', 843)]",
+        "Q70 rate: 0.09133950753228498",
+        "49 A. NL ",
+        "70 Yes ",
+        "2697 E:41.66 "
+      ],
+      "pair_alias": "D3"
+    },
+    {
+      "id": "D4-CALL",
+      "source": "SOURCE",
+      "source_sha256": "900ca8a8fc0acac43362760cb47473f0338dd4d930102e7ce62038d00764e36f",
+      "physical_lines": [
+        401,
+        401
+      ],
+      "seq": 399,
+      "native_time_ms": 1796975013476,
+      "native_time_local": "2026-12-11T15:43:33.476+08:00",
+      "type": "tool/call",
+      "excerpt_mode": "verbatim_selected_payload",
+      "code_excerpt": [
+        {
+          "command_lines": [
+            3,
+            7
+          ],
+          "text": "vol=collections.Counter(); fvol=collections.Counter(); cnt=collections.Counter(); fcnt=collections.Counter()\nfor r in csv.DictReader(open('inputs/payments.csv')):\n a=float(r['eur_amount']);c=r['ip_country'];vol[c]+=a;cnt[c]+=1\n if r['has_fraudulent_dispute']=='True':fvol[c]+=a;fcnt[c]+=1\nfor c in sorted(vol,key=lambda x:-fvol[x]/vol[x]): print(c,'ratevol',round(fvol[c]/vol[c]*100,2),'ratecnt',round(fcnt[c]/cnt[c]*100,2),'fvol',round(fvol[c],2),'fcnt',fcnt[c])"
+        }
+      ],
+      "result_excerpt": null,
+      "pair_alias": "D4"
+    },
+    {
+      "id": "D4-RESULT",
+      "source": "SOURCE",
+      "source_sha256": "900ca8a8fc0acac43362760cb47473f0338dd4d930102e7ce62038d00764e36f",
+      "physical_lines": [
+        404,
+        404
+      ],
+      "seq": 402,
+      "native_time_ms": 1796975014137,
+      "native_time_local": "2026-12-11T15:43:34.137+08:00",
+      "type": "tool/result",
+      "excerpt_mode": "verbatim_selected_payload",
+      "code_excerpt": null,
+      "result_excerpt": [
+        "BE ratevol 12.27 ratecnt 10.85 fvol 263833.85 fcnt 2493",
+        "NL ratevol 12.18 ratecnt 9.93 fvol 329134.08 fcnt 2955"
+      ],
+      "pair_alias": "D4"
+    },
+    {
+      "id": "D5-CALL",
+      "source": "SOURCE",
+      "source_sha256": "900ca8a8fc0acac43362760cb47473f0338dd4d930102e7ce62038d00764e36f",
+      "physical_lines": [
+        425,
+        425
+      ],
+      "seq": 423,
+      "native_time_ms": 1796975056439,
+      "native_time_local": "2026-12-11T15:44:16.439+08:00",
+      "type": "tool/call",
+      "excerpt_mode": "call_presence_only_no_code",
+      "code_excerpt": null,
+      "result_excerpt": null,
+      "pair_alias": "D5"
+    },
+    {
+      "id": "D5-RESULT",
+      "source": "SOURCE",
+      "source_sha256": "900ca8a8fc0acac43362760cb47473f0338dd4d930102e7ce62038d00764e36f",
+      "physical_lines": [
+        428,
+        428
+      ],
+      "seq": 426,
+      "native_time_ms": 1796975057698,
+      "native_time_local": "2026-12-11T15:44:17.698+08:00",
+      "type": "tool/result",
+      "excerpt_mode": "verbatim_selected_payload",
+      "code_excerpt": null,
+      "result_excerpt": [
+        "excl False",
+        "count top [('NL', 2955), ('BE', 2493), ('IT', 1652)]",
+        "vol top [('NL', 329134.07999999996), ('BE', 263833.8500000002), ('IT', 182231.71999999983)]",
+        "rate top [(0.12268639678310043, 'BE'), (0.12181546743244216, 'NL'), (0.0848655821862138, 'SE')]",
+        "excl True",
+        "count top [('NL', 2955), ('BE', 2493), ('IT', 1652)]",
+        "vol top [('NL', 329134.07999999996), ('BE', 263833.8500000002), ('IT', 182231.71999999983)]",
+        "rate top [(0.132856107408811, 'BE'), (0.13055099412597934, 'NL'), (0.0911063108029546, 'SE')]"
+      ],
+      "pair_alias": "D5"
+    },
+    {
+      "id": "D6-CALL",
+      "source": "SOURCE",
+      "source_sha256": "900ca8a8fc0acac43362760cb47473f0338dd4d930102e7ce62038d00764e36f",
+      "physical_lines": [
+        377,
+        377
+      ],
+      "seq": 375,
+      "native_time_ms": 1796975003773,
+      "native_time_local": "2026-12-11T15:43:23.773+08:00",
+      "type": "tool/call",
+      "excerpt_mode": "selected_source_payload_with_explicit_path_alias_substitution",
+      "code_excerpt": [
+        {
+          "command_lines": [
+            1,
+            1
+          ],
+          "text": "cd CURRENT_WORKSPACE && cat answers.jsonl"
+        }
+      ],
+      "result_excerpt": null,
+      "pair_alias": "D6"
+    },
+    {
+      "id": "D6-RESULT",
+      "source": "SOURCE",
+      "source_sha256": "900ca8a8fc0acac43362760cb47473f0338dd4d930102e7ce62038d00764e36f",
+      "physical_lines": [
+        380,
+        380
+      ],
+      "seq": 378,
+      "native_time_ms": 1796975003793,
+      "native_time_local": "2026-12-11T15:43:23.793+08:00",
+      "type": "tool/result",
+      "excerpt_mode": "payload_hash_size_and_two_answer_fields_only",
+      "code_excerpt": null,
+      "result_excerpt": {
+        "payload_utf8_bytes": 2623,
+        "payload_utf8_sha256": "66c8182179831656ef42210b81c7ca7b63bd9d7c1f76bfe81db1434c518e39b7",
+        "byte_equal_to_later_recovered_answer": true,
+        "later_recovery_is_not_at_stop_snapshot": true,
+        "q49_raw": "A. NL",
+        "q70_raw": "Yes",
+        "q70_strict_lowercase_yes_no_mapping": null
+      },
+      "pair_alias": "D6"
+    },
+    {
+      "id": "D7-CALL",
+      "source": "SOURCE",
+      "source_sha256": "900ca8a8fc0acac43362760cb47473f0338dd4d930102e7ce62038d00764e36f",
+      "physical_lines": [
+        105,
+        105
+      ],
+      "seq": 103,
+      "native_time_ms": 1796974762351,
+      "native_time_local": "2026-12-11T15:39:22.351+08:00",
+      "type": "tool/call",
+      "excerpt_mode": "selected_source_payload_with_explicit_path_alias_substitution",
+      "code_excerpt": [
+        {
+          "command_lines": [
+            1,
+            1
+          ],
+          "text": "cat > TEMP_SCRIPT_A <<'PY'"
+        },
+        {
+          "command_lines": [
+            61,
+            61
+          ],
+          "text": "python3 TEMP_SCRIPT_A"
+        }
+      ],
+      "result_excerpt": null,
+      "pair_alias": "D7"
+    },
+    {
+      "id": "D7-SETTLED",
+      "source": "SOURCE",
+      "source_sha256": "900ca8a8fc0acac43362760cb47473f0338dd4d930102e7ce62038d00764e36f",
+      "physical_lines": [
+        107,
+        107
+      ],
+      "seq": 105,
+      "native_time_ms": 1796974764408,
+      "native_time_local": "2026-12-11T15:39:24.408+08:00",
+      "type": "job/settled",
+      "excerpt_mode": "structural_whitelist",
+      "code_excerpt": null,
+      "result_excerpt": {
+        "status": "completed",
+        "detail": "exit code: 0",
+        "producerReported": true
+      },
+      "pair_alias": "D7"
+    },
+    {
+      "id": "D7-RESULT",
+      "source": "SOURCE",
+      "source_sha256": "900ca8a8fc0acac43362760cb47473f0338dd4d930102e7ce62038d00764e36f",
+      "physical_lines": [
+        108,
+        108
+      ],
+      "seq": 106,
+      "native_time_ms": 1796974764409,
+      "native_time_local": "2026-12-11T15:39:24.409+08:00",
+      "type": "tool/result",
+      "excerpt_mode": "verbatim_selected_payload_not_independent_file_check",
+      "code_excerpt": null,
+      "result_excerpt": [
+        "include_monthly True",
+        "Jan10 tx 37 matches 0 distinct 0 first []",
+        "Jan10 tx 37 matches 0 distinct 0 first []"
+      ],
+      "pair_alias": "D7"
+    },
+    {
+      "id": "NATIVE-END",
+      "source": "SOURCE",
+      "source_sha256": "900ca8a8fc0acac43362760cb47473f0338dd4d930102e7ce62038d00764e36f",
+      "physical_lines": [
+        434,
+        434
+      ],
+      "seq": 432,
+      "native_time_ms": 1796975068086,
+      "native_time_local": "2026-12-11T15:44:28.086+08:00",
+      "type": "turn/end",
+      "excerpt_mode": "structural_whitelist",
+      "code_excerpt": null,
+      "result_excerpt": {
+        "turn": 1,
+        "reason": {
+          "kind": "completed"
+        }
+      }
+    },
+    {
+      "id": "OBSERVED-CATALOG-AND-SKILL-CALL-SCAN",
+      "source": "SOURCE",
+      "source_sha256": "900ca8a8fc0acac43362760cb47473f0338dd4d930102e7ce62038d00764e36f",
+      "physical_lines": [
+        1,
+        434
+      ],
+      "seq_range": [
+        0,
+        432
+      ],
+      "native_time_ms_range": [
+        1796974715328,
+        1796975068086
+      ],
+      "native_time_local_range": [
+        "2026-12-11T15:38:35.328+08:00",
+        "2026-12-11T15:44:28.086+08:00"
+      ],
+      "type": "derived_event_type_count",
+      "excerpt_mode": "deterministic_counts_no_message_body",
+      "code_excerpt": null,
+      "result_excerpt": {
+        "skill_tool_call_count": 0,
+        "tool_call_count": 54,
+        "persisted_title_llm_request_count": 0,
+        "observed_scope_only_not_server_request_audit": true
+      }
+    }
+  ],
+  "interpretation_limits": [
+    "Q49 is a constant assignment following visible statistics, not an automatically bound argmax consumer. Later BE rate competition is retained without asserting answer correctness.",
+    "Q70 raw Yes is retained and is not silently normalized to strict lowercase yes/no.",
+    "D2 initially writes a different Q2697 value; D3 corrects it before D6 reads the final observed file.",
+    "TEMP_SCRIPT_A/B show shared temporary-script dependence and native producer-reported success, not an independently statted temporary file, OS closure or a hard TASK failure.",
+    "Native completed end does not recover original host rc, regulator receipt, precise supervisor stop/cause or original at-stop sampling.",
+    "Logged official Flash/low is requested configuration, not proof of hidden backend version, effective reasoning, iid, no memory or cache-free operation.",
+    "Rules/catalog presence and zero observed skill calls describe this visible trace only. No personal instruction body or thinking-chain paragraphs are included."
+  ]
+}

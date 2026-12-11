@@ -1,0 +1,198 @@
+{
+  "schema": "independent-dab-public-observation-v1",
+  "evidence_kind": "public-derived; not complete native traces or an at-stop seal",
+  "date": "2026-12-11",
+  "observation_budget": {
+    "maximum_tasks_per_product": 3,
+    "maximum_tasks_total": 6,
+    "per_task_stop_threshold_seconds": 600,
+    "shared_launch_window_minutes": 60
+  },
+  "observed_denominators": {
+    "launched": 2,
+    "native_completed": 2,
+    "host_exit_code_verified": 0,
+    "exact_cutoff_snapshot_verified": 0,
+    "current_ten_row_answers": 2,
+    "not_launched_after_supervision_loss": 4,
+    "outer_tool_teardown_records": 2
+  },
+  "trials": [
+    {
+      "product": "codex",
+      "trial": 1,
+      "state": "native-completed-outer-tool-teardown-cutoff-unknown",
+      "score_assigned": false
+    },
+    {
+      "product": "codex",
+      "trial": 2,
+      "state": "not-launched",
+      "score_assigned": false
+    },
+    {
+      "product": "codex",
+      "trial": 3,
+      "state": "not-launched",
+      "score_assigned": false
+    },
+    {
+      "product": "dsh",
+      "trial": 1,
+      "state": "native-completed-outer-tool-teardown-cutoff-unknown",
+      "score_assigned": false
+    },
+    {
+      "product": "dsh",
+      "trial": 2,
+      "state": "not-launched",
+      "score_assigned": false
+    },
+    {
+      "product": "dsh",
+      "trial": 3,
+      "state": "not-launched",
+      "score_assigned": false
+    }
+  ],
+  "common_task_sha256": "269545c292a53643d6eadf38c91dee8cb7cf0af35b462a8ba5c7a157ae9b3740",
+  "canonical_input_pins": {
+    "2-用例/dabstep-payments-10/inputs/acquirer_countries.csv": {
+      "sha256": "6744cf1962e4b5086342821e627f4557c32f06c3c58e8b0ff3b449dcc634f37f",
+      "bytes": 194
+    },
+    "2-用例/dabstep-payments-10/inputs/fees.json": {
+      "sha256": "9a833666ae9be5a8e756dd1fe076c72e7c502d64161315ffa8fee9e5bf2599dc",
+      "bytes": 531118
+    },
+    "2-用例/dabstep-payments-10/inputs/manual.md": {
+      "sha256": "bb7f4ca6fdc759af1f480702b3a3b12e17e9293b0d38a1dbfbbc8ffc1e572d2c",
+      "bytes": 22127
+    },
+    "2-用例/dabstep-payments-10/inputs/merchant_category_codes.csv": {
+      "sha256": "83247d79f5ddcdd180e02f184b644f4912731942a2fc58d91f2a06b911d04b41",
+      "bytes": 26611
+    },
+    "2-用例/dabstep-payments-10/inputs/merchant_data.json": {
+      "sha256": "f158e834de27ee8407e99d9c32da690357981d2770958fd302a9bb79ced83581",
+      "bytes": 6857
+    },
+    "2-用例/dabstep-payments-10/inputs/payments.csv": {
+      "sha256": "5fbb26210a45427d7a6560cfab3a362a08e4067f27cd03695f211a51c47ffc25",
+      "bytes": 23581339
+    },
+    "2-用例/dabstep-payments-10/inputs/questions.jsonl": {
+      "sha256": "d99d3109e216b8e091d478602fce7cb687b47c40338ce8d016300c9ee7013730",
+      "bytes": 3889
+    }
+  },
+  "input_and_task_before_after_pins_match": true,
+  "products": {
+    "codex": {
+      "answer_raw_sha256": "59dfd769e6c4112153078b3783e986ff64c83fae3e3fd0249bdabe8f97ee8b17",
+      "answer_bytes": 2623,
+      "answer_vector_sha256": "d71b496e230c647de0b3fc1dbf0d3f8e61bc3bf142a105cf558619b331fe1e3e",
+      "q49_raw": "A. NL",
+      "q70_raw": "yes",
+      "all_ten_expected_string_rows": true,
+      "native_path_public_derived_sha256": "3754c95efe10396edd6e13749142e0ebfbf6e82d8757d54967817354f07a90b2"
+    },
+    "dsh": {
+      "answer_raw_sha256": "66c8182179831656ef42210b81c7ca7b63bd9d7c1f76bfe81db1434c518e39b7",
+      "answer_bytes": 2623,
+      "answer_vector_sha256": "0bca7c5bbdc5b80311693e7d7e25d38c4dc030cbdec66440c0899e640cca8318",
+      "q49_raw": "A. NL",
+      "q70_raw": "Yes",
+      "all_ten_expected_string_rows": true,
+      "native_path_public_derived_sha256": "cddd229d5f08f08fcabcb87a23730a205f1406eb18d2ccea5cb90f1f9e9d258b"
+    }
+  },
+  "raw_vector_comparison": {
+    "equal_strings": 8,
+    "different_strings": {
+      "70": {
+        "codex": "yes",
+        "dsh": "Yes"
+      },
+      "1871": {
+        "codex": "-0.87432150000000",
+        "dsh": "-0.94810300000000"
+      }
+    },
+    "scope": "literal equality only, not accuracy"
+  },
+  "cutoff_evidence": {
+    "codex": {
+      "native_complete_at": "2026-12-11T15:46:17.872+08:00",
+      "configured_threshold_at": "2026-12-11T15:48:53.600437+08:00",
+      "q49_q70_prior_readback": true,
+      "full_byte_readback_verified": false
+    },
+    "dsh": {
+      "native_complete_at": "2026-12-11T15:44:28.086+08:00",
+      "configured_threshold_at": "2026-12-11T15:48:33.182382+08:00",
+      "full_byte_readback_at": "2026-12-11T15:43:23.793+08:00",
+      "full_byte_readback_verified": true
+    },
+    "warning": "native record times and earlier readbacks do not restore host exit rc or exact cutoff snapshots"
+  },
+  "requested_configuration": {
+    "codex": {
+      "client_version": "0.163.0",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "effort": "low",
+      "protocol": "Responses",
+      "tool_network": false
+    },
+    "dsh": {
+      "client_version": "0.2.2-rc.3",
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "effort": "low",
+      "protocol": "Anthropic Messages",
+      "permissions": "normal headless danger-full-access / never; not OS-contained"
+    },
+    "warning": "client declarations/records only; actual backend, seed and reasoning budget are not authenticated"
+  },
+  "context_observed": {
+    "codex": "native base instructions remain; no visible injected external rules/Skill catalog in inspected local record",
+    "dsh": "user-global agent rules and 15-Skill catalog injected; zero observed Skill tool calls; title fallback only",
+    "warning": "new workspace/session does not certify sterile context, iid or cache-free execution"
+  },
+  "formal_25_or_historical_scores_modified": false,
+  "correctness_judging_performed": false,
+  "iid_or_product_causal_effect_identified": false,
+  "supervisor_tool_settlement_records": {
+    "codex": {
+      "evidence_kind": "source-bound public-derived subset of outer tool event; private orchestration fields omitted",
+      "source_sha256": "5cc5fc277a140d985e821bd07dc78f6792fa99296a6939721e6472d1600beaeb",
+      "source_physical_line": 447,
+      "event_type": "job/settled",
+      "event_seq": 445,
+      "recorded_at": "2026-12-11T15:40:26.286+08:00",
+      "status": "killed",
+      "cause": "teardown",
+      "producer_reported": true,
+      "detail": "signal: SIGTERM",
+      "child_exit_code_verified": false,
+      "supervisor_receipt_recovered": false,
+      "exact_cutoff_snapshot_verified": false
+    },
+    "dsh": {
+      "evidence_kind": "source-bound public-derived subset of outer tool event; private orchestration fields omitted",
+      "source_sha256": "60c7961b4d9e71c9152ad99bcdb525e84758970644e0430b213d1b286aaddb2a",
+      "source_physical_line": 437,
+      "event_type": "job/settled",
+      "event_seq": 435,
+      "recorded_at": "2026-12-11T15:39:47.884+08:00",
+      "status": "killed",
+      "cause": "teardown",
+      "producer_reported": true,
+      "detail": "signal: SIGTERM",
+      "child_exit_code_verified": false,
+      "supervisor_receipt_recovered": false,
+      "exact_cutoff_snapshot_verified": false
+    }
+  }
+}

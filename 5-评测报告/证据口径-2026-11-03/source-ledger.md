@@ -80,7 +80,7 @@ A 的五题 n=3 另由 10 条正式 r1 + 20 条 r2/r3 构成，不是新增 30 �
 ## 可复核范围与不能补齐之处
 
 - 机器账逐行给出事件 JSON pointer、正式表准入锚点、合同 config SHA、判卷器/金标/题面 SHA、提示源 pin，以及当前源文件 SHA；缺字节显式记 missing/incomplete。
-- 当前导入来源 pin：326 match、5 missing。缺失项均为 A/DSH 的历史压缩原始会话文件；公开派生片段不冒充原件补齐。其余当前哈希匹配也不能推导历史 freeze verify 全通过。
+- 当前公开导入来源 pin：326 match、5 missing。5项指未公开的 A/DSH 历史压缩原始会话，**不代表私有归档丢失**；公开派生片段不冒充原件补齐，公开复核仍为 incomplete。其余当前哈希匹配也不能推导历史 freeze verify 全通过。
 - B/W 后端模型身份未独立验证；UI 标签、产品版本、工具权限不是同模型控制。W 的 fullAccess 不是 OS 隔离。
 - B/W 观察账：W 版本有逐行披露；豆包 17 条与元宝 23 条公开收据没有逐运行版本字段，保留 unknown。元宝私有层曾披露历史 22 槽版本缺失，此处不把批级或私有新增采集回填公开旧收据。豆包 inputs_sha256 为 null，不猜造。
 - 元宝 bird r2c 的装配更正保留 superseded_v1_reward=0 → 现 reward=1；它不是第二次独立产品运行。豆包 raw_run_id 的 workbuddy 模板别名原样保留，以来源批和显式 product 区分。

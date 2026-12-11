@@ -1,0 +1,150 @@
+{
+  "schema": "codex-native-path-public-derived-v1",
+  "scope": "Sanitized derived excerpts, not original complete logs. CURRENT_WORKSPACE is an explicit sanitize alias; C1-C4 are neutral labels pairing the same native call with its output. Source hashes/physical lines refer to private originals. Excerpts select source substrings or decoded native structured string values; [...] marks omissions, not runnable code.",
+  "recovered_raw_vector_sha256": "59dfd769e6c4112153078b3783e986ff64c83fae3e3fd0249bdabe8f97ee8b17",
+  "scope_notes": [
+    "The native turn_context omits both top-level user_instructions and developer_instructions keys; missing keys are not explicit null. Only collaboration_mode.settings.developer_instructions is explicitly null."
+  ],
+  "limitations": [
+    "Client model/effort record and frozen configuration are not backend attestation.",
+    "C2 writer directly consumes a literal answer dict, not the earlier Counter or an argmax. Earlier C1 statistics and literal selection are visible chronology, not proven function data dependence, automatic binding, causality, or unique source.",
+    "C3/C4 read back q49 and q70; long values are shortened. No complete recovered 2623-byte sequence was found in all 63 native function-call outputs. Full-byte pre-deadline readback coverage remains unknown.",
+    "Native task_complete is distinct from outer supervisor termination. Original receipt, exit code, cleanup, and at-stop snapshot remain unknown.",
+    "Only one Codex task launch is evidenced; later two slots were stopped. This is not three completed repetitions, a correctness score, iid evidence, or proof of no cache.",
+    "Frozen declarations disable skill instruction inclusion/bundled skills/memories. Native turn_context omits top-level user_instructions and developer_instructions: absence is not explicit null. Native base instructions still exist; no all-context-clean claim."
+  ],
+  "fragments": [
+    {
+      "source_sha256": "406c8c478bd294bf057a394d73cf817da99a1655134dbcdaca949dc536405a94",
+      "physical_line_range": [
+        6,
+        6
+      ],
+      "native_time": "2026-12-11T07:38:54.193Z",
+      "type": "native_turn_context",
+      "code_excerpt": "",
+      "result_excerpt": "\"model\":\"deepseek-flash\"\n\"effort\":\"low\""
+    },
+    {
+      "source_sha256": "406c8c478bd294bf057a394d73cf817da99a1655134dbcdaca949dc536405a94",
+      "physical_line_range": [
+        137,
+        137
+      ],
+      "native_time": "2026-12-11T07:40:06.335Z",
+      "type": "function_call:C1",
+      "code_excerpt": "cd CURRENT_WORKSPACE && python3 - <<'EOF' 2>/dev/null\nimport csv,collections,datetime\nr=csv.DictReader(open('inputs/payments.csv',newline=''))\nic=collections.Counter(); fraud=collections.Counter(); mart=collections.defaultdict(lambda:[0,0.0,0.0])\nfor x in r:\n    ic[x['issuing_country']]+=1\n    if x['has_fraudulent_dispute']=='True': fraud[x['ip_country']]+=1\n    if x['merchant']=='Martinis_Fine_Steakhouse':\n        m=(datetime.date(2023,1,1)+datetime.timedelta(days=int(x['day_of_year'])-1)).month\n        mart[m][0]+=1; mart[m][1]+=float(x['eur_amount']); \n        if x['has_fraudulent_dispute']=='True': mart[m][2]+=float(x['eur_amount'])\nprint('issuing top',ic.most_common())\nprint('fraud ip',fraud.most_common())\nprint('options',[(k,fraud[k]) for k in ['NL','BE','ES','FR']])\nfor m in sorted(mart):\n    n,v,f=mart[m]; print('Martinis month',m,n,round(v,2),round(f,2),'rate%',round(100*f/v,4))\nEOF",
+      "result_excerpt": ""
+    },
+    {
+      "source_sha256": "406c8c478bd294bf057a394d73cf817da99a1655134dbcdaca949dc536405a94",
+      "physical_line_range": [
+        140,
+        140
+      ],
+      "native_time": "2026-12-11T07:40:07.009Z",
+      "type": "function_call_output:C1",
+      "code_excerpt": "",
+      "result_excerpt": "fraud ip [('NL', 2955), ('BE', 2493), ('IT', 1652), ('SE', 1627), ('FR', 843), ('LU', 410), ('ES', 407), ('GR', 378)]\noptions [('NL', 2955), ('BE', 2493), ('ES', 407), ('FR', 843)]"
+    },
+    {
+      "source_sha256": "406c8c478bd294bf057a394d73cf817da99a1655134dbcdaca949dc536405a94",
+      "physical_line_range": [
+        344,
+        344
+      ],
+      "native_time": "2026-12-11T07:43:57.551Z",
+      "type": "function_call:C2",
+      "code_excerpt": "cd CURRENT_WORKSPACE && python3 - <<'EOF' 2>/dev/null\nimport json\nanswers = {\n[... earlier unrelated literal entry omitted ...]\n \"49\": \"A. NL\",\n \"70\": \"yes\",\n[... unrelated literal entries omitted ...]\n}\n# preserve question order\norder=[json.loads(l)['task_id'] for l in open('inputs/questions.jsonl')]\nwith open('answers.jsonl','w',encoding='utf-8') as out:\n    for tid in order:\n        out.write(json.dumps({\"task_id\":tid,\"answer\":answers[tid]},ensure_ascii=False)+\"\\n\")\nprint('wrote',len(order))\nEOF\nwc -l answers.jsonl && head -c 400 answers.jsonl && echo && tail -c 300 answers.jsonl",
+      "result_excerpt": ""
+    },
+    {
+      "source_sha256": "406c8c478bd294bf057a394d73cf817da99a1655134dbcdaca949dc536405a94",
+      "physical_line_range": [
+        347,
+        347
+      ],
+      "native_time": "2026-12-11T07:43:57.665Z",
+      "type": "function_call_output:C2",
+      "code_excerpt": "",
+      "result_excerpt": "Process exited with code 0\nwrote 10\n{\"task_id\": \"49\", \"answer\": \"A. NL\"}\n{\"task_id\": \"70\", \"answer\": \"yes\"}"
+    },
+    {
+      "source_sha256": "406c8c478bd294bf057a394d73cf817da99a1655134dbcdaca949dc536405a94",
+      "physical_line_range": [
+        433,
+        433
+      ],
+      "native_time": "2026-12-11T07:45:59.269Z",
+      "type": "function_call:C3",
+      "code_excerpt": "cd CURRENT_WORKSPACE && python3 - <<'EOF' 2>/dev/null\nimport json\nq=[json.loads(l) for l in open('inputs/questions.jsonl')]\na=[json.loads(l) for l in open('answers.jsonl')]\nassert len(a)==10\nassert [x['task_id'] for x in a]==[x['task_id'] for x in q]\nassert all(set(x)=={'task_id','answer'} and isinstance(x['answer'],str) for x in a)\nd={x['task_id']:x['answer'] for x in a}\nprint(\"task  answer\")\nfor tid in [x['task_id'] for x in q]:\n    v=d[tid]\n    show=v if len(v)<90 else v[:80]+f\"... ({len(v.split(', '))} values)\"\n    print(f\"{tid:5} {show}\")\nprint(\"OK 10 lines, ids match, all strings\")\nEOF",
+      "result_excerpt": ""
+    },
+    {
+      "source_sha256": "406c8c478bd294bf057a394d73cf817da99a1655134dbcdaca949dc536405a94",
+      "physical_line_range": [
+        436,
+        436
+      ],
+      "native_time": "2026-12-11T07:45:59.366Z",
+      "type": "function_call_output:C3",
+      "code_excerpt": "",
+      "result_excerpt": "49    A. NL\n70    yes\nOK 10 lines, ids match, all strings"
+    },
+    {
+      "source_sha256": "406c8c478bd294bf057a394d73cf817da99a1655134dbcdaca949dc536405a94",
+      "physical_line_range": [
+        447,
+        447
+      ],
+      "native_time": "2026-12-11T07:46:14.373Z",
+      "type": "function_call:C4",
+      "code_excerpt": "cd CURRENT_WORKSPACE && cat answers.jsonl | python3 -c \"\nimport sys,json\nfor i,l in enumerate(sys.stdin,1):\n    o=json.loads(l); print(i,o['task_id'],repr(o['answer'])[:100])\n\" 2>/dev/null && ls -l answers.jsonl",
+      "result_excerpt": ""
+    },
+    {
+      "source_sha256": "406c8c478bd294bf057a394d73cf817da99a1655134dbcdaca949dc536405a94",
+      "physical_line_range": [
+        450,
+        450
+      ],
+      "native_time": "2026-12-11T07:46:14.480Z",
+      "type": "function_call_output:C4",
+      "code_excerpt": "",
+      "result_excerpt": "2 49 'A. NL'\n3 70 'yes'"
+    },
+    {
+      "source_sha256": "406c8c478bd294bf057a394d73cf817da99a1655134dbcdaca949dc536405a94",
+      "physical_line_range": [
+        458,
+        458
+      ],
+      "native_time": "2026-12-11T07:46:17.872Z",
+      "type": "native_task_complete",
+      "code_excerpt": "",
+      "result_excerpt": "\"type\":\"task_complete\"\n\"completed_at\":1796975177\n\"duration_ms\":443833"
+    },
+    {
+      "source_sha256": "ae3eeca7cc172aae8a6cb15b541bc84a83f6a123697c0e7f3700f0260991b38a",
+      "physical_line_range": [
+        2,
+        2
+      ],
+      "native_time": "unknown",
+      "type": "stdout_metadata_fallback",
+      "code_excerpt": "",
+      "result_excerpt": "Model metadata for `deepseek-flash` not found. Defaulting to fallback metadata; this can degrade performance and cause issues."
+    },
+    {
+      "source_sha256": "dc4f441c6bdf2799540fe39a1fb6b905616dc33ebfcc3f7d640b58364d7d82d6",
+      "physical_line_range": [
+        24,
+        34
+      ],
+      "native_time": "unknown",
+      "type": "frozen_configuration_declaration",
+      "code_excerpt": "memories = false\n[... unrelated configuration lines omitted ...]\n[skills]\ninclude_instructions = false\n\n[skills.bundled]\nenabled = false",
+      "result_excerpt": ""
+    }
+  ]
+}
