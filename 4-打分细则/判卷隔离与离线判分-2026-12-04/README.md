@@ -4,6 +4,8 @@
 
 **版本绑定（均为 2026-11-29 之前的冻结件）：** 判卷器 `2-用例/lcb-recent-hard-4/checker.py`（SHA-256 `63845361deb0949eba4193b7a2fff34569d7750d9e1b1b29405b28c0223b8ee9`）、真值 `truth.json`（`8a9ae6deb4d088b011348d5245d18697f5df5b8b65390c7679c6a8d539c90d14`）、题面 `case.json`（`ac6b7b901cb5192285f26dd31db03ce4af55611d163a18fb27f3596018f298df`）；被判对象为 `3-表现现场/r20261125-five-lcb/` 四产品 16 份解答（11-25 产物，逐文件 SHA 见文末表）。判卷过程中**不重新生成任何候选答案**，只对冻结原件的 SHA 校验副本判分。
 
+> **2026-12-11 当前运行勘误：**旧启动器在进入 seatbelt 前将未引用路径交给 shell，profile 也直接插入路径；外层会重建工作槽并写日志，不能按“任选目录”直接重跑。历史 23 项两轮验收与 16 件判分按原时点保留，不证明特殊路径安全；[执行安全说明](<../../5-评测报告/公开复算指南-2026-11-23/执行安全说明-2026-12-11.md>)给出仅核来源/路径/命令构造的只读预检。它不是新判卷执行器，未重跑 OS 矩阵，不继承历史验收收据。
+
 ## 1. 隔离机制
 
 macOS seatbelt（`/usr/bin/sandbox-exec`，deny-default）+ 资源限制 + 进程回收，三层：
@@ -73,9 +75,9 @@ macOS seatbelt（`/usr/bin/sandbox-exec`，deny-default）+ 资源限制 + 进�
 
 ## 6. 复算方法
 
-macOS（本机 26.6）+ Xcode CLT Python 3.9（profile 只放行该解释器）。任选工作目录：
+**历史方法存档，不是当前直接运行建议。** 原环境为 macOS（本机 26.6）+ Xcode CLT Python 3.9（profile 只放行该解释器）。下面保留当时复制、探针与判卷命令用于溯源；12-11 撤下“任选工作目录”建议。重新执行须另行核验启动器、路径、独占副本与 OS 矩阵；新[只读预检方法](<../../5-评测报告/公开复算指南-2026-11-23/执行安全说明-2026-12-11.md#3-新入口只做什么>)不运行这些命令。
 
-```bash
+```text
 git clone https://github.com/B612-LP/harness-compare-bench.git
 cd harness-compare-bench/4-打分细则/判卷隔离与离线判分-2026-12-04/scripts
 cp -R ../../../2-用例/lcb-recent-hard-4 case.2780e790   # 题包副本（两脚本按此目录名寻址；scripts 距仓库根 3 层，若不在 scripts/ 下执行需相应调整相对层级）
@@ -85,7 +87,7 @@ LCB_REPO_ROOT="$(cd ../../.. && pwd)" /usr/bin/python3 -B runner.py             
 
 勘误（2026-12-05）：上式 cp 的相对路径初版少写一层 `../`（`../../2-用例/...` 在 scripts/ 下不存在），已修正为 `../../../2-用例/...`；此为复算文档笔误，不涉及判分脚本与判分结果。
 
-判读：探针批汇总行 `23/23 PASS; blocking failures: []`（该行之后脚本另输出一行 `results -> …/probe-results.json` 路径，非判读内容）；四槽输出 `reward=1 weighted=100.0 passed=4/4`、`canary=True`、`reaped=0`。判分不修改仓库任何文件（CANARY 前后逐文件 SHA 集校验，条目数随副本范围而定，两轮均不变）。
+判读：探针批汇总行 `23/23 PASS; blocking failures: []`（该行之后脚本另输出一行 `results -> …/probe-results.json` 路径，非判读内容）；四槽输出 `reward=1 weighted=100.0 passed=4/4`、`canary=True`、`reaped=0`。历史判分未改变 CANARY 覆盖的来源文件字节（条目数随副本范围而定，两轮均不变）。**12-11 范围澄清：**这不是整个目录零落盘证明；外层启动器会重建槽、写 profile、日志与收据，沙箱内禁止写不能外推到外层。
 
 ## 7. 逐文件 SHA-256（16 份冻结产物，11-25 版）
 
