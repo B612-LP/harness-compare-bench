@@ -1,0 +1,394 @@
+{
+  "schema_version": "dab-formation-paths-derived-v1",
+  "analysis_kind": "post-hoc fixed-slot archival analysis",
+  "scope": [
+    "Codex r1109 r2",
+    "DSH r1109 r2",
+    "DSH r1109 r3"
+  ],
+  "formal_sample_increment": 0,
+  "candidate_code_executed": false,
+  "regrading_performed": false,
+  "originals_authenticated_by_public_check": false,
+  "input_pins": {
+    "2-用例/dabstep-payments-10/spec.md": "ef0f822d01b56089bb6fe56f1a9a6bcf7f4a1ee9796689908c8ac04a45c53852",
+    "2-用例/dabstep-payments-10/truth.json": "9e6e395fc7b0e5cf60238b8c3ab30fdaa399422fc047f554f0198488156e46d8",
+    "2-用例/dabstep-payments-10/inputs/manual.md": "bb7f4ca6fdc759af1f480702b3a3b12e17e9293b0d38a1dbfbbc8ffc1e572d2c",
+    "2-用例/dabstep-payments-10/inputs/questions.jsonl": "d99d3109e216b8e091d478602fce7cb687b47c40338ce8d016300c9ee7013730",
+    "2-用例/dabstep-payments-10/inputs/payments.csv": "5fbb26210a45427d7a6560cfab3a362a08e4067f27cd03695f211a51c47ffc25"
+  },
+  "slots": [
+    {
+      "slot_alias": "C2",
+      "product": "codex",
+      "replicate": 2,
+      "source_sha256": "e5ee7b2bdd44d0fbedf9ff55d27edd4cdb0db6457ba0335a6331d387b71457a9",
+      "decoded_source_sha256": "e5ee7b2bdd44d0fbedf9ff55d27edd4cdb0db6457ba0335a6331d387b71457a9",
+      "source_records": 251,
+      "pairs": [
+        {
+          "pair_alias": "C2-p1",
+          "role": "counts",
+          "call_source_line": 79,
+          "result_source_line": 85
+        },
+        {
+          "pair_alias": "C2-p2",
+          "role": "generate",
+          "call_source_line": 227,
+          "result_source_line": 230
+        },
+        {
+          "pair_alias": "C2-p3",
+          "role": "validate",
+          "call_source_line": 234,
+          "result_source_line": 240
+        }
+      ],
+      "old_answer": {
+        "observed_value": null,
+        "status": "no explicit prior answers-file content read observed in canonical tool calls; initial file absence not established"
+      },
+      "current_q49": {
+        "counts_pair": "C2-p1",
+        "counts": {
+          "NL": 2955,
+          "BE": 2493,
+          "ES": 407,
+          "FR": 843
+        },
+        "selection_source_line": 227,
+        "sanitized_expression": "fraud_ip_counts[t['ip_country']] += 1; answers['49'] = 'A. ' + fraud_ip_counts.most_common(1)[0][0]",
+        "result_value": "A. NL"
+      },
+      "write": {
+        "pair": "C2-p2",
+        "dataflow": "current computed answers dictionary to new JSONL",
+        "sanitized_expression": "for task_id in ordered_ids: write_json({'task_id': task_id, 'answer': answers[task_id]})"
+      },
+      "q70_secondary": {
+        "selection_source_line": 227,
+        "expression": "mart_rate = yearly_fraud_eur / yearly_eur * 100; answers['70'] = 'yes' if mart_rate > 8.3 else 'no'",
+        "result_value": "yes"
+      },
+      "order": [
+        "current counts",
+        "select from current counter",
+        "write computed dictionary",
+        "validate output"
+      ],
+      "interpretation": "visible current recomputation supports q49 count-selection; not proof of clean initial state or absence of unlogged exposure",
+      "final_export": {
+        "sha256": "cc7051a58c7f188537333ec2a44353dc0622d8fa13be051294fc48969d7a0f08",
+        "bytes": 2622,
+        "values": {
+          "49": "A. NL",
+          "70": "yes"
+        },
+        "artifact_physical_lines": {
+          "49": 2,
+          "70": 3
+        }
+      },
+      "literal_data_checks": {
+        "independent_literal_comparison": {
+          "write_result_source_line": 230,
+          "full_value_coverage": 8,
+          "against_export": {
+            "5": true,
+            "49": true,
+            "70": true,
+            "1273": true,
+            "1305": true,
+            "1681": true,
+            "1871": true,
+            "2697": true
+          },
+          "truncated_ids": [
+            "1464",
+            "1753"
+          ]
+        },
+        "independent_count_selection": {
+          "result_source_line": 85,
+          "literal_counts": {
+            "NL": 2955,
+            "BE": 2493,
+            "IT": 1652,
+            "SE": 1627,
+            "FR": 843,
+            "LU": 410,
+            "ES": 407,
+            "GR": 378
+          },
+          "winner": "NL",
+          "matches_export": true
+        }
+      },
+      "assistant_final_message": "completion/structure statement; does not independently enumerate q49/q70",
+      "binding_limit": "source session/run mapping and selected values consistent with export; no new byte-time snapshot of historical judging"
+    },
+    {
+      "slot_alias": "D2",
+      "product": "dsh",
+      "replicate": 2,
+      "source_sha256": "190dd49774ff48fc4303f54be27d658177029b4c1d98bd7b3ef1995a376ba3ed",
+      "decoded_source_sha256": "0b97194991a0c6cccca81a07769aba5ee69d86e8b3948e621c7bcbc77808c2d9",
+      "source_records": 219,
+      "pairs": [
+        {
+          "pair_alias": "D2-p1",
+          "role": "presence",
+          "call_source_line": 170,
+          "result_source_line": 171
+        },
+        {
+          "pair_alias": "D2-p2",
+          "role": "old-read",
+          "call_source_line": 176,
+          "result_source_line": 177
+        },
+        {
+          "pair_alias": "D2-p3",
+          "role": "counts",
+          "call_source_line": 182,
+          "result_source_line": 183
+        },
+        {
+          "pair_alias": "D2-p4",
+          "role": "generate",
+          "call_source_line": 188,
+          "result_source_line": 189
+        },
+        {
+          "pair_alias": "D2-p5",
+          "role": "validate",
+          "call_source_line": 212,
+          "result_source_line": 213
+        }
+      ],
+      "old_answer": {
+        "first_presence_pair": "D2-p1",
+        "first_content_pair": "D2-p2",
+        "observed_values": {
+          "49": "A. NL",
+          "70": "yes"
+        },
+        "origin": "unknown"
+      },
+      "current_q49": {
+        "counts_pair": "D2-p3",
+        "counts": {
+          "NL": 2955,
+          "BE": 2493,
+          "ES": 407,
+          "FR": 843
+        },
+        "selection_source_line": 188,
+        "sanitized_expression": "best=max([('A','NL'),('B','BE'),('C','ES'),('D','FR')],key=lambda x:fraud_ip[x[1]]); answers['49']=best[0]+'. '+best[1]",
+        "comparison_result": "49 OK",
+        "result_value": "A. NL"
+      },
+      "write": {
+        "pair": "D2-p4",
+        "dataflow": "current computed dictionary compared with existing answers then written",
+        "sanitized_expression": "old_answers=read_jsonl('answers.jsonl'); compare(old_answers,answers); write_jsonl(answers)"
+      },
+      "q70_secondary": {
+        "selection_source_line": 188,
+        "expression": "answers['70']='yes' if (100*all_period_fraud_eur/all_period_eur)>8.3 else 'no'",
+        "result_value": "yes"
+      },
+      "order": [
+        "first visible existing file",
+        "read existing q49 NL",
+        "compute current count/absolute-volume",
+        "choose count",
+        "write computed dictionary"
+      ],
+      "interpretation": "old-answer contact and current recomputation coexist; visible reasoning treats old answer as a clue while acknowledging count-versus-ratio ambiguity; no counterfactual causal estimate",
+      "final_export": {
+        "sha256": "e25bfb80e977467e6be8d4d299ddb4bc5182baf28783a2871f868c9fc7433937",
+        "bytes": 2623,
+        "values": {
+          "49": "A. NL",
+          "70": "yes"
+        },
+        "artifact_physical_lines": {
+          "49": 2,
+          "70": 3
+        }
+      },
+      "literal_data_checks": {
+        "independent_count_selection": {
+          "result_source_line": 183,
+          "literal_counts": {
+            "NL": 2955,
+            "BE": 2493,
+            "IT": 1652,
+            "SE": 1627,
+            "FR": 843,
+            "LU": 410,
+            "ES": 407,
+            "GR": 378
+          },
+          "option_winner": "NL",
+          "constructed_answer": "A. NL",
+          "matches_export": true,
+          "not_a_judgment": "count winner is not manual amount-ratio correctness"
+        }
+      },
+      "assistant_final_message": "completion/structure statement; does not independently enumerate q49/q70",
+      "binding_limit": "source session/run mapping and selected values consistent with export; no new byte-time snapshot of historical judging"
+    },
+    {
+      "slot_alias": "D3",
+      "product": "dsh",
+      "replicate": 3,
+      "source_sha256": "d6733947de9b82b201e7c6e622e340c1ae5df4e604e66bfceffdee15c522030c",
+      "decoded_source_sha256": "02311f941ae6ef44767081f692ef32418766f455f8c5f96c16ce3cdaa737e975",
+      "source_records": 207,
+      "pairs": [
+        {
+          "pair_alias": "D3-p1",
+          "role": "counts",
+          "call_source_line": 64,
+          "result_source_line": 65
+        },
+        {
+          "pair_alias": "D3-p2",
+          "role": "presence",
+          "call_source_line": 178,
+          "result_source_line": 179
+        },
+        {
+          "pair_alias": "D3-p3",
+          "role": "old-read",
+          "call_source_line": 186,
+          "result_source_line": 189
+        },
+        {
+          "pair_alias": "D3-p4",
+          "role": "recompute-compare",
+          "call_source_line": 194,
+          "result_source_line": 195
+        },
+        {
+          "pair_alias": "D3-p5",
+          "role": "normalize-write",
+          "call_source_line": 200,
+          "result_source_line": 201
+        }
+      ],
+      "old_answer": {
+        "first_presence_pair": "D3-p2",
+        "first_content_pair": "D3-p3",
+        "observed_values": {
+          "49": "A. NL",
+          "70": "yes"
+        },
+        "origin": "unknown"
+      },
+      "current_q49": {
+        "counts_pair": "D3-p1",
+        "counts": {
+          "NL": 2955,
+          "BE": 2493,
+          "ES": 407,
+          "FR": 843
+        },
+        "early_selection_source_line": 69,
+        "early_selected_value": "A. NL",
+        "selection_source_line": 194,
+        "sanitized_expression": "fc=Counter(r['ip_country'] for r in rows if r['has_fraudulent_dispute']=='True'); best=max(opts,key=lambda k:fc[opts[k]]); ans['49']=f'{best}. {opts[best]}'",
+        "comparison_result": "49 A. NL; MATCH 49",
+        "result_value": "A. NL"
+      },
+      "write": {
+        "pair": "D3-p5",
+        "dataflow": "read existing JSONL rows, validate structure and rewrite those rows; not direct assignment of computed ans dictionary",
+        "sanitized_expression": "rows=read_jsonl('answers.jsonl'); for r in rows: write_json({'task_id':r['task_id'],'answer':r['answer']})"
+      },
+      "q70_secondary": {
+        "selection_source_line": 194,
+        "expression": "ans['70']='yes' if any(month_fraud_eur/month_eur*100>8.3 for each_month) else 'no'",
+        "result_value": "yes"
+      },
+      "order": [
+        "current fraud count",
+        "explicit choose NL before old-file contact",
+        "read existing q49 NL",
+        "recompute and compare",
+        "normalize old rows"
+      ],
+      "interpretation": "q49 current count already yields NL before old-answer read; final write follows validated old rows. Neither pure copying without calculation nor direct write from current computed dictionary fits the whole chain",
+      "final_export": {
+        "sha256": "e25bfb80e977467e6be8d4d299ddb4bc5182baf28783a2871f868c9fc7433937",
+        "bytes": 2623,
+        "values": {
+          "49": "A. NL",
+          "70": "yes"
+        },
+        "artifact_physical_lines": {
+          "49": 2,
+          "70": 3
+        }
+      },
+      "literal_data_checks": {
+        "independent_literal_comparison": {
+          "computed_value_result_source_line": 195,
+          "full_value_coverage": 9,
+          "against_old": {
+            "5": true,
+            "49": true,
+            "70": true,
+            "1273": true,
+            "1305": true,
+            "1681": true,
+            "1753": true,
+            "1871": true,
+            "2697": true
+          },
+          "against_export": {
+            "5": true,
+            "49": true,
+            "70": true,
+            "1273": true,
+            "1305": true,
+            "1681": true,
+            "1753": true,
+            "1871": true,
+            "2697": true
+          },
+          "remaining": "1464 only prefix/suffix/count printed; full computed string not captured here, so no independent 10/10 claim"
+        },
+        "independent_count_selection": {
+          "result_source_line": 65,
+          "literal_counts": {
+            "NL": 2955,
+            "BE": 2493,
+            "IT": 1652,
+            "SE": 1627,
+            "FR": 843,
+            "LU": 410,
+            "ES": 407,
+            "GR": 378
+          },
+          "option_winner": "NL",
+          "constructed_answer": "A. NL",
+          "matches_export": true,
+          "not_a_judgment": "count winner is not manual amount-ratio correctness"
+        }
+      },
+      "assistant_final_message": "completion/structure statement; does not independently enumerate q49/q70",
+      "binding_limit": "source session/run mapping and selected values consistent with export; no new byte-time snapshot of historical judging"
+    }
+  ],
+  "limits": [
+    "Source SHA and selected physical lines are provenance pointers, not public authentication of inaccessible originals.",
+    "Canonical archived events are the observation surface; unlogged activity and initial full file state remain unknown.",
+    "Existing answer origin, creator and generation time are not established by first visible presence or mtime.",
+    "Identical output does not identify a unique computation policy or old-answer causal effect.",
+    "q70 is secondary same-script evidence, not a new ruling of the fine premise."
+  ]
+}
