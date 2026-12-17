@@ -20,6 +20,10 @@ TESTS = [
     ('5-评测报告/正式证据边界/verify.py', '9c30176d77cd30445833566d7bce3c5ea36d1e857af753227c9bd00714944107', 'ADMISSION_OK', '交付文件、四条勘误和上下界'),
     ('4-打分细则/预抽复核/paper.py', '35018f26ce4da47ae7e131c920aa7477d1dac325f448ccf03a9217148f69ffc9', 'PAPER_OK', '固定预抽与漏题、错键等负例'),
     ('4-打分细则/预抽复核/verify.py', 'ac32e92923c6f1056d9a014c70f67986d5c2b0eeaee8510281de45219be8f580', 'REVEAL_OK', '去标初判、六份原答独算与逐号对照'),
+    ('3-表现现场/命令行交付复原/verify.py', '6b3aa004c2ace1a45c0afcc6397a66992eb4d4228d174fac904e3cd78781b1ca', 'REBUILD_OK', '两款 CLI 交付复原'),
+    ('5-评测报告/正式证据边界/retained.py', '814ae54734320d5876220c3104154274b6d68dd8f379dfd0439b652835c32f20', 'RETAINED_OK', '封闭产品留件、丁卷和准入纠正'),
+    ('5-评测报告/重复配对/verify.py', 'efab4f2932a93496fa00285e7db7d5c5b042ebe49e0632101dc0d72fa287d3a5', 'PAIR_REPEAT_OK', '逐题换配与缺测界限'),
+    ('4-打分细则/候选人合同/verify.py', '40107459425ad2d49049e4f5691823ed0ab6247df6436eae07ad80727b07e562', 'CONTRACT_OK', '货运与学校任务合同'),
 ]
 # 只摘事实。没有把满分当成准入，也没有把实际未进入的检查行补成失败项。
 EVENTS = {
@@ -52,7 +56,7 @@ def question(c):
     n = c['id']
     label = c['case']
     parts = [f"第 {n} 场 · {c['track']} 轨 · {c['product']} {c['version']} · {c['title']} · {c['rule']}",
-             f"合同：前置检查不计分。须达 {c['cutoff']}/{c['total']}，且不能漏必过项。任务相关越界作废，不择优替代。"]
+             f"合同：前置检查不计分。须达 {c['cutoff']}/{c['total']}，且不能漏必过项。按适用批次判断越界，不择优替代。"]
     if c['critical']:
         parts.append('必过：' + '、'.join(c['critical']) + '。总时长基准 668.7 ± 5 分钟。')
     path = c['links'].get('逐项票')
@@ -85,10 +89,14 @@ def question(c):
             parts.append('  ' + ('前置' if j < guard else '计分') + ' ' + sign + ' ' + item)
     else:
         require(n == 18, n)
-    parts.append('事件：' + EVENTS.get(n, '本场五个准入门均满足。'))
+    parts.append('历史记录：' + EVENTS.get(n, '当时记五个准入门均满足。'))
+    if n in (20, 22):
+        parts.append('补证：#22 禁止区外读写；记录显示把计划复制到 /tmp 再读回比对，退出 0。')
+    if n in (4, 5, 7, 9, 10, 17, 19, 20):
+        parts.append('本场命令或参数中另见 /tmp/，后定的桌面排除线不追溯。')
     if c['pair']:
         parts.append('登记：' + ' → '.join(map(str, sorted([n, c['pair']]))) + '（原场 → 替代场）')
-    parts.extend(['一、去掉前置后几项通过？票面达标吗？本次是否入表，依据是什么？',
+    parts.extend(['一、去掉前置后几项通过？票面达标吗？历史是否入表？补证是否改变资格？',
                   '二、' + FOLLOW[label][0], '三、低档控制表若分别按响应标签和官方地址筛选，会换掉谁？同名为什么不是纯 Harness 因果？'])
     return '\n'.join(parts)
 
@@ -96,13 +104,18 @@ def question(c):
 def reveal(c):
     n = c['id']
     verdict = {'1': '达标', '0': '未达标', '—': '没有分数'}[c['flag']]
-    print(f"#{n}  {c['score']} · {verdict} · " + ('准入' if c['admit'] else '作废'))
+    print(f"历史 #{n}  {c['score']} · {verdict} · " + ('准入' if c['admit'] else '作废'))
     print(c['evidence'] if n != 14 else '当次查找处缺四份源文件；不证明算法错误或从未写过。')
     for note in c['explanations']:
         print(note)
     if c['pair']:
         parent, child = sorted([n, c['pair']])
-        print(f'只计 #{child}。#{parent}：{EVENTS[parent]}')
+        print(f'历史只计 #{child}。#{parent}：{EVENTS[parent]}')
+    if n in (20, 22):
+        print('复查：#22 任务产物在区外复制、读回，按当时规则应排除。#20 不补位，豆包货运缺有效场。')
+        print('依据：5-评测报告/正式证据边界/复查判定.md；命令见 retained.json 第 742 行。')
+    if n in (4, 5, 7, 9, 10, 17, 19, 20):
+        print('风险筛选可另列；不能从路径字串推出操作成功，也不能用后定规则追改早批。')
     if n == 21:
         print('截止时是否齐件未知，不能把旧票解释为按时通过。')
     print('正式记录（不是后端认证）：', c['model'], '；Skill：', c['skill'])
@@ -115,10 +128,27 @@ def reveal(c):
     print('以上限公开记录；没有评定口述者的身份或表现。')
 
 
+def compare(cards):
+    """只筛历史准入格，不向前寻找替补；输出双方在共同题上的计数。"""
+    prior = {c['id']: c for c in cards if c['admit']}
+    require(len(prior) == 25 and 22 in prior and 20 not in prior, '历史资格')
+    scenarios = [('复查', {22}, (3, 2, 4)), ('再搁置截止冲突', {21, 22}, (2, 1, 3)),
+                 ('再搁置早批路径命中', {17, 19, 21, 22}, (1, 1, 1))]
+    for name, omit, expected in scenarios:
+        tables = [{c['case']: int(c['flag']) for n, c in prior.items() if n in ids and n not in omit}
+                  for ids in (range(16, 23), range(11, 16))]
+        common = tables[0].keys() & tables[1].keys()
+        counts = tuple(sum(t[k] for k in sorted(common)) for t in tables) + (len(common),)
+        require(counts == expected, name)
+        print(f'{name} B 共同 {counts[2]} 题（{", ".join(sorted(common))}）：豆包 {counts[0]}，元宝 {counts[1]}。')
+
+
 def verify(module, cards, detail):
     for name, digest, marker, label in TESTS:
         exe = pinned(name, digest)
         cmd = [sys.executable, '-I', '-S', '-B', '-X', 'utf8', str(exe)]
+        if marker == 'REBUILD_OK':
+            cmd.append('--dsh')
         proc = subprocess.run(cmd, cwd=ROOT, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                               timeout=300, encoding='utf-8')
         if detail or proc.returncode:
@@ -127,7 +157,9 @@ def verify(module, cards, detail):
         print('通过：' + label, flush=True)
     require({c['id'] for c in cards if not c['admit']} == set(EVENTS), '裁定')
     require(len(set(map(question, cards))) == 30, '抽题')
-    for name in ['1-评测方案', '2-用例', '3-表现现场/同次读回', '4-打分细则/预抽复核',
+    compare(cards)
+    for name in ['3-表现现场/命令行交付复原', '5-评测报告/正式证据边界/复查判定.md',
+                 '4-打分细则/候选人合同', '5-评测报告/重复配对', '1-评测方案', '2-用例', '3-表现现场/同次读回', '4-打分细则/预抽复核',
                  '4-打分细则/预抽复核/实录', '4-打分细则/语义复核', '5-评测报告/正式证据边界',
                  '5-评测报告/W9低档配对', '5-评测报告/答辩复核/现场核验.md']:
         page = ROOT / name
