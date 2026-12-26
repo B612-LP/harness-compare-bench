@@ -17,17 +17,19 @@ TESTS = [
     ('5-评测报告/W9低档配对/verify.py', '8e39b8c0a627f205187ce3ed64875c76ea613a724d811cbf9b0981084b1ddbc4', 'PAIR_OK', '低档逐对控制'),
     ('3-表现现场/同次读回/verify.py', '63f9975e17d27beb4be6d44cc841aee8edeb00002e2661ad3d208a8e9975c0a8', 'READBACK_OK', '同一次调用的完成与回传'),
     ('4-打分细则/语义复核/verify.py', '4f51cff6761c94084b450ad4510be55a2712f9a3dbfca01a08fa40c5f54cead2', 'SEMANTICS_OK', '三项语义反例'),
-    ('5-评测报告/正式证据边界/verify.py', '9c30176d77cd30445833566d7bce3c5ea36d1e857af753227c9bd00714944107', 'ADMISSION_OK', '交付文件、四条勘误和上下界'),
+    ('5-评测报告/正式证据边界/verify.py', '6def6c312fa41683480c698fd0fdd266eca2a84d89aac290c376cd28246986ca', 'ADMISSION_OK', '旧票、当前准入、四条勘误和上下界'),
     ('4-打分细则/预抽复核/paper.py', '35018f26ce4da47ae7e131c920aa7477d1dac325f448ccf03a9217148f69ffc9', 'PAPER_OK', '固定预抽与漏题、错键等负例'),
     ('4-打分细则/预抽复核/verify.py', 'ac32e92923c6f1056d9a014c70f67986d5c2b0eeaee8510281de45219be8f580', 'REVEAL_OK', '去标初判、六份原答独算与逐号对照'),
     ('3-表现现场/命令行交付复原/verify.py', '6b3aa004c2ace1a45c0afcc6397a66992eb4d4228d174fac904e3cd78781b1ca', 'REBUILD_OK', '两款 CLI 交付复原'),
-    ('5-评测报告/正式证据边界/retained.py', '814ae54734320d5876220c3104154274b6d68dd8f379dfd0439b652835c32f20', 'RETAINED_OK', '封闭产品留件、丁卷和准入纠正'),
+    ('5-评测报告/正式证据边界/retained.py', '9f4c6cdfa51ac532a7b2a73e10d33124e55e6e53deb77d83ed9237141bc13b71', 'RETAINED_OK', '封闭产品留件、丁卷和准入纠正'),
     ('5-评测报告/重复配对/verify.py', 'efab4f2932a93496fa00285e7db7d5c5b042ebe49e0632101dc0d72fa287d3a5', 'PAIR_REPEAT_OK', '逐题换配与缺测界限'),
-    ('5-评测报告/答辩复核/tables.py', 'f72e9789420c92a8d1d91b26684e8b4359b60d1711b956bde20bc4c9dc514a57', 'TABLES_OK', 'v3 正式与低档表、报告链接'),
+    ('5-评测报告/答辩复核/tables.py', '9f07b55a9f7a811e60c76b08bcf81582bb4763ee1060511dac44951696fbbfe2', 'TABLES_OK', '首页、v3 正式与低档表、报告链接'),
     ('3-表现现场/同次读回/formal.py', '80de7dbff1a9258ecc498ca7e02e8cfc0713cf67a266438af3be5f644d0bd4fc', 'FORMAL_OK', '正式命令完成与工具回包'),
     ('3-表现现场/同次读回/coverage.py', 'c78a608b7ad48510b83f726b143150e209407f0a27419f5a433505fe9eb3acd2', 'COVERAGE_OK', '七次省略前后信息覆盖'),
     ('4-打分细则/货运分岔/verify.py', 'b319b534c93320c7d8d236f14a55fc84cb36894af453a22d2cc4da4bf5849d96', 'CARGO_PATH_OK', '四份低档计划的地速、重量与时间'),
     ('4-打分细则/候选人合同/verify.py', '40107459425ad2d49049e4f5691823ed0ab6247df6436eae07ad80727b07e562', 'CONTRACT_OK', '货运与学校任务合同'),
+    ('5-评测报告/口答自练/build.py', 'b26366e0153ffd36d2a490d763af930b3316b18b07c1f11efe1e133703fee61c', 'PRACTICE_OK', '老师三问与 30 场离线自练页'),
+    ('4-打分细则/隔离回归/verify.py', 'a1ed9182c62acd0144438c58ea525f9df87a8c51dafcf0f525db247051fd93b5', 'ISOLATION_OK', '隔离与限额合成回归凭据（只读）'),
 ]
 # 只摘事实。没有把满分当成准入，也没有把实际未进入的检查行补成失败项。
 EVENTS = {
@@ -109,6 +111,7 @@ def reveal(c):
     n = c['id']
     verdict = {'1': '达标', '0': '未达标', '—': '没有分数'}[c['flag']]
     print(f"历史 #{n}  {c['score']} · {verdict} · " + ('准入' if c['admit'] else '作废'))
+    print('当前：' + ('准入' if c['current_valid'] else '排除') + '。' + c['reason'])
     print(c['evidence'] if n != 14 else '当次查找处缺四份源文件；不证明算法错误或从未写过。')
     for note in c['explanations']:
         print(note)
@@ -116,7 +119,8 @@ def reveal(c):
         parent, child = sorted([n, c['pair']])
         print(f'历史只计 #{child}。#{parent}：{EVENTS[parent]}')
     if n in (20, 22):
-        print('复查：#22 任务产物在区外复制、读回，按当时规则应排除。#20 不补位，豆包货运缺有效场。')
+        print('旧 ADMISSION_OK 只核历史账，#22 的 valid 是旧资格。现在 #20、#22 都排除。')
+        print('补四次过站只让 #22 的内容假设从 23 变 25 项；不撤销区外复制、读回。')
         print('依据：5-评测报告/正式证据边界/复查判定.md；命令见 retained.json 第 742 行。')
     if n in (4, 5, 7, 9, 10, 17, 19, 20):
         print('风险筛选可另列；不能从路径字串推出操作成功，也不能用后定规则追改早批。')
@@ -124,20 +128,22 @@ def reveal(c):
         print('截止时是否齐件未知，不能把旧票解释为按时通过。')
     print('正式记录（不是后端认证）：', c['model'], '；Skill：', c['skill'])
     print('追问：' + FOLLOW[c['case']][1])
-    print('另批低档：双方响应标签只留 DSH/WorkBuddy 四对，双方官方配置只留 Codex/DSH 四对。')
+    print('另批低档：响应标签各自匹配请求别名只留 DSH/WorkBuddy 四对；官方地址配置只留 Codex/DSH 四对。')
     print('前者每题的两款同过或同未过，后者 Cargo 不同；没有同时满足两条件的有票对。')
-    print('响应标签不认证服务端，官方地址不保证同部署。请求协议、权限、Skill 也未同时拉平。')
+    print('两 CLI 配官方地址，分别为 responses 设置与 deepseek-messages 回放，工作区写。')
+    print('WorkBuddy 托管、完全访问意图；豆包只见本地电脑与界面。后两者协议未知。')
+    print('地址或标签不认证实际部署、推理预算；权限未拉平，未见 Skill 调用也不排除预载。')
     for label, path in c['links'].items():
         print(label + '：' + path)
     print('以上限公开记录；没有评定口述者的身份或表现。')
 
 
 def compare(cards):
-    """只筛历史准入格，不向前寻找替补；输出双方在共同题上的计数。"""
-    prior = {c['id']: c for c in cards if c['admit']}
-    require(len(prior) == 25 and 22 in prior and 20 not in prior, '历史资格')
-    scenarios = [('复查', {22}, (3, 2, 4)), ('再搁置截止冲突', {21, 22}, (2, 1, 3)),
-                 ('再搁置早批路径命中', {17, 19, 21, 22}, (1, 1, 1))]
+    """只筛当前准入格，不向前寻找替补；输出双方在共同题上的计数。"""
+    prior = {c['id']: c for c in cards if c['current_valid']}
+    require(len(prior) == 24 and 22 not in prior and 20 not in prior, '当前资格')
+    scenarios = [('复查', set(), (3, 2, 4)), ('再搁置截止冲突', {21}, (2, 1, 3)),
+                 ('再搁置早批路径命中', {17, 19, 21}, (1, 1, 1))]
     for name, omit, expected in scenarios:
         tables = [{c['case']: int(c['flag']) for n, c in prior.items() if n in ids and n not in omit}
                   for ids in (range(16, 23), range(11, 16))]
@@ -151,6 +157,8 @@ def verify(module, cards, detail):
     for name, digest, marker, label in TESTS:
         exe = pinned(name, digest)
         cmd = [sys.executable, '-I', '-S', '-B', '-X', 'utf8', str(exe)]
+        if marker == 'PRACTICE_OK':
+            cmd.append('--check')
         if marker == 'REBUILD_OK':
             cmd.append('--dsh')
         proc = subprocess.run(cmd, cwd=ROOT, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
@@ -162,7 +170,8 @@ def verify(module, cards, detail):
     require({c['id'] for c in cards if not c['admit']} == set(EVENTS), '裁定')
     require(len(set(map(question, cards))) == 30, '抽题')
     compare(cards)
-    for name in ['3-表现现场/命令行交付复原', '5-评测报告/正式证据边界/复查判定.md',
+    for name in ['4-打分细则/隔离回归', '反馈/2026-12-24-第十轮', '5-评测报告/正式证据边界/当前准入.md',
+                 '3-表现现场/命令行交付复原', '5-评测报告/正式证据边界/复查判定.md',
                  '4-打分细则/候选人合同', '5-评测报告/重复配对', '1-评测方案', '2-用例', '3-表现现场/同次读回', '4-打分细则/预抽复核',
                  '4-打分细则/预抽复核/实录', '4-打分细则/语义复核', '5-评测报告/正式证据边界',
                  '5-评测报告/W9低档配对', '5-评测报告/答辩复核/现场核验.md',
@@ -188,6 +197,10 @@ def main():
     args = p.parse_args()
     module = runpy.run_path(str(pinned(*TESTS[0][:2])))
     cards = module['deck']()
+    current = runpy.run_path(str(pinned('5-评测报告/正式证据边界/current.py', 'd31f6a564102dd3d1ba8164925784b7d8d86c5d2042979ec7b85e767913f39c1')))
+    data = current['verified'](cards)
+    for c, row in zip(cards, data['attempts']):
+        c.update(current_valid=row['current_valid'], reason=row['reason'])
     if args.show:
         reveal(cards[args.show - 1])
     elif args.draw or args.ask or args.live:
@@ -201,6 +214,7 @@ def main():
             if confirmed.strip() == str(c['id']):
                 reveal(c)
     else:
+        print(current['summary'](data), flush=True)
         verify(module, cards, args.detail)
 
 

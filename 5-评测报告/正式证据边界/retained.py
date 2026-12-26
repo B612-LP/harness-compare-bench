@@ -46,7 +46,7 @@ def check_paper():
 
 
 def main():
-    pinned(HERE / 'verify.py', '9c30176d77cd30445833566d7bce3c5ea36d1e857af753227c9bd00714944107')
+    pinned(HERE / 'verify.py', '6def6c312fa41683480c698fd0fdd266eca2a84d89aac290c376cd28246986ca')
     m = runpy.run_path(str(HERE / 'verify.py'))
     old, resolve = m['OLD'], m['resolve']
     rows = resolve({'path': old['LEDGER'], 'sha256': old['PIN']})['all_formal_attempts']

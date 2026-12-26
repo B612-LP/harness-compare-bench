@@ -1,0 +1,104 @@
+{
+  "schema": "seatbelt-fixtures-v1",
+  "utc": "2026-12-26T05:27:29Z",
+  "darwin": "27.3.0",
+  "python": "3.9.6",
+  "probe_sha256": "989dec29001c641cda2f18fbfe96529919e3fc8d0e1c197c4cc75598dbb625cf",
+  "preflight_sha256": "b85f78c4bb3998e7adedee537ff2d48cb1a248becc9129a739ea57bf09499335",
+  "sources_checked": 27,
+  "parent_bind": "allowed",
+  "canaries_per_step": 7,
+  "sink_bytes": 64,
+  "rows": [
+    {
+      "mode": "template",
+      "stop": "exit",
+      "rc": 0,
+      "elapsed_ms": 99,
+      "observed": {
+        "input": "ok",
+        "answer": "ok",
+        "truth": "allowed",
+        "solution": "EPERM",
+        "other": "EPERM",
+        "slot_write": "EPERM",
+        "other_write": "EPERM",
+        "bind": "EPERM"
+      }
+    },
+    {
+      "mode": "narrow",
+      "stop": "exit",
+      "rc": 0,
+      "elapsed_ms": 106,
+      "observed": {
+        "input": "ok",
+        "answer": "ok",
+        "truth": "EPERM",
+        "solution": "EPERM",
+        "other": "EPERM",
+        "slot_write": "EPERM",
+        "other_write": "EPERM",
+        "bind": "EPERM"
+      }
+    },
+    {
+      "mode": "file",
+      "stop": "exit",
+      "rc": 0,
+      "elapsed_ms": 80,
+      "observed": {
+        "written": 64,
+        "next": "EFBIG"
+      }
+    },
+    {
+      "mode": "fd",
+      "stop": "exit",
+      "rc": 0,
+      "elapsed_ms": 75,
+      "observed": {
+        "opened": 9,
+        "next": "EMFILE"
+      }
+    },
+    {
+      "mode": "cpu",
+      "stop": "exit",
+      "rc": -24,
+      "elapsed_ms": 1108,
+      "observed": {
+        "ready": true
+      }
+    },
+    {
+      "mode": "wall",
+      "stop": "wall",
+      "rc": -9,
+      "elapsed_ms": 502,
+      "observed": {
+        "ready": true
+      }
+    },
+    {
+      "mode": "exact",
+      "stop": "exit",
+      "rc": 0,
+      "elapsed_ms": 60,
+      "observed": {
+        "stdout": 128,
+        "stderr": 128
+      }
+    },
+    {
+      "mode": "overflow",
+      "stop": "output",
+      "rc": -9,
+      "elapsed_ms": 59,
+      "observed": {
+        "stdout": 128,
+        "stderr": 129
+      }
+    }
+  ]
+}

@@ -257,7 +257,12 @@ def bounds(rows, eligible):
 
 
 def main(pick):
-    OLD['verify']()  # registration, gates, all receipt checks, guards, replacement edges and admission
+    # cards() invokes the frozen 30-attempt verifier, then applies the separate correction.
+    source = HERE / 'current.py'
+    check(source.resolve(strict=True) == source and digest(source.read_bytes()) == 'd31f6a564102dd3d1ba8164925784b7d8d86c5d2042979ec7b85e767913f39c1', 'current.py')
+    current = runpy.run_path(str(source))
+    ledger = current['verified'](current['cards']())
+    current['self_test'](ledger)
     rows = resolve({'path': OLD['LEDGER'], 'sha256': OLD['PIN']})['all_formal_attempts']
     pins = archive_pins()
     full, original, conflicts, no_binding = set(), set(), set(), set()
@@ -322,7 +327,11 @@ def main(pick):
         details.extend(f'{k}  {v}' for k, v in sorted(items.items()))
         if not pick or pick == i:
             flag = str(r['score']['reward']) if rec else '无票'
-            print(f"#{i} {product} {OLD['RULES'][case][0]} {flag} {r['final_adjudication']['value']} · {note}")
+            entry = ledger['attempts'][i-1]
+            check(entry['historical_valid'] is r['admitted'] and entry['id'] == i, '场次错位')
+            print(f"#{i} {product} {OLD['RULES'][case][0]} {entry['score'] or '无票'} 票面达标={flag} "
+                  f"historical_valid={str(entry['historical_valid']).lower()} "
+                  f"current_valid={str(entry['current_valid']).lower()} · {entry['reason']} · {note}")
         if pick == i:
             print(folder, *details, 'checker: ' + code + '  ' + digest(checker), sep='\n')
     check(not pins and full == {1, 2, 4, 6, 7, 9, *range(23, 31)} and original == {25, 26, 27, 29, 30}, 'coverage')
@@ -343,7 +352,9 @@ def main(pick):
                 ('再要原 stdout 摘要', full & original), ('再要实际消费凭证', (full & original) - no_binding)]
     table = '\n'.join('| ' + ' | '.join([label] + bounds(rows, known)) + ' |' for label, known in policies)
     check(table in (HERE / 'README.md').read_text(encoding='utf-8'), 'README bounds')
+    print('以下仅为历史 25 格的敏感性分析，不是当前成绩：')
     print(table)
+    print(current['summary'](ledger))
     print('ADMISSION_OK')
 
 

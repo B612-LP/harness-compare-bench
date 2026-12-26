@@ -30,10 +30,12 @@ def table(headers, rows):
     return '\n'.join('| ' + ' | '.join(row) + ' |' for row in lines)
 
 
-def formal(cards):
+def formal(cards, prefix=''):
+    current = runpy.run_path(str(pinned(HERE.parent / '正式证据边界/current.py', 'd31f6a564102dd3d1ba8164925784b7d8d86c5d2042979ec7b85e767913f39c1')))
+    data = current['verified'](cards)
     require(len(cards) == 30 and {c['id'] for c in cards} == set(range(1, 31)), '场号')
     require({c['id'] for c in cards if not c['admit']} == {18, 20, 24, 26, 27}, '历史准入')
-    keep = [c for c in cards if c['admit'] and c['id'] != 22]
+    keep = [cards[r['id']-1] for r in data['attempts'] if r['current_valid']]
     require(len(keep) == 24 and sum(int(c['flag']) for c in keep) == 14, '复查分母')
     rows = []
     for track, product in dict.fromkeys((c['track'], c['product']) for c in cards):
@@ -44,11 +46,12 @@ def formal(cards):
         row = [track + ' · ' + product]
         for task in TASKS:
             if task not in by_task:
-                row.append('[两场排除](<正式证据边界/复查判定.md>)')
+                row.append(f'[两场排除](<{prefix}正式证据边界/复查判定.md>)')
                 continue
             c = by_task[task]
             mark = ' ×' if not int(c['flag']) else ' †' if c['id'] == 21 else ''
-            row.append(f"[{c['score']}{mark}](<../{c['links']['逐项票']}>)")
+            root = '' if prefix else '../'
+            row.append(f"[{c['score']}{mark}](<{root}{c['links']['逐项票']}>)")
         rows.append(row + [f"{sum(int(c['flag']) for c in group)}/{len(group)}"])
     return table(['轨道 · 产品', *HEADER, '达标 / 保留'], rows)
 
@@ -91,12 +94,16 @@ def main():
     args = parser.parse_args()
     base = runpy.run_path(str(pinned(HERE / 'verify.py', 'dc934755adca4151e529b49301b19e1ca61d8b4dc2486310c434603f1a018a74')))
     check = runpy.run_path(str(pinned(HERE.parent / 'W9低档配对/verify.py', '8e39b8c0a627f205187ce3ed64875c76ea613a724d811cbf9b0981084b1ddbc4')))
-    tables = [formal(base['deck']()), low(check)]
+    cards = base['deck']()
+    tables = [formal(cards), low(check)]
     if args.print:
         print('\n\n'.join(tables))
         return
     body = base['local'](REPORT).read_text(encoding='utf-8')
     require(list(blocks(body)) == ['\n\n' + t + '\n\n' for t in tables], 'v3 表格与票据不一致')
+    home = base['local'](ROOT / 'README.md').read_text(encoding='utf-8')
+    require(home.count('<!-- formal -->') == home.count('<!-- /formal -->') == 1 and
+            home.split('<!-- formal -->')[1].split('<!-- /formal -->')[0] == '\n\n' + formal(cards, '5-评测报告/') + '\n\n', '首页当前表')
     for url in re.findall(r'\]\(<([^>]+)>\)', body):
         base['target_exists'](REPORT, url)
     print('TABLES_OK 历史 25 → 保留 24；另批 19/20 有票。只核表与链接，不认证正文或原件。')
